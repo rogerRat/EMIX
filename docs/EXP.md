@@ -727,3 +727,7 @@ and the original `seg_patch` resume state remains intact. At startup,
 验证：`scripts/experiment.py v0-pi05-accum300k --mode mock` 通过（10 任务、steps=300000、grad_accum=4、LoRA r16、peak lr 2.5e-4、decay 300000）；两个任务的 12 优化步 × 4 micro-batch 冒烟（batch 2）通过，scheduler 末值 3.2e-6 符合余弦到末值的行为，checkpoint 正常写入后删除。
 
 按用户指示删除 π0.5 全部模型检查点（`v0-pi05-100k` 的 400k、`v0-pi05-paramsearch` 的 10k/20k/30k、`v0-pi05-smoke` 冒烟，以及本次冒烟目录），评估结果与日志全部保留（π0.5 目录下 91 份 metrics.json）；SmolVLA 归档未动。2026-11-15 15:29 CST 在 tmux 会话 `pi05_accum300k` 从 `lerobot/pi05_base` 重新开始，里程碑 100k/200k/300k，每段评估十任务各 100 回合，评估齐备后才清理上一段 checkpoint。结果见 `docs/results/20261115-pi05-accum300k.md`。
+
+## 2026-12-15 单臂任务 / 接触类
+
+left50/contact-v1 | 左臂原判据 | 三个试点准备中，暂无结果 | docs/exp/left50/contact-v1/exp.md
