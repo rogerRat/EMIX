@@ -731,3 +731,7 @@ and the original `seg_patch` resume state remains intact. At startup,
 ## 2026-12-15 单臂任务 / 接触类
 
 left50/contact-v1 | 左臂原判据 | 三个试点准备中，暂无结果 | docs/exp/left50/contact-v1/exp.md
+
+## 2026-12-15 单臂任务 / 全量桌面规划
+
+left50/centered-v1 | 41 个候选，9 个单列 | 准备中，无结果 | docs/exp/left50/centered-v1/exp.md

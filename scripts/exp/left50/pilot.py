@@ -1,0 +1,107 @@
+"""Fixed-denominator planner pilot. Re-exec between families to release CUDA."""
+import argparse
+import importlib
+import json
+import os
+from pathlib import Path
+import sys
+import time
+import traceback
+
+import yaml
+
+ROOT = Path(__file__).resolve().parents[3]
+TWIN = ROOT / "third_party/RoboTwin"
+CFG = yaml.safe_load((ROOT / "configs/scripts/left50.yaml").read_text())
+OUT = ROOT / "outputs/left50" / CFG["batch"]
+START = time.monotonic()
+
+
+def log(stage, message):
+    print(f"{time.strftime('%F %T')}-[pilot]-[{stage}]-[{message}]", flush=True)
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--mode", required=True, choices=["prepare", "run"])
+    args = parser.parse_args()
+    os.chdir(TWIN)
+    sys.path.insert(0, str(TWIN))
+    from envs import import_task_env, task_config_yml_path
+    from envs.left.left_task_base import CENTERED_BATCH_VARIANTS, SceneInitRejectError
+    from envs._base_task import UnStableError
+    from script.collect_data import get_embodiment_config
+
+    tasks = sorted(p.name.removesuffix("_left_cen_arm_top_cam.py")
+                   for p in Path("envs/left/cen_arm_top_cam").glob("*_left_cen_arm_top_cam.py"))
+    log("start", f"{CFG} families={len(tasks)} output={OUT}")
+    if len(tasks) != 41:
+        raise ValueError(tasks)
+    for name in tasks:
+        if (OUT / name / ".complete").exists() and args.mode == "run":
+            continue
+        for camera in CENTERED_BATCH_VARIANTS:
+            variant = name + ("_" if camera == "left_oppo_cam" else "_left_") + camera
+            cls = getattr(import_task_env(variant), variant)
+            if cls.camera_variant != camera or not Path(task_config_yml_path(variant)).is_file():
+                raise ValueError(variant)
+            if camera == CFG["camera"]:
+                task, selected = cls(), variant
+        if args.mode == "prepare":
+            continue
+        folder = OUT / name
+        folder.mkdir(parents=True, exist_ok=True)
+        config = yaml.safe_load(Path(task_config_yml_path(selected)).read_text())
+        robot = yaml.safe_load(Path("task_config/_embodiment_config.yml").read_text())["piper"]["file_path"]
+        for side in ("left", "right"):
+            config[side + "_robot_file"] = robot
+            config[side + "_embodiment_config"] = get_embodiment_config(robot)
+        config.update(task_name=selected, task_config=selected, save_path=str(folder),
+                      embodiment_name="piper+piper", need_plan=True, save_data=False,
+                      embodiment_dis=0.6, dual_arm_embodied=False)
+        original = getattr(importlib.import_module("envs." + name), name)
+        results = folder / "seeds.jsonl"
+        rows = [json.loads(line) for line in results.read_text().splitlines()] if results.exists() else []
+        if [r["seed"] for r in rows] != list(range(len(rows))):
+            raise ValueError("Non-contiguous seed records")
+        start = len(rows)
+        last = 0
+        for seed in range(start, CFG["seeds"]):
+            row = dict(seed=seed, success=False)
+            try:
+                task.setup_demo(now_ep_num=seed, seed=seed, **config)
+                row["bounds"] = task.spawn_bounds
+                task.play_once()
+                row.update(plan=bool(task.plan_success), original=bool(original.check_success(task)),
+                           stationary=bool(task.right_arm_stationary()))
+                row["success"] = row["plan"] and row["original"] and row["stationary"]
+            except (SceneInitRejectError, UnStableError) as error:
+                row["reject"] = str(error)
+            except Exception:
+                traceback.print_exc()
+                raise
+            finally:
+                if hasattr(task, "scene"):
+                    task.close_env()
+            with results.open("a") as stream:
+                print(json.dumps(row), file=stream)
+            rows.append(row)
+            now = time.monotonic()
+            if now - last >= CFG["heartbeat_seconds"]:
+                eta = (now - START) * (CFG["seeds"] - len(rows)) / (len(rows) - start)
+                log(name, f"{len(rows)}/{CFG['seeds']} successes={sum(r['success'] for r in rows)} ETA={eta/60:.1f} min")
+                last = now
+        count = sum(r["success"] for r in rows)
+        summary = dict(task=name, attempts=len(rows), successes=count, rate=count / len(rows),
+                       passed=count >= CFG["minimum_successes"])
+        (folder / "summary.json").write_text(json.dumps(summary, indent=2))
+        (folder / ".complete").touch()
+        log("end", f"{summary} elapsed={time.monotonic()-START:.1f}s output={folder}")
+        os.execv(sys.executable, [sys.executable, "-u", str(Path(__file__).resolve()), "--mode", "run"])
+    if args.mode == "run":
+        (OUT / ".complete").touch()
+    log("end", f"elapsed={time.monotonic()-START:.1f}s output={OUT}")
+
+
+if __name__ == "__main__":
+    main()

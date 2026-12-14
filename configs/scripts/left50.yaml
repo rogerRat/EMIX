@@ -1,0 +1,5 @@
+batch: centered-v1
+camera: left_oppo_cam
+seeds: 100
+minimum_successes: 10
+heartbeat_seconds: 30
