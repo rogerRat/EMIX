@@ -96,6 +96,8 @@ def main():
                 eta = (now - START) * (CFG["seeds"] - len(rows)) / (len(rows) - start)
                 log(name, f"{len(rows)}/{CFG['seeds']} successes={sum(r['success'] for r in rows)} ETA={eta/60:.1f} min")
                 last = now
+            if (len(rows) - start) == 10 and len(rows) < CFG["seeds"]:
+                os.execv(sys.executable, [sys.executable, "-u", __file__, "--mode", "run"])
         count = sum(r["success"] for r in rows)
         summary = dict(task=name, attempts=len(rows), successes=count, rate=count / len(rows),
                        passed=count >= CFG["minimum_successes"])
