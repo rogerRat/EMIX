@@ -1,10 +1,73 @@
+## 2026-12-08 PI0.5 原始 Mix，40k 至 10k 评测
+
+文档 docs/exp/pi05-baai-emix-eval/exp.md，结果 docs/exp/pi05-baai-emix-eval/results.md。
+
+| 检查点 | 任务 | 状态 | 结果 |
+|---|---|---|---|
+| 40k | blocks_ranking_rgb_left_oppo_cam | 已提交，按顺序执行 | 尚无结果 |
+| 40k | blocks_ranking_size_left_oppo_cam | 已提交，按顺序执行 | 尚无结果 |
+| 40k | place_bread_basket_left_oppo_cam | 已提交，按顺序执行 | 尚无结果 |
+| 40k | place_bread_skillet_left_oppo_cam | 已提交，按顺序执行 | 尚无结果 |
+| 40k | place_burger_fries_left_oppo_cam | 已提交，按顺序执行 | 尚无结果 |
+| 40k | place_can_basket_left_oppo_cam | 已提交，按顺序执行 | 尚无结果 |
+| 40k | place_cans_plasticbox_left_oppo_cam | 已提交，按顺序执行 | 尚无结果 |
+| 40k | place_dual_shoes_left_oppo_cam | 已提交，按顺序执行 | 尚无结果 |
+| 40k | stack_blocks_two_left_oppo_cam | 已提交，按顺序执行 | 尚无结果 |
+| 40k | stack_bowls_two_left_oppo_cam | 已提交，按顺序执行 | 尚无结果 |
+| 30k | blocks_ranking_rgb_left_oppo_cam | 已提交，按顺序执行 | 尚无结果 |
+| 30k | blocks_ranking_size_left_oppo_cam | 已提交，按顺序执行 | 尚无结果 |
+| 30k | place_bread_basket_left_oppo_cam | 已提交，按顺序执行 | 尚无结果 |
+| 30k | place_bread_skillet_left_oppo_cam | 已提交，按顺序执行 | 尚无结果 |
+| 30k | place_burger_fries_left_oppo_cam | 已提交，按顺序执行 | 尚无结果 |
+| 30k | place_can_basket_left_oppo_cam | 已提交，按顺序执行 | 尚无结果 |
+| 30k | place_cans_plasticbox_left_oppo_cam | 已提交，按顺序执行 | 尚无结果 |
+| 30k | place_dual_shoes_left_oppo_cam | 已提交，按顺序执行 | 尚无结果 |
+| 30k | stack_blocks_two_left_oppo_cam | 已提交，按顺序执行 | 尚无结果 |
+| 30k | stack_bowls_two_left_oppo_cam | 已提交，按顺序执行 | 尚无结果 |
+| 20k | blocks_ranking_rgb_left_oppo_cam | 已提交，按顺序执行 | 尚无结果 |
+| 20k | blocks_ranking_size_left_oppo_cam | 已提交，按顺序执行 | 尚无结果 |
+| 20k | place_bread_basket_left_oppo_cam | 已提交，按顺序执行 | 尚无结果 |
+| 20k | place_bread_skillet_left_oppo_cam | 已提交，按顺序执行 | 尚无结果 |
+| 20k | place_burger_fries_left_oppo_cam | 已提交，按顺序执行 | 尚无结果 |
+| 20k | place_can_basket_left_oppo_cam | 已提交，按顺序执行 | 尚无结果 |
+| 20k | place_cans_plasticbox_left_oppo_cam | 已提交，按顺序执行 | 尚无结果 |
+| 20k | place_dual_shoes_left_oppo_cam | 已提交，按顺序执行 | 尚无结果 |
+| 20k | stack_blocks_two_left_oppo_cam | 已提交，按顺序执行 | 尚无结果 |
+| 20k | stack_bowls_two_left_oppo_cam | 已提交，按顺序执行 | 尚无结果 |
+| 10k | blocks_ranking_rgb_left_oppo_cam | 已提交，按顺序执行 | 尚无结果 |
+| 10k | blocks_ranking_size_left_oppo_cam | 已提交，按顺序执行 | 尚无结果 |
+| 10k | place_bread_basket_left_oppo_cam | 已提交，按顺序执行 | 尚无结果 |
+| 10k | place_bread_skillet_left_oppo_cam | 已提交，按顺序执行 | 尚无结果 |
+| 10k | place_burger_fries_left_oppo_cam | 已提交，按顺序执行 | 尚无结果 |
+| 10k | place_can_basket_left_oppo_cam | 已提交，按顺序执行 | 尚无结果 |
+| 10k | place_cans_plasticbox_left_oppo_cam | 已提交，按顺序执行 | 尚无结果 |
+| 10k | place_dual_shoes_left_oppo_cam | 已提交，按顺序执行 | 尚无结果 |
+| 10k | stack_blocks_two_left_oppo_cam | 已提交，按顺序执行 | 尚无结果 |
+| 10k | stack_bowls_two_left_oppo_cam | 已提交，按顺序执行 | 尚无结果 |
+
+## 2026-12-04 - BAAI PI0.5 30k, 20k, 10k ten-task RoboTwin evaluation
+
+Status: running sequentially on the `emix` RTX 5090 container; checkpoint 30k download started on 2026-12-04. Source protocol: `configs/scripts/pi05_baai_eval_30k_20k_10k.yaml`; command: `python scripts/experiment.py pi05-baai-eval-30k-20k-10k --mode run`. Checkpoints are downloaded from ModelScope `longRat/emix-pi05-ckpt-base-1130` in the order 30k, 20k, 10k, using only `pretrained_model` files. Each checkpoint uses the same ten tasks, prompts, dataset metadata, evaluation seed 0, 100 episodes per task, Piper distance 0.6 m, video setting, simulator and policy environments, and runtime evaluation code as the completed 40k evaluation. Output is `outputs/pi05-baai-eval-30k-20k-10k/<step>/`; the root `.complete` is written only after all 30 task evaluations finish. The RoboTwin source revision difference documented for the 40k evaluation also applies.
+
+---
+
+## 2026-12-03 - BAAI PI0.5 40k ten-task RoboTwin evaluation
+
+Status: completed on 2026-12-04. All ten tasks finished 100 episodes each (1,000 total); 564 successes (56.4%). The runner wrote its completion marker and exited without an error. A one-episode blocks_ranking smoke evaluation succeeded (1/1) on 2026-12-03; torch.compile was disabled only during evaluation to avoid repeated compilation in each task process. The editable protocol is `configs/scripts/pi05_baai_eval_40k.yaml`; the only launch entry is `python scripts/experiment.py pi05-baai-eval-40k --mode run`. The source model is the 40k `pretrained_model` directory from the public `longRat/emix-pi05-ckpt-base-1130` repository on modelscope.ai. Ten left-oppo-camera tasks each use 100 expert-filtered episodes, evaluation seed 0, Piper distance 0.6 m, and the training dataset metadata and qpos parquet files. The simulator and policy run in separate `emix-twin` and `emix` environments. Artifacts are under `outputs/pi05-baai-eval-40k/` on the data disk.
+
+The project source was copied from the BAAI training checkout (main branch, last source revision date 2026-11-27). The parent repository references a RoboTwin submodule revision no longer fetchable from its remote, so this container uses the fork `emix` branch with last source revision date 2026-10-28. The branch has all ten required task configurations. This version difference should be retained with evaluation results. The local evaluation resume identity stores canonical configuration text, without hash-based verification. Downloaded checkpoint and asset files are checked by file size and required paths.
+
+---
+
 ## 2026-11-25 - BAAI ten-task PI0.5 full fine-tuning baseline
 
-Status: prepared; no training job has been submitted. The complete ModelScope dataset (12,657 files, 18.76 GiB) is in shared storage with no LFS pointers, and the ten-task mock loaded 1,407,234 frames and a 50-by-7 action sample. The shared training environment archive and PI0.5 base-model cache are ready. PaliGemma access still requires the submitter to set an authorized HF_TOKEN. This protocol uses the ten 300-episode left_oppo_cam LeRobot v3 datasets from ModelScope longRat/EmixData1122, totaling 1,407,234 frames at 17 FPS. All source files are stored under /home/zylong/EmixData1122. The training job uses one 80 GB A800 and writes checkpoints and logs to the shared /home/zylong/EMIX directory. Evaluation is performed in a separate container later.
+Status: scheduled training attempts failed before the first optimizer step; the runner is prepared for a fresh launch. The complete ModelScope dataset (12,657 files, 18.76 GiB) is in shared storage with no LFS pointers, and the ten-task mock loaded 1,407,234 frames and a 50-by-7 action sample. The shared training environment archive and PI0.5 base-model cache are ready. An authorized HF_TOKEN is already read by the BAAI launch script from hf_token.txt. This protocol uses the ten 300-episode left_oppo_cam LeRobot v3 datasets from ModelScope longRat/EmixData1122, totaling 1,407,234 frames at 17 FPS. All source files are stored under /home/zylong/EmixData1122. The training job uses one 80 GB A800 and writes checkpoints and logs to the shared /home/zylong/EMIX directory. Evaluation is performed in a separate container later.
 
-The baseline starts from lerobot/pi05_base and trains all PI0.5 parameters: no LoRA, no frozen vision encoder, and no expert-only restriction. It uses LeRobot 0.4.4 fine-tuning settings: bfloat16, gradient checkpointing, torch.compile, the policy optimizer preset with peak learning rate 2.5e-5, 1,000 warmup steps, cosine decay over 300,000 optimizer steps to 2.5e-6, and quantile normalization from dataset metadata. The per-step batch size is 32 with grad_accum_steps=1, eight data workers, one observation, and a 50-action chunk. Seed is 0. At 300,000 optimizer steps, 9.6 million frame samples correspond to about 6.8 dataset passes. Save a checkpoint every 50,000 steps; 100k, 200k, and 300k are the evaluation handoff milestones. Only the newest checkpoint keeps optimizer state; earlier model weights remain available for later evaluation.
+The baseline starts from lerobot/pi05_base and trains all PI0.5 parameters: no LoRA, no frozen vision encoder, and no expert-only restriction. It uses LeRobot 0.4.4 fine-tuning settings: bfloat16, gradient checkpointing, torch.compile, the policy optimizer preset with peak learning rate 2.5e-5, 1,000 warmup steps, cosine decay over 40,000 optimizer steps to 2.5e-6, and quantile normalization from dataset metadata. The per-step batch size is 32 with grad_accum_steps=1, eight data workers, one observation, and a 50-action chunk. Seed is 0. At 40,000 optimizer steps, 1.28 million frame samples correspond to about 0.91 dataset passes. AdamW weight decay is 0.075 (the original 0.01 scaled by 300k/40k to approximately preserve cumulative decay). Save a checkpoint every 10,000 steps; 10k, 20k, 30k, and 40k are the evaluation handoff milestones. Only the newest checkpoint keeps optimizer state; earlier model weights remain available for later evaluation.
 
-The sole editable protocol configuration is configs/scripts/pi05_baai_baseline.yaml. The scheduled-container entry point is bash /home/zylong/EMIX/scripts/baai_train_pi05.sh. The bootstrap unpacks the training-only environment archive into local /tmp and then calls python -u scripts/experiment.py pi05-baai-baseline --mode run. Set HF_TOKEN in the task environment after accepting the gated google/paligemma-3b-pt-224 model license. The PI0.5 base model uses the shared Hugging Face mirror cache. This runner prepares and validates the ten-task dataset, checks the allocated GPU and pretrained weights, and launches training only. It does not launch RoboTwin evaluation.
+The sole editable protocol configuration is configs/scripts/pi05_baai_baseline.yaml. The scheduled-container entry point is bash /home/zylong/EMIX/scripts/baai_train_pi05.sh. The bootstrap unpacks the training-only environment archive into local /tmp and then calls python -u scripts/experiment.py pi05-baai-baseline --mode run. The launch script reads HF_TOKEN from the existing project token file for gated google/paligemma-3b-pt-224 access. The PI0.5 base model uses the shared Hugging Face mirror cache. This runner prepares and validates the ten-task dataset, checks the allocated GPU and pretrained weights, and launches training only. It does not launch RoboTwin evaluation.
+
+2026-11-29 update: the latest BAAI attempt exited before training because the optional EMIX debug exporter imported matplotlib while debug export was disabled. The exporter now returns before that import when disabled. The original launch command and bootstrap environment archive remain the same. Previous failed attempts left only configuration snapshots in the output directory; the runner now clears only those verified metadata files before a fresh launch, while still rejecting any other non-checkpoint output. A 2026-11-29 retry exposed the downstream training directory guard, which required this cleanup.
 
 ---
 

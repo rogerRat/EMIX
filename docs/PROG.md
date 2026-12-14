@@ -52,7 +52,7 @@ GIL 和其他未知异常继续上报。11:20 重启正式队列，复用训练�
 
 ## 2026-10-30：Patch 批次结果归档；sin-v0-seg 小时巡检已挂载
 
-sin-v0-patch 有效正式批次的 BaselineDP / EMIX Mix DP / Patch DP 十任务指标已统一核对，每臂均为 1,000 次评估。总体成功数为 387/1000、383/1000、383/1000（38.7%、38.3%、38.3%）；Patch 相对 baseline 3 胜、2 平、5 负，单 seed 结果只作描述性报告。详情与结论边界见 docs/RESULTS.md 和 docs/results/20261030-sin-v0-patch-results.md。30 份 metrics、当时留存的训练/评估产物、日志和配置已独立复制到 /root/autodl-tmp/archive/sin-v0-patch-oppo-20261030/；源输出、数据与索引未移动。
+sin-v0-patch 有效正式批次的 BaselineDP / EMIX Mix DP / Patch DP 十任务指标已统一核对，每臂均为 1,000 次评估。总体成功数为 387/1000、383/1000、383/1000（38.7%、38.3%、38.3%）；Patch 相对 baseline 3 胜、2 平、5 负，单 seed 结果只作描述性报告。详情与结论边界见 docs/RESULT.md 和 docs/results/20261030-sin-v0-patch-results.md。30 份 metrics、当时留存的训练/评估产物、日志和配置已独立复制到 /root/autodl-tmp/archive/sin-v0-patch-oppo-20261030/；源输出、数据与索引未移动。
 
 sin-v0-seg 小时巡检在 WSL 中无法使用 Codex：Codex CLI 登录刷新被服务端以 unsupported_country_region_territory（403）拒绝，因此未在 WSL 安装无效巡检任务，也保留其原有 crontab。按用户的本机回退要求，已在本机 scratch 目录运行 Codex 的只读 SSH 检查，并建立 tmux 会话 sin-v0-seg-watch。WSL 本身可用，但 macOS crontab 安装在当前执行环境挂起；现改用用户级 LaunchAgent，每 3600 秒触发同一个 Codex SSH 巡检脚本。脚本只通过 ssh emix 访问/修复项目；本机文件仅保存 prompt、日志和调度配置。会话可用 tmux attach -t sin-v0-seg-watch 查看。巡检规则保留四臂配置和训练协议一致性，不为追 GPU 利用率而改动 batch/seed/optimizer/num_workers 等控制条件。
 
