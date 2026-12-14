@@ -1,0 +1,18 @@
+# PI0 single-task baseline and EMIX suite; two variants per task.
+# Last modified: 2026-12-14.
+protocol:
+  name: pi0-baai-single-task-suite
+  training_seed: 0
+tasks:
+  - blocks_ranking_rgb_left_oppo_cam
+  - blocks_ranking_size_left_oppo_cam
+  - place_bread_basket_left_oppo_cam
+  - place_bread_skillet_left_oppo_cam
+  - place_burger_fries_left_oppo_cam
+  - place_can_basket_left_oppo_cam
+  - place_cans_plasticbox_left_oppo_cam
+  - place_dual_shoes_left_oppo_cam
+  - stack_blocks_two_left_oppo_cam
+  - stack_bowls_two_left_oppo_cam
+variants: [baseline, emix]
+order: task-major

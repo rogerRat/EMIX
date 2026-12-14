@@ -21,9 +21,9 @@ def prepare(spec):
     config = _make_train_config(spec)
     baseline = yaml.safe_load((ROOT / "configs/scripts/pi0_baai_baseline.yaml").read_text())
     if (spec["training"] != baseline["training"] or
-            spec["sources"]["tasks"] != baseline["sources"]["tasks"] or
+            not set(spec["sources"]["tasks"]).issubset(set(baseline["sources"]["tasks"])) or
             spec["protocol"]["training_seed"] != baseline["protocol"]["training_seed"]):
-        raise ValueError("The approved training parameters must match the PI0 Baseline")
+        raise ValueError("The approved training parameters and task scope must match the PI0 Baseline")
     settings = spec["emix"]
     dataset_root = Path(config["dataset"]["root"])
     repo_ids = config["dataset"]["repo_ids"]

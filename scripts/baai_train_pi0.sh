@@ -4,7 +4,7 @@ set -uo pipefail
 
 project_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 archive=${EMIX_ENV_ARCHIVE:-/share/project/emix-zylong/emix-env.tar}
-protocol=${1:-pi0-baai-all}
+protocol=${1:-pi0-baai-single-task-suite}
 
 run_one() {
   local target_protocol="$1"
@@ -102,8 +102,12 @@ PYGPU
     echo "[train] starting $target_protocol"
     "$env_root/bin/python" -u scripts/experiment.py "$target_protocol" --mode "${EMIX_MODE:-run}"
     if [[ "${EMIX_MODE:-run}" == run ]]; then
-      test -s "$project_root/outputs/$target_protocol/checkpoints/last/pretrained_model/model.safetensors"
-      touch "$project_root/outputs/$target_protocol/.complete"
+      if [[ "$target_protocol" == pi0-baai-single-task-suite ]]; then
+        test -f "$project_root/outputs/pi0-baai-single-task-suite/.complete"
+      else
+        test -s "$project_root/outputs/$target_protocol/checkpoints/last/pretrained_model/model.safetensors"
+        touch "$project_root/outputs/$target_protocol/.complete"
+      fi
     fi
   ) 2>&1 | tee "$log_file"
   local pipeline_status=("${PIPESTATUS[@]}")
@@ -122,6 +126,9 @@ case "$protocol" in
     ;;
   pi0-baai-all)
     run_one pi0-baai-baseline && run_one pi0-baai-emix
+    ;;
+  pi0-baai-single-task-suite)
+    run_one pi0-baai-single-task-suite
     ;;
   *)
     echo "Unsupported training protocol: $protocol" >&2
