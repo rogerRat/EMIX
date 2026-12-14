@@ -151,6 +151,9 @@ def _build_make_pre_post_processors():
         if name == "smolvla":
             from lerobot.policies.smolvla.processor_smolvla import make_smolvla_pre_post_processors
             return make_smolvla_pre_post_processors(policy_cfg, dataset_stats=dataset_stats)
+        if name == "pi0":
+            from lerobot.policies.pi0.processor_pi0 import make_pi0_pre_post_processors
+            return make_pi0_pre_post_processors(policy_cfg, dataset_stats=dataset_stats)
         if name == "pi05":
             from lerobot.policies.pi05.processor_pi05 import make_pi05_pre_post_processors
             return make_pi05_pre_post_processors(policy_cfg, dataset_stats=dataset_stats)
@@ -173,12 +176,14 @@ def _patch_policy_factory() -> None:
         "act": ("lerobot.policies.act.configuration_act", "ACTConfig"),
         "diffusion": ("lerobot.policies.diffusion.configuration_diffusion", "DiffusionConfig"),
         "smolvla": ("lerobot.policies.smolvla.configuration_smolvla", "SmolVLAConfig"),
+        "pi0": ("lerobot.policies.pi0.configuration_pi0", "PI0Config"),
         "pi05": ("lerobot.policies.pi05.configuration_pi05", "PI05Config"),
     }
     builtin_models = {
         "act": ("lerobot.policies.act.modeling_act", "ACTPolicy"),
         "diffusion": ("lerobot.policies.diffusion.modeling_diffusion", "DiffusionPolicy"),
         "smolvla": ("lerobot.policies.smolvla.modeling_smolvla", "SmolVLAPolicy"),
+        "pi0": ("lerobot.policies.pi0.modeling_pi0", "PI0Policy"),
         "pi05": ("lerobot.policies.pi05.modeling_pi05", "PI05Policy"),
     }
 

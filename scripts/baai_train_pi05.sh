@@ -1,20 +1,37 @@
 #!/usr/bin/env bash
-# Launch the training-only PI0.5 baseline in a BAAI scheduled GPU container.
+# Bootstrap training-only PI0.5 in a BAAI scheduled GPU container.
 set -uo pipefail
 
-project_root=/home/zylong/EMIX
-archive=${EMIX_ENV_ARCHIVE:-/home/zylong/emix-env.tar}
-env_root=/tmp/emix-env
-log_dir=${EMIX_JOB_LOG_DIR:-$project_root/job-logs}
+project_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+archive=${EMIX_ENV_ARCHIVE:-/share/project/emix-zylong/emix-env.tar}
+protocol=${1:-pi05-baai-baseline}
+case "$protocol" in
+  pi05-baai-baseline)
+    env_root=/tmp/emix-env
+    log_dir=${EMIX_JOB_LOG_DIR:-$project_root/job-logs}
+    ;;
+  pi05-baai-emix)
+    env_root=/tmp/emix-env
+    log_dir=${EMIX_JOB_LOG_DIR:-$project_root/logs/$protocol}
+    ;;
+  *)
+    echo "Unsupported training protocol: $protocol" >&2
+    exit 2
+    ;;
+esac
 
 mkdir -p "$log_dir" || exit 1
 run_id="$(date -u +%Y%m%dT%H%M%SZ)-$$"
-log_file="$log_dir/pi05-baai-baseline-$run_id.log"
-status_file="$log_dir/pi05-baai-baseline-$run_id.exit"
+log_file="$log_dir/$protocol-$run_id.log"
+status_file="$log_dir/$protocol-$run_id.exit"
 ln -sfn "$(basename "$log_file")" "$log_dir/latest.log"
 
 run_main() (
   set -Eeuo pipefail
+  if [[ "$protocol" == pi05-baai-emix ]]; then
+    exec 9>"$project_root/logs/.pi05-baai-emix.lock"
+    flock -n 9 || { echo "An EMIX task is already running" >&2; exit 1; }
+  fi
   trap 'rc=$?; printf "[error] line=%s exit=%s\n" "$LINENO" "$rc" >&2' ERR
   printf "[start] run=%s utc=%s host=%s uid=%s\n" "$run_id" "$(date -u +%FT%TZ)" "$(hostname)" "$(id -u)"
   printf "[paths] project=%s archive=%s env=%s\n" "$project_root" "$archive" "$env_root"
@@ -27,18 +44,20 @@ run_main() (
     echo "Missing shared EMIX checkout: $project_root" >&2
     exit 1
   fi
-  token_file="$project_root/hf_token.txt"
-  if [[ ! -r "$token_file" ]]; then
-    echo "Missing readable Hugging Face token file: $token_file" >&2
-    exit 1
+  if [[ -z "${HF_TOKEN:-}" ]]; then
+    token_file="$project_root/hf_token.txt"
+    if [[ ! -r "$token_file" ]]; then
+      echo "Missing readable Hugging Face token file: $token_file" >&2
+      exit 1
+    fi
+    HF_TOKEN="$(tr -d '\r\n' < "$token_file")"
+    if [[ -z "$HF_TOKEN" ]]; then
+      echo "Hugging Face token file is empty: $token_file" >&2
+      exit 1
+    fi
+    export HF_TOKEN
+    echo "[auth] HF_TOKEN loaded from project file"
   fi
-  HF_TOKEN="$(tr -d '\r\n' < "$token_file")"
-  if [[ -z "$HF_TOKEN" ]]; then
-    echo "Hugging Face token file is empty: $token_file" >&2
-    exit 1
-  fi
-  export HF_TOKEN
-  echo "[auth] HF_TOKEN loaded from project file"
 
   if [[ ! -f "$env_root/.emix-ready" ]]; then
     rm -rf "$env_root"
@@ -95,12 +114,16 @@ print(f"[gpu] {properties.name}, {properties.total_memory / 1024**3:.1f} GiB", f
 PYGPU
 
   export PYTHONPATH="$project_root${PYTHONPATH:+:$PYTHONPATH}"
-  export HF_HOME="${HF_HOME:-/home/zylong/hf-cache}"
+  export HF_HOME="${HF_HOME:-$project_root/data/hf-cache}"
   export HF_ENDPOINT="${HF_ENDPOINT:-https://hf-mirror.com}"
   export HF_HUB_DOWNLOAD_TIMEOUT="${HF_HUB_DOWNLOAD_TIMEOUT:-90}"
   cd "$project_root"
-  echo "[train] starting PI0.5 baseline"
-  "$env_root/bin/python" -u scripts/experiment.py pi05-baai-baseline --mode run
+  echo "[train] starting $protocol"
+  "$env_root/bin/python" -u scripts/experiment.py "$protocol" --mode "${EMIX_MODE:-run}"
+  if [[ "$protocol" == pi05-baai-emix && "${EMIX_MODE:-run}" == run ]]; then
+    test -s "$project_root/outputs/$protocol/checkpoints/last/pretrained_model/model.safetensors"
+    touch "$project_root/outputs/$protocol/.complete"
+  fi
 )
 
 run_main 2>&1 | tee "$log_file"

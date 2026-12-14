@@ -34,9 +34,10 @@ class EmixLoaderSettings:
     """Policy-independent EMIX loader settings."""
 
     policy_type: str
+    # Default EMIX practice: direct video/frame linear superposition (not patch) with alpha ~ Beta(2, 2).
     mixup_alpha_mode: str = "beta"
     mixup_alpha_value: float | None = None
-    mixup_beta: float = 1.6
+    mixup_beta: float = 2.0
     mixup_visual_keys: list[str] | None = None
     mixup_state_mode: str = "anchor"
     mixup_image_mode: str = "linear"

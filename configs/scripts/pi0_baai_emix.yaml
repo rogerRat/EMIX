@@ -1,0 +1,61 @@
+# Training-only multi-task PI0 EMIX protocol for one A800 80 GB GPU.
+# Default EMIX practice: direct video/frame linear superposition (not patch) with alpha ~ Beta(2, 2).
+# Last modified: 2026-12-12.
+protocol:
+  name: pi0-baai-emix
+  training_seed: 0
+  method: emix_full_finetune
+  milestone_steps: [10000, 20000, 30000, 40000]
+sources:
+  dataset_root: /home/wushihan/EMIX/data/lerobot_v3
+  tasks:
+    - blocks_ranking_rgb_left_oppo_cam
+    - blocks_ranking_size_left_oppo_cam
+    - place_bread_basket_left_oppo_cam
+    - place_bread_skillet_left_oppo_cam
+    - place_burger_fries_left_oppo_cam
+    - place_can_basket_left_oppo_cam
+    - place_cans_plasticbox_left_oppo_cam
+    - place_dual_shoes_left_oppo_cam
+    - stack_blocks_two_left_oppo_cam
+    - stack_bowls_two_left_oppo_cam
+training:
+  pretrained_path: lerobot/pi0_base
+  batch_size: 32
+  grad_accum_steps: 1
+  num_workers: 8
+  steps: 40000
+  save_freq: 10000
+  log_freq: 100
+  video_backend: torchcodec
+  device: cuda
+  dtype: bfloat16
+  compile_model: true
+  gradient_checkpointing: true
+  freeze_vision_encoder: false
+  train_expert_only: false
+  optimizer_lr: 0.000025
+  optimizer_weight_decay: 0.01
+  scheduler_warmup_steps: 1000
+  scheduler_decay_steps: 40000
+  scheduler_decay_lr: 0.0000025
+  n_obs_steps: 1
+  chunk_size: 50
+  n_action_steps: 50
+  push_to_hub: false
+emix:
+  # Default EMIX practice: pooled multi-task frames, direct linear image/video mix (not patch), Beta(2, 2).
+  pair_scope: pooled
+  mixup:
+    image_mode: linear
+    alpha_mode: beta
+    beta: 2.0
+    state_mode: anchor
+    loss_weight: 1.0
+    detect_overlap:
+      enable: false
+      refuse_ratio: 0.33
+  scheduler:
+    type: logarithmic
+    start_batch_prob: 0.6
+    end_batch_prob: 0.0

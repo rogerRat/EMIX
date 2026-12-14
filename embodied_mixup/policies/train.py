@@ -37,7 +37,7 @@ from .utils.checkpoint import (
 LOGGER = logging.getLogger(__name__)
 CODEBASE_VERSION = "v3.0"
 EMIX_TRAINING_MODES = frozenset({"default", "mixed", "emix"})
-EMIX_MIXED_POLICY_TYPES = frozenset({"emix_diffusion", "emix_smolvla"})
+EMIX_MIXED_POLICY_TYPES = frozenset({"emix_diffusion", "emix_smolvla", "emix_pi0", "emix_pi05"})
 
 
 # --- Config models ---
@@ -528,8 +528,8 @@ def _create_dataset_and_policy(cfg: EmixTrainConfig):
 
     if cfg.dataset_repo_ids is not None:
         from .utils.multi_dataset import load_multi_dataset
-        if cfg.policy_cfg.type not in {"smolvla", "emix_smolvla", "pi05"}:
-            raise ValueError("Multi-task datasets are supported only for SmolVLA and PI0.5")
+        if cfg.policy_cfg.type not in {"smolvla", "emix_smolvla", "pi0", "emix_pi0", "pi05", "emix_pi05"}:
+            raise ValueError("Multi-task datasets are supported only for SmolVLA, PI0, and PI0.5")
         ds_meta, base_dataset = load_multi_dataset(
             cfg.dataset_root, cfg.dataset_repo_ids, cfg.policy_cfg, cfg.video_backend,
         )
@@ -610,6 +610,11 @@ def _build_emix_dataset(cfg: EmixTrainConfig):
         video_backend=cfg.video_backend,
     )
     if cfg.dataset_repo_ids is not None:
+        import json
+        manifest = json.loads(Path(cfg.policy_cfg.emix_index_path).read_text())
+        if manifest.get("pair_scope") == "pooled":
+            from .utils.pooled_mix import PooledMixDataset
+            return PooledMixDataset(manifest, cfg.policy_cfg, cfg.video_backend)
         from .utils.multi_index import MultiTaskEmixDataset
         return MultiTaskEmixDataset(
             cfg.policy_cfg.emix_index_path, cfg.dataset_repo_ids,
@@ -859,9 +864,11 @@ def _snapshot_payload(cfg: EmixTrainConfig, resume_cfg: ResumeConfig, start_step
 def _make_emix_debug_exporter(cfg: EmixTrainConfig):
     """Create the optional training-input snapshot exporter."""
 
-    from embodied_mixup.visualization.emix_debug import EmixDebugExporter, EmixDebugSettings
-
     debug_payload = dict(cfg.training_debug or (cfg.emix or {}).get("debug") or {})
+    if not debug_payload.get("enabled", False):
+        return None
+
+    from embodied_mixup.visualization.emix_debug import EmixDebugExporter, EmixDebugSettings
     settings = EmixDebugSettings.from_payload(
         debug_payload,
         default_output_dir=cfg.output_dir / "emix_debug",

@@ -24,6 +24,8 @@ class EmixLoaderRegistration:
 EMIX_LOADER_REGISTRY: dict[str, EmixLoaderRegistration] = {
     "emix_act": EmixLoaderRegistration(policy_type="emix_act", include_task=False),
     "emix_diffusion": EmixLoaderRegistration(policy_type="emix_diffusion", include_task=False),
+    "emix_pi0": EmixLoaderRegistration(policy_type="emix_pi0", include_task=True),
+    "emix_pi05": EmixLoaderRegistration(policy_type="emix_pi05", include_task=True),
     "emix_smolvla": EmixLoaderRegistration(policy_type="emix_smolvla", include_task=True),
 }
 
@@ -53,7 +55,7 @@ def make_emix_loader(
         policy_type=policy_type,
         mixup_alpha_mode=str(getattr(loader_cfg, "mixup_alpha_mode", "beta")),
         mixup_alpha_value=getattr(loader_cfg, "mixup_alpha_value", None),
-        mixup_beta=float(getattr(loader_cfg, "mixup_beta", 1.6)),
+        mixup_beta=float(getattr(loader_cfg, "mixup_beta", 2.0)),
         mixup_visual_keys=getattr(loader_cfg, "mixup_visual_keys", None),
         mixup_state_mode=str(getattr(loader_cfg, "mixup_state_mode", "anchor")),
         mixup_image_mode=str(getattr(loader_cfg, "mixup_image_mode", "linear")),

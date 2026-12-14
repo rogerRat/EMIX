@@ -13,7 +13,8 @@ class EmixDiffusionConfig(DiffusionConfig):
     """Diffusion config extended for continuous-action Emix training."""
 
     emix_index_path: str = ""
-    mixup_beta: float = 1.6
+    # Default EMIX practice: direct video/frame linear superposition (not patch) with alpha ~ Beta(2, 2).
+    mixup_beta: float = 2.0
     mixup_alpha_mode: str = "beta"
     mixup_alpha_value: float | None = None
     mixup_loss_weight: float = 1.0
