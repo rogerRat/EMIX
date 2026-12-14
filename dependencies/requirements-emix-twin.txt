@@ -33,3 +33,6 @@ ffmpeg
 
 # EMIX online evaluation imports project helpers from the local checkout.
 -e ..
+
+# virtualenv requires the 3.x API; Torch alone allows 4.x.
+filelock>=3.24.2,<4

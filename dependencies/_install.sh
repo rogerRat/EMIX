@@ -46,8 +46,8 @@ conda activate "${ENV_NAME}"
 # shared libraries available; PyAV is much slower for EMIX frame-at-a-time reads.
 if command -v apt-get >/dev/null 2>&1 && command -v ldconfig >/dev/null 2>&1; then
     if ! command -v ffmpeg >/dev/null 2>&1 || \
-       ! ldconfig -p | grep -qE "libavdevice\.so\.[0-9]+" || \
-       ! ldconfig -p | grep -qE "libavfilter\.so\.[0-9]+"; then
+       ! ldconfig -p | grep -E "libavdevice\.so\.[0-9]+" >/dev/null || \
+       ! ldconfig -p | grep -E "libavfilter\.so\.[0-9]+" >/dev/null; then
         run_privileged() {
             if [[ "$EUID" -eq 0 ]]; then
                 "$@"
