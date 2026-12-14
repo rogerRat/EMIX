@@ -734,4 +734,4 @@ left50/contact-v1 | 左臂原判据 | 三个试点准备中，暂无结果 | doc
 
 ## 2026-12-15 单臂任务 / 全量桌面规划
 
-left50/centered-v1 | 41 个候选，9 个单列 | 准备中，无结果 | docs/exp/left50/centered-v1/exp.md
+left50/centered-v1 | 41 个候选，9 个单列 | 运行中，adjust_bottle 前 19 个 seed 成功 2 个，初始化拒绝 5 个，未满 100，尚未验收 | docs/exp/left50/centered-v1/exp.md
