@@ -38,7 +38,7 @@ def main():
     if len(tasks) != 41:
         raise ValueError(tasks)
     for name in tasks:
-        if (OUT / name / ".complete").exists() and args.mode == "run":
+        if (OUT / name / "views/.published").exists() and args.mode == "run":
             continue
         for camera in CENTERED_BATCH_VARIANTS:
             variant = name + ("_" if camera == "left_oppo_cam" else "_left_") + camera
@@ -95,6 +95,12 @@ def main():
         summary = dict(task=name, attempts=len(rows), successes=count, rate=count / len(rows),
                        passed=count >= CFG["minimum_successes"])
         (folder / "summary.json").write_text(json.dumps(summary, indent=2))
+        from views import render_views, publish
+        seed = next((r["seed"] for r in rows if r["success"]),
+                    next((r["seed"] for r in rows if "bounds" in r), 0))
+        report = render_views(name, seed, folder, config)
+        publish(ROOT, name, rows, report)
+        (folder / "views/.published").touch()
         (folder / ".complete").touch()
         log("end", f"{summary} elapsed={time.monotonic()-START:.1f}s output={folder}")
         os.execv(sys.executable, [sys.executable, "-u", str(Path(__file__).resolve()), "--mode", "run"])

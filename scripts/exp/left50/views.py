@@ -1,0 +1,59 @@
+"""Render six actual head cameras for one recorded seed."""
+import json
+import subprocess
+from pathlib import Path
+
+import numpy as np
+from PIL import Image
+
+
+def render_views(name, seed, folder, config):
+    from envs import import_task_env
+    from envs.left.left_task_base import CENTERED_BATCH_VARIANTS
+    from copy import deepcopy
+
+    dest = folder / "views"
+    dest.mkdir(exist_ok=True)
+    report = {}
+    for camera in CENTERED_BATCH_VARIANTS:
+        variant = name + ("_" if camera == "left_oppo_cam" else "_left_") + camera
+        task = getattr(import_task_env(variant), variant)()
+        opts = deepcopy(config)
+        opts.update(task_name=variant, task_config=variant)
+        try:
+            task.setup_demo(now_ep_num=0, seed=seed, **opts)
+            task._update_render()
+            task.cameras.update_picture()
+            rgb = task.cameras.get_rgb()["head_camera"]["rgb"]
+            ids = task.cameras.get_instance_ids()["head_camera"]["instance_id"]
+            pixels = {}
+            for side in ("left", "right"):
+                arm = getattr(task.robot, side + "_entity")
+                links = [link.entity.per_scene_id for link in arm.get_links()]
+                pixels[side] = int(np.isin(ids, links).sum())
+            pixels["objects"] = int(np.isin(ids, [int(k) for k in task.spawn_bounds]).sum())
+            Image.fromarray(rgb).save(dest / (camera + ".png"))
+            report[camera] = dict(seed=seed, pixels=pixels,
+                                  passed=pixels["left"] > 0 and pixels["right"] == 0
+                                  and pixels["objects"] > 0 and bool(np.ptp(rgb)))
+        finally:
+            task.close_env()
+    (dest / "summary.json").write_text(json.dumps(report, indent=2))
+    return report
+
+
+def publish(root, name, rows, report):
+    doc = root / "docs/SingleArmTaskDev.md"
+    passed = sum(v["passed"] for v in report.values())
+    successes = sum(row["success"] for row in rows)
+    lines = doc.read_text().splitlines()
+    for i, line in enumerate(lines):
+        if line.startswith(f"| `{name}` |"):
+            lines[i] = (f"| `{name}` | "
+                        + ("达标" if successes >= 10 and passed == 6 else "需复核")
+                        + f" | {successes} / {len(rows)} | 六视角初始帧通过 {passed}/6。 |")
+    doc.write_text("\n".join(lines) + "\n")
+    rel = str(doc.relative_to(root))
+    if subprocess.run(["git","diff","--quiet","--",rel], cwd=root).returncode:
+        subprocess.run(["git","commit","--only","-m",f"Record {name} seed and view results","--",rel], cwd=root, check=True)
+    subprocess.run(["git","push","origin","HEAD:dev/ev-dg"], cwd=root, check=True)
