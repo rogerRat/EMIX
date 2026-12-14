@@ -278,6 +278,13 @@ if [[ "$OIDN_MODE" == force || ( "$OIDN_MODE" == auto && "$needs_oidn" == 1 ) ]]
         -DOIDN_APPS=OFF -DOIDN_BUILD_TESTING=OFF \
         -DOIDN_INSTALL_DEPENDENCIES=OFF \
         -DCMAKE_PREFIX_PATH="$CONDA_PREFIX" -DCUDAToolkit_ROOT="$CONDA_PREFIX"
+    # OIDN configures CUDA in a nested CMake project. Conda puts the
+    # driver stub under targets, outside older FindCUDAToolkit search paths.
+    # Keep stubs out of runtime LD_LIBRARY_PATH.
+    local_stub="$CONDA_PREFIX/targets/$(uname -m)-linux/lib/stubs"
+    if [[ -f "$local_stub/libcuda.so" ]]; then
+        export CMAKE_LIBRARY_PATH="$local_stub${CMAKE_LIBRARY_PATH:+:$CMAKE_LIBRARY_PATH}"
+    fi
     cmake --build "$oidn_build" --parallel "${OIDN_BUILD_JOBS:-2}"
     cmake --install "$oidn_build"
     sapien_oidn_dir="$($PYTHON_BIN - <<'PY'
