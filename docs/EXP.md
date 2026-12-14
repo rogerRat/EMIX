@@ -1,9 +1,15 @@
-## 2026-12-12 PI0 十任务全参数 Baseline 与 EMIX
+## 2026-12-14 PI0 十任务单任务 Base/EMIX 20 模型
 
 | 批次 | 工作 | 状态 | 结果 | 文档 |
 |---|---|---|---|---|
-| pi0-baai-baseline | 十任务全参数微调 lerobot/pi0_base，40k 步，10k 保存，WD=0.01 | 运行中（tmux `pi0-baai-train` 队列首位） | 暂无 | docs/exp/pi0-baai-baseline/exp.md |
-| pi0-baai-emix | 十任务全池 EMIX（linear + Beta(2,2)），40k 步，10k 保存，WD=0.01 | 排队中（紧随 baseline 串行启动） | 暂无 | docs/exp/pi0-baai-emix/exp.md |
+| pi0-baai-single-task/20models-20261214 | 每个任务分别训练 Base 与 EMIX，共 20 个独立模型 | 运行中，首个 Base 模型初始化 | 尚无本批次指标 | docs/exp/pi0-baai-single-task/20models-20261214/exp.md |
+
+## 2026-12-12 PI0 十任务联合训练（历史运行）
+
+| 批次 | 工作 | 状态 | 结果 | 文档 |
+|---|---|---|---|---|
+| pi0-baai-baseline | 十任务联合全参数微调 lerobot/pi0_base，40k 步，10k 保存 | 已完成，12-12 21:59 UTC，范围不符合单任务目标 | 40k，最终 loss=0.0255；无评估 | docs/exp/pi0-baai-baseline/results.md |
+| pi0-baai-emix | 十任务全池 EMIX 联合训练，40k 步，10k 保存 | 已完成，12-13 11:30 UTC，范围不符合单任务目标 | 40k，最终 loss=0.0222；无评估 | docs/exp/pi0-baai-emix/results.md |
 
 ## 2026-12-04 PI0.5 全数据池原始 Mix
 
