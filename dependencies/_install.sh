@@ -205,7 +205,11 @@ print(f"TorchCodec {torchcodec.__version__}: FFmpeg decode smoke passed")
 PY_TORCHCODEC_SMOKE
 
 # Install the browser binary required by scripts/render_vis_png.py.
-python -m playwright install --with-deps chromium
+if (( EUID == 0 )); then
+    python -m playwright install --with-deps chromium
+else
+    python -m playwright install chromium
+fi
 python - <<'PY_BROWSER_CHECK'
 from playwright.sync_api import sync_playwright
 with sync_playwright() as playwright:

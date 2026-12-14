@@ -1,5 +1,6 @@
 """Render six actual head cameras for one recorded seed."""
 import json
+import os
 import subprocess
 from pathlib import Path
 
@@ -56,4 +57,9 @@ def publish(root, name, rows, report):
     rel = str(doc.relative_to(root))
     if subprocess.run(["git","diff","--quiet","--",rel], cwd=root).returncode:
         subprocess.run(["git","commit","--only","-m",f"Record {name} seed and view results","--",rel], cwd=root, check=True)
-    subprocess.run(["git","push","origin","HEAD:dev/ev-dg"], cwd=root, check=True)
+    git_env = os.environ.copy()
+    for key in ("LD_LIBRARY_PATH", "LD_PRELOAD"):
+        git_env.pop(key, None)
+    git_env["PATH"] = "/usr/bin:/bin"
+    subprocess.run(["/usr/bin/git", "push", "origin", "HEAD:dev/ev-dg"],
+                   cwd=root, env=git_env, check=True)
