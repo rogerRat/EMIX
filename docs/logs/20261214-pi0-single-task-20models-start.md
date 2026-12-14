@@ -14,3 +14,8 @@
 2026-12-14 16:28 CST 启动命令：bash scripts/baai_train_pi0.sh pi0-baai-single-task-suite，tmux 会话 pi0-baai-single-task。首个 Base 任务 blocks_ranking_rgb_left_oppo_cam 已进入 train.py 初始化，输入数据 217,402 帧，seed 0，目标 40,000 步。初始确认时 GPU 利用率 0%、显存 4 MiB；日志尚未出现首个训练 step。启动器日志为 logs/pi0-baai-single-task-suite/latest.log，单模型日志为 logs/pi0-baai-single-task-suite/01-baseline-blocks_ranking_rgb_left_oppo_cam.log。
 
 状态：队列运行中。其他 19 个模型排队；尚无单任务训练指标。成功完成后每个模型写入 .complete，全部完成后队列写入 outputs/pi0-baai-single-task-suite/.complete。
+
+
+## 16:32 CST 启动复核
+
+train.py 主进程仍在运行，约 3.6 CPU 核负载，8 个数据 worker 存活；GPU 已分配约 9.2 GiB，但训练进度仍停在 0/40,000。对照此前同环境 PI0 联合训练日志，torch.compile 启动后首个 step 用时约 9 分 19 秒。因此当前处于模型初始化/编译阶段，暂未判定为卡死；按长任务规则不继续轮询。
