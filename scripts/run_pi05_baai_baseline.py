@@ -46,7 +46,7 @@ def _make_train_config(spec: dict) -> dict:
     policy_keys = (
         "pretrained_path", "device", "dtype", "compile_model",
         "gradient_checkpointing", "freeze_vision_encoder", "train_expert_only",
-        "optimizer_lr", "scheduler_warmup_steps", "scheduler_decay_steps",
+        "optimizer_lr", "optimizer_weight_decay", "scheduler_warmup_steps", "scheduler_decay_steps",
         "scheduler_decay_lr", "n_obs_steps", "chunk_size", "n_action_steps",
         "push_to_hub",
     )
@@ -83,8 +83,12 @@ def _mock(config: dict) -> None:
     parsed = _build_train_config(config, GENERATED)
     if parsed.policy_cfg.type != "pi05" or parsed.peft is not None:
         raise RuntimeError("Expected full-parameter PI0.5 training without PEFT")
-    if parsed.batch_size != 32 or parsed.grad_accum_steps != 1 or parsed.steps != 300000:
+    if parsed.batch_size != 32 or parsed.grad_accum_steps != 1 or parsed.steps != 40000:
         raise RuntimeError("Training batch or step settings differ from the approved protocol")
+    if parsed.save_freq != 10000 or parsed.policy_cfg.scheduler_decay_steps != 40000:
+        raise RuntimeError("Checkpoint or learning-rate decay settings differ from the protocol")
+    if parsed.policy_cfg.optimizer_weight_decay != 0.075:
+        raise RuntimeError("Weight decay differs from the protocol")
     if parsed.policy_cfg.freeze_vision_encoder or parsed.policy_cfg.train_expert_only:
         raise RuntimeError("Expected unfrozen vision encoder and VLM")
     _, dataset = load_multi_dataset(
@@ -97,6 +101,25 @@ def _mock(config: dict) -> None:
         f"first action shape={tuple(sample['action'].shape)}",
         flush=True,
     )
+
+
+def _clear_stale_output_metadata(output_dir: Path) -> None:
+    """Clear config snapshots left by a failed run before a fresh launch."""
+
+    if not output_dir.exists():
+        return
+    reusable_metadata = {"emix_train_config.json", "train_config_snapshot.json"}
+    contents = list(output_dir.iterdir())
+    unexpected = [
+        path for path in contents
+        if path.name not in reusable_metadata or not path.is_file() or path.is_symlink()
+    ]
+    if unexpected:
+        raise RuntimeError(f"Nonempty output without a resumable checkpoint: {unexpected}")
+    for path in contents:
+        path.unlink()
+    if contents:
+        print(f"Cleared stale config snapshots: {[path.name for path in contents]}", flush=True)
 
 
 def _run(config: dict, spec: dict) -> None:
@@ -128,8 +151,8 @@ def _run(config: dict, spec: dict) -> None:
     if last.is_symlink():
         args.extend(["--resume_from", str(last.resolve())])
         print(f"Resuming from {last.resolve()}", flush=True)
-    elif output_dir.exists() and any(output_dir.iterdir()):
-        raise RuntimeError(f"Nonempty output without a resumable checkpoint: {output_dir}")
+    else:
+        _clear_stale_output_metadata(output_dir)
     print("Launching training without evaluation", flush=True)
     os.chdir(ROOT)
     os.execv(sys.executable, args)

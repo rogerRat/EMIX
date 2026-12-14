@@ -95,3 +95,7 @@ ms_token.txt
 /job-logs/
 
 /hf_token.txt
+
+# Runtime outputs and data artifacts
+/outputs
+/outputs/

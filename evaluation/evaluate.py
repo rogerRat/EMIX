@@ -1,7 +1,6 @@
 """Evaluate a LeRobot policy in the RoboTwin benchmark."""
 
 import argparse
-import hashlib
 import importlib
 import json
 import logging
@@ -78,17 +77,19 @@ def _load_policy(checkpoint, dataset_root, repo_id, device):
         from evaluation.isolated_policy import load_isolated
         return load_isolated(checkpoint, dataset_root, repo_id, device, worker_env)
     bootstrap_lerobot_runtime()
-    from lerobot.datasets.lerobot_dataset import LeRobotDataset
+    from lerobot.datasets.lerobot_dataset import LeRobotDatasetMetadata
     from lerobot.policies.factory import make_policy, make_pre_post_processors
     from lerobot.policies.pretrained import PreTrainedConfig
 
     root = str(require_lerobot_dataset_root(dataset_root))
-    dataset = LeRobotDataset(repo_id=repo_id, root=root)
+    dataset_meta = LeRobotDatasetMetadata(repo_id=repo_id, root=root)
     config = PreTrainedConfig.from_pretrained(checkpoint)
     assert_single_observation_config(config, context="evaluation checkpoint")
     config.pretrained_path = checkpoint
-    policy = make_policy(config, dataset.meta).to(device).eval()
-    stats = dataset.meta.stats
+    # Evaluation loads ten separate processes; avoid repeated first-action compilation.
+    config.compile_model = False
+    policy = make_policy(config, dataset_meta).to(device).eval()
+    stats = dataset_meta.stats
     pooled_stats_path = Path(checkpoint) / "dataset_stats.json"
     if pooled_stats_path.is_file():
         from embodied_mixup.policies.utils.multi_dataset import read_dataset_stats
@@ -326,9 +327,9 @@ def main(args):
     image_shape = config.input_features["observation.images.head_camera"].shape
     image_height, image_width = int(image_shape[1]), int(image_shape[2])
     task_prompt = evaluation_payload.get("task_prompt")
-    if config.type in {"smolvla", "emix_smolvla"} and not task_prompt:
+    if config.type in {"smolvla", "emix_smolvla", "pi05", "emix_pi05"} and not task_prompt:
         raise ValueError("evaluation.task_prompt is required for SmolVLA")
-    identity = hashlib.sha256(json.dumps({"config": payload, "evaluation_protocol_version": EVALUATION_PROTOCOL_VERSION}, sort_keys=True).encode()).hexdigest()
+    identity = json.dumps({"config": payload, "evaluation_protocol_version": EVALUATION_PROTOCOL_VERSION}, sort_keys=True)
     resume_file = output_dir / ".eval_resume.json"
     if resume_file.exists():
         saved = json.loads(resume_file.read_text())

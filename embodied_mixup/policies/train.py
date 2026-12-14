@@ -859,9 +859,11 @@ def _snapshot_payload(cfg: EmixTrainConfig, resume_cfg: ResumeConfig, start_step
 def _make_emix_debug_exporter(cfg: EmixTrainConfig):
     """Create the optional training-input snapshot exporter."""
 
-    from embodied_mixup.visualization.emix_debug import EmixDebugExporter, EmixDebugSettings
-
     debug_payload = dict(cfg.training_debug or (cfg.emix or {}).get("debug") or {})
+    if not debug_payload.get("enabled", False):
+        return None
+
+    from embodied_mixup.visualization.emix_debug import EmixDebugExporter, EmixDebugSettings
     settings = EmixDebugSettings.from_payload(
         debug_payload,
         default_output_dir=cfg.output_dir / "emix_debug",

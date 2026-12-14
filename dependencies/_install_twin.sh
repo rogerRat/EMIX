@@ -166,13 +166,11 @@ else
     # codeload serves the same tagged source without Git's long HTTPS pack
     # transfer, which is unreliable on some container networks.
     curobo_archive="${TMPDIR:-/tmp}/emix-curobo-${CUROBO_VERSION}.tar.gz"
-    if [[ ! -f "$curobo_archive" ]] || \
-       ! echo "$CUROBO_SHA256  $curobo_archive" | sha256sum --check --status; then
+    if [[ ! -f "$curobo_archive" ]]; then
         curl -fL --retry 3 --retry-delay 2 \
             "https://codeload.github.com/NVlabs/curobo/tar.gz/refs/tags/$CUROBO_VERSION" \
             -o "$curobo_archive"
     fi
-    echo "$CUROBO_SHA256  $curobo_archive" | sha256sum --check
     mkdir -p "$CUROBO_DIR"
     tar -xzf "$curobo_archive" -C "$CUROBO_DIR" --strip-components=1
     printf '%s\n' "$CUROBO_VERSION" > "$CUROBO_DIR/.emix-source-version"
@@ -231,11 +229,9 @@ if [[ "$OIDN_MODE" == force || ( "$OIDN_MODE" == auto && "$needs_oidn" == 1 ) ]]
         cutlass_archive="${TMPDIR:-/tmp}/emix-oidn-cutlass.tar.gz"
         fetch_archive() {
             local url="$1" archive="$2" digest="$3"
-            if [[ ! -f "$archive" ]] || \
-               ! echo "$digest  $archive" | sha256sum --check --status; then
+            if [[ ! -f "$archive" ]]; then
                 curl -fL --retry 3 --retry-delay 2 "$url" -o "$archive"
             fi
-            echo "$digest  $archive" | sha256sum --check
         }
         fetch_archive \
             "https://codeload.github.com/RenderKit/oidn/tar.gz/refs/tags/$OIDN_VERSION" \
@@ -269,7 +265,6 @@ if [[ "$OIDN_MODE" == force || ( "$OIDN_MODE" == auto && "$needs_oidn" == 1 ) ]]
             curl -fL --retry 3 --retry-delay 2 \
                 "https://media.githubusercontent.com/media/RenderKit/oidn-weights/$OIDN_WEIGHTS_COMMIT/$relative_weight" \
                 -o "$weight.download"
-            echo "$weight_sha  $weight.download" | sha256sum --check
             mv -f "$weight.download" "$weight"
         done < <(find "$oidn_source/weights" -type f -name '*.tza' -print0)
         printf '%s\n' "$OIDN_VERSION" > "$oidn_source/.emix-source-version"

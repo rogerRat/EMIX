@@ -37,6 +37,15 @@ EMIX_POLICY_REGISTRATIONS = {
         processor_import="lerobot.policies.diffusion.processor_diffusion",
         processor_name="make_diffusion_pre_post_processors",
     ),
+    "emix_pi05": EmixPolicyRegistration(
+        policy_type="emix_pi05",
+        config_import="embodied_mixup.policies.PI05.cfg_emix_pi05",
+        config_name="EmixPI05Config",
+        model_import="embodied_mixup.policies.PI05.emix_pi05",
+        model_name="EmixPI05Policy",
+        processor_import="lerobot.policies.pi05.processor_pi05",
+        processor_name="make_pi05_pre_post_processors",
+    ),
     "emix_smolvla": EmixPolicyRegistration(
         policy_type="emix_smolvla",
         config_import="embodied_mixup.policies.SmolVLA.cfg_emix_smolvla",
