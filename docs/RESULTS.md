@@ -8,6 +8,9 @@
 
 | 实验 | 日期 | 状态 / 结论 | 详情 |
 |---|---|---|---|
+| pi0-baai-baseline | 2026-12-12 | 最新索引记录为运行中；尚无指标。 | [批次结果](exp/pi0-baai-baseline/results.md) |
+| pi0-baai-emix | 2026-12-12 | 最新索引记录为排队中；尚无指标。 | [批次结果](exp/pi0-baai-emix/results.md) |
+| pi05-baai-emix | 2026-12-04–08 | 已完成 40k 训练并上传四个检查点；尚无评估结果。 | [批次结果](exp/pi05-baai-emix/results.md) |
 | v0-pi05-paramsearch：π0.5 batch 1 试运行 | 2026-11-07–09 | 已停止并归档；10k 为 0.4%，20k 为 0.7%，30k 仅五任务完成；旧权重已删除。 | [结果报告](results/20261109-pi05-batch1-pilot.md)；原始指标：`outputs/v0-pi05-paramsearch/eval/` |
 | v0-pi05-accum300k：π0.5 有效 batch 32 + LR 修复 | 2026-11-15– | 训练中；100k/200k/300k 各十任务 100ep；尚无正式结果。 | [结果报告](results/20261115-pi05-accum300k.md)；原始指标：`outputs/v0-pi05-accum300k/eval/` |
 | multi-v0-searchparam：SmolVLA 微调步数探索 | 2026-11-05–06 | 已完成；200k 的十任务平均成功率最高，为 8.8%；单 seed 描述性结果。 | [结果报告](RESULT.md)；原始指标：`outputs/multi-v0-searchparam/eval/` |
