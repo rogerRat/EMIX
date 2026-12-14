@@ -46,7 +46,24 @@ fi
 
 # libEGL.so.1 was the missing library that prevented the NVIDIA ICD from
 # returning vkCreateInstance on the verified Ubuntu 22.04 RTX 5090 container.
-packages=(libvulkan1 vulkan-tools libegl1 libgl1 libglx0 libopengl0)
+packages=(libvulkan1 libegl1 libgl1 libglx0 libopengl0)
+# A desktop user may have the driver but no system vulkaninfo.
+if ! command -v vulkaninfo >/dev/null; then
+    if ((EUID != 0 && ! CHECK_ONLY)); then
+        prefix="$("$PYTHON_BIN" -c 'import sys; print(sys.prefix)')"
+        (
+            tmp="$(mktemp -d)"
+            trap 'rm -rf "$tmp"' EXIT
+            cd "$tmp"
+            apt-get download vulkan-tools
+            dpkg-deb -x vulkan-tools_*.deb extracted
+            install -m 755 extracted/usr/bin/vulkaninfo "$prefix/bin/vulkaninfo"
+        )
+        export PATH="$prefix/bin:$PATH"
+    else
+        packages+=(vulkan-tools)
+    fi
+fi
 missing=()
 for package in "${packages[@]}"; do
     if [[ "$(dpkg-query -W -f='${Status}' "$package" 2>/dev/null || true)" != "install ok installed" ]]; then
