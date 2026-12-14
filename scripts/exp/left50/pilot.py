@@ -13,7 +13,10 @@ import yaml
 ROOT = Path(__file__).resolve().parents[3]
 TWIN = ROOT / "third_party/RoboTwin"
 CFG = yaml.safe_load((ROOT / "configs/scripts/left50.yaml").read_text())
+RETEST = os.environ.get("LEFT50_RETEST_TASK")
 OUT = ROOT / "outputs/left50" / CFG["batch"]
+if RETEST:
+    OUT = OUT.with_name(OUT.name + "-retry1")
 START = time.monotonic()
 
 
@@ -37,7 +40,9 @@ def main():
     log("start", f"{CFG} families={len(tasks)} output={OUT}")
     if len(tasks) != 41:
         raise ValueError(tasks)
-    for name in tasks:
+    if RETEST and RETEST not in tasks:
+        raise ValueError(RETEST)
+    for name in ([RETEST] if RETEST else tasks):
         if (OUT / name / "views/.published").exists() and args.mode == "run":
             continue
         for camera in CENTERED_BATCH_VARIANTS:
