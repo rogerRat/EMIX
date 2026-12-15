@@ -61,3 +61,9 @@
 远端连接恢复后确认没有验收进程存活。`blocks_ranking_size` 已写入 seed 0–38，3 次满足原判据。seed 39 在 `grasp_actor` 中因预抓取位姿规划返回空值触发断言，导致原队列退出。修改 `scripts/exp/left50/pilot.py`：仅将该精确断言记为本 seed 失败并继续；其他断言和异常仍会终止，以免隐藏程序错误。重启时从已保存 JSONL 继续，固定分母仍为 seed 0–99。
 
 Tmux 使用项目随附二进制启动时缺少 `libutempter.so.0` 动态库；该库已存在于 `scripts/temp/runtime/usr/lib/x86_64-linux-gnu/`，通过设置 `LD_LIBRARY_PATH` 启动成功。恢复会话名为 `left50-accept`，运行 `emix-twin` 环境下的 `scripts/exp/left50/resume.sh`。启动后已确认 tmux 会话和 runner 进程存在；本记录不代表新一轮 seed 已完成。
+
+## 2026-12-15 低成功率修复与重测
+
+首轮 `click_alarmclock` 为 0/100，`hanging_mug` 为 0/100，`move_stapler_pad` 为 5/100。首轮结果保留在 `outputs/left50/centered-v1/`。闹钟改用左臂可达抓取姿态，保留源任务接触判据；挂杯改为左臂直接将杯子移动至架子，保留功能点和高度判据；订书机将放置姿态改为符合源判据的等绝对值四元数。以上修复仍待实测。
+
+在远端 tmux 会话 `left50-repair` 中依次运行三项固定 seed 0–99 和六视角验收。结果写入 `outputs/left50/centered-v1-retry1/`，日志写入 `logs/left50-repair.log`。主队列继续运行。重测完成后依据实际结果继续调整未达标任务。
