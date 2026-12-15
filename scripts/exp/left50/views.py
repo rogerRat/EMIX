@@ -44,7 +44,14 @@ def render_views(name, seed, folder, config):
     return report
 
 
-def publish(root, name, rows, report, folder):
+def publish(root, name, rows, report, folder=None):
+    if folder is None:
+        # Older running pilots import this module only after finishing seeds.
+        import yaml
+        batch = yaml.safe_load((root / "configs/scripts/left50.yaml").read_text())["batch"]
+        if os.environ.get("LEFT50_RETEST_TASK"):
+            batch += "-retry" + os.environ.get("LEFT50_RETEST_NUMBER", "1")
+        folder = root / "outputs/left50" / batch / name
     # Several acceptance sessions may finish together. Serialize document
     # updates and git operations so each result is retained and pushed.
     lock_path = root / ".git" / "left50-publish.lock"
