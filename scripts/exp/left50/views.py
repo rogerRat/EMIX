@@ -63,6 +63,7 @@ def _publish_locked(root, name, rows, report, folder):
             lines[i] = (f"| `{name}` | "
                         + ("达标" if successes >= 10 and passed == 6 else "需复核")
                         + f" | {successes} / {len(rows)} | 六视角初始帧通过 {passed}/6。 |")
+            break
     if "-retry" in folder.parent.name:
         artifact = str(folder.relative_to(root))
         entry = f"| `{name}` | {successes}/{len(rows)} | {passed}/6 | `{artifact}` |"
