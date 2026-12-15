@@ -82,6 +82,11 @@ def main():
                 row["success"] = row["plan"] and row["original"] and row["stationary"]
             except (SceneInitRejectError, UnStableError) as error:
                 row["reject"] = str(error)
+            except AssertionError as error:
+                if str(error) != "target_pose cannot be None for move action.":
+                    raise
+                row["planner_error"] = str(error)
+                log(name, f"seed={seed} failed: grasp planner returned no pre-grasp pose")
             except Exception:
                 traceback.print_exc()
                 raise
