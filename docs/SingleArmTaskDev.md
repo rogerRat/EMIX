@@ -75,3 +75,7 @@ Tmux 使用项目随附二进制启动时缺少 `libutempter.so.0` 动态库；�
 | `click_alarmclock` | 55/100 | 6/6 | `outputs/left50/centered-v1-retry1/click_alarmclock` |
 | `hanging_mug` | 0/100 | 6/6 | `outputs/left50/centered-v1-retry1/hanging_mug` |
 | `move_stapler_pad` | 0/100 | 6/6 | `outputs/left50/centered-v1-retry1/move_stapler_pad` |
+
+## 正面机位复核
+
+同 seed 对比发现左夹爪遮挡正面画面。提高机位后，`move_playingcard_away` 的物体可见像素从 23 增至 151，`beat_block_hammer` 从 7 增至 210，`open_laptop` 从 494 变为 361。采用新机位，已完成任务通过 `scripts/exp/left50/refresh_front.py` 重新生成正面图，原图保留为 `cen_arm_front_cam-original.png`。重生成不改变 seed 成功率。

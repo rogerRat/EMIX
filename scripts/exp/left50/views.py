@@ -38,6 +38,8 @@ def render_views(name, seed, folder, config):
             report[camera] = dict(seed=seed, pixels=pixels,
                                   passed=pixels["left"] > 0 and pixels["right"] == 0
                                   and pixels["objects"] > 0 and bool(np.ptp(rgb)))
+            if camera == "cen_arm_front_cam":
+                report[camera]["revision"] = "raised-front-v1"
         finally:
             task.close_env()
     (dest / "summary.json").write_text(json.dumps(report, indent=2))
