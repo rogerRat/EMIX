@@ -10,7 +10,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[3]
 TWIN = ROOT / "third_party/RoboTwin"
-REVISION = "raised-front-v1"
+REVISION = "preset-front-v1"
 CAMERA = "cen_arm_front_cam"
 
 

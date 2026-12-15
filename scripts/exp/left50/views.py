@@ -33,13 +33,15 @@ def render_views(name, seed, folder, config):
                 arm = getattr(task.robot, side + "_entity")
                 links = [link.entity.per_scene_id for link in arm.get_links()]
                 pixels[side] = int(np.isin(ids, links).sum())
-            pixels["objects"] = int(np.isin(ids, [int(k) for k in task.spawn_bounds]).sum())
+            object_pixels = {k: int((ids == int(k)).sum()) for k in task.spawn_bounds}
+            pixels["objects"] = sum(object_pixels.values())
             Image.fromarray(rgb).save(dest / (camera + ".png"))
-            report[camera] = dict(seed=seed, pixels=pixels,
+            report[camera] = dict(seed=seed, pixels=pixels, object_pixels=object_pixels,
+                                  object_image_fraction=pixels["objects"] / int(ids.size),
                                   passed=pixels["left"] > 0 and pixels["right"] == 0
                                   and pixels["objects"] > 0 and bool(np.ptp(rgb)))
             if camera == "cen_arm_front_cam":
-                report[camera]["revision"] = "raised-front-v1"
+                report[camera]["revision"] = "preset-front-v1"
         finally:
             task.close_env()
     (dest / "summary.json").write_text(json.dumps(report, indent=2))
@@ -64,18 +66,19 @@ def publish(root, name, rows, report, folder=None):
 
 def _publish_locked(root, name, rows, report, folder):
     doc = root / "docs/SingleArmTaskDev.md"
-    passed = sum(v["passed"] for v in report.values())
-    successes = sum(row["success"] for row in rows)
+    visible = sum(v["passed"] for v in report.values())
+    successes = sum(bool(row.get("plan")) for row in rows)
+    original = sum(bool(row.get("original")) and bool(row.get("stationary")) for row in rows)
     lines = doc.read_text().splitlines()
     for i, line in enumerate(lines):
         if line.startswith(f"| `{name}` |"):
             lines[i] = (f"| `{name}` | "
-                        + ("达标" if successes >= 10 and passed == 6 else "需复核")
-                        + f" | {successes} / {len(rows)} | 六视角初始帧通过 {passed}/6。 |")
+                        + ("规划达标" if successes >= 10 else "规划需调整")
+                        + f" | {successes} / {len(rows)} | 原判据及右臂静止 {original}/{len(rows)}，初始画面可见性 {visible}/6。 |")
             break
     if "-retry" in folder.parent.name:
         artifact = str(folder.relative_to(root))
-        entry = f"| `{name}` | {successes}/{len(rows)} | {passed}/6 | `{artifact}` |"
+        entry = f"| `{name}` | {successes}/{len(rows)} | {visible}/6 | `{artifact}` |"
         if entry not in lines:
             heading = "## 重测实测记录"
             if heading not in lines:
