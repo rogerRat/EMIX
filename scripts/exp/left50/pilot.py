@@ -16,7 +16,10 @@ CFG = yaml.safe_load((ROOT / "configs/scripts/left50.yaml").read_text())
 RETEST = os.environ.get("LEFT50_RETEST_TASK")
 OUT = ROOT / "outputs/left50" / CFG["batch"]
 if RETEST:
-    OUT = OUT.with_name(OUT.name + "-retry1")
+    retry_number = os.environ.get("LEFT50_RETEST_NUMBER", "1")
+    if not retry_number.isdecimal() or int(retry_number) < 1:
+        raise ValueError("LEFT50_RETEST_NUMBER must be a positive integer")
+    OUT = OUT.with_name(OUT.name + "-retry" + retry_number)
 START = time.monotonic()
 
 
@@ -111,7 +114,7 @@ def main():
         seed = next((r["seed"] for r in rows if r["success"]),
                     next((r["seed"] for r in rows if "bounds" in r), 0))
         report = render_views(name, seed, folder, config)
-        publish(ROOT, name, rows, report)
+        publish(ROOT, name, rows, report, folder)
         (folder / "views/.published").touch()
         (folder / ".complete").touch()
         log("end", f"{summary} elapsed={time.monotonic()-START:.1f}s output={folder}")

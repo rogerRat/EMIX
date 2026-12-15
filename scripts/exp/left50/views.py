@@ -44,16 +44,16 @@ def render_views(name, seed, folder, config):
     return report
 
 
-def publish(root, name, rows, report):
+def publish(root, name, rows, report, folder):
     # Several acceptance sessions may finish together. Serialize document
     # updates and git operations so each result is retained and pushed.
     lock_path = root / ".git" / "left50-publish.lock"
     with lock_path.open("a") as lock:
         fcntl.flock(lock.fileno(), fcntl.LOCK_EX)
-        _publish_locked(root, name, rows, report)
+        _publish_locked(root, name, rows, report, folder)
 
 
-def _publish_locked(root, name, rows, report):
+def _publish_locked(root, name, rows, report, folder):
     doc = root / "docs/SingleArmTaskDev.md"
     passed = sum(v["passed"] for v in report.values())
     successes = sum(row["success"] for row in rows)
@@ -63,6 +63,15 @@ def _publish_locked(root, name, rows, report):
             lines[i] = (f"| `{name}` | "
                         + ("达标" if successes >= 10 and passed == 6 else "需复核")
                         + f" | {successes} / {len(rows)} | 六视角初始帧通过 {passed}/6。 |")
+    if "-retry" in folder.parent.name:
+        artifact = str(folder.relative_to(root))
+        entry = f"| `{name}` | {successes}/{len(rows)} | {passed}/6 | `{artifact}` |"
+        if entry not in lines:
+            heading = "## 重测实测记录"
+            if heading not in lines:
+                lines.extend(["", heading, "", "| 任务 | 成功 seed | 视角初始帧 | 输出目录 |",
+                              "|---|---:|---:|---|"])
+            lines.append(entry)
     doc.write_text("\n".join(lines) + "\n")
     rel = str(doc.relative_to(root))
     if subprocess.run(["git","diff","--quiet","--",rel], cwd=root).returncode:
