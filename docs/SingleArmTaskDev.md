@@ -73,3 +73,4 @@ Tmux 使用项目随附二进制启动时缺少 `libutempter.so.0` 动态库；�
 | 任务 | 成功 seed | 视角初始帧 | 输出目录 |
 |---|---:|---:|---|
 | `click_alarmclock` | 55/100 | 6/6 | `outputs/left50/centered-v1-retry1/click_alarmclock` |
+| `hanging_mug` | 0/100 | 6/6 | `outputs/left50/centered-v1-retry1/hanging_mug` |
