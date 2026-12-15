@@ -19,7 +19,7 @@
 | `move_can_pot` | 达标 | 10 / 100 | 六视角初始帧通过 6/6。 |
 | `move_pillbottle_pad` | 达标 | 40 / 100 | 六视角初始帧通过 6/6。 |
 | `move_playingcard_away` | 达标 | 39 / 100 | 六视角初始帧通过 6/6。 |
-| `move_stapler_pad` | 需复核 | 5 / 100 | 六视角初始帧通过 6/6。 |
+| `move_stapler_pad` | 需复核 | 0 / 100 | 六视角初始帧通过 6/6。 |
 | `open_laptop` | 达标 | 61 / 100 | 六视角初始帧通过 6/6。 |
 | `open_microwave` | 可开发，已接入 | 未测 | 已实现六视角，等待完整仿真验收。 |
 | `pick_diverse_bottles` | 本批受限 | 未测 | 两瓶须同时在不同目标处高于 0.89 m，尚无可行单夹爪方案。 |
@@ -74,3 +74,4 @@ Tmux 使用项目随附二进制启动时缺少 `libutempter.so.0` 动态库；�
 |---|---:|---:|---|
 | `click_alarmclock` | 55/100 | 6/6 | `outputs/left50/centered-v1-retry1/click_alarmclock` |
 | `hanging_mug` | 0/100 | 6/6 | `outputs/left50/centered-v1-retry1/hanging_mug` |
+| `move_stapler_pad` | 0/100 | 6/6 | `outputs/left50/centered-v1-retry1/move_stapler_pad` |
