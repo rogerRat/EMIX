@@ -1,4 +1,5 @@
 """Render six actual head cameras for one recorded seed."""
+import fcntl
 import json
 import os
 import subprocess
@@ -44,6 +45,15 @@ def render_views(name, seed, folder, config):
 
 
 def publish(root, name, rows, report):
+    # Several acceptance sessions may finish together. Serialize document
+    # updates and git operations so each result is retained and pushed.
+    lock_path = root / ".git" / "left50-publish.lock"
+    with lock_path.open("a") as lock:
+        fcntl.flock(lock.fileno(), fcntl.LOCK_EX)
+        _publish_locked(root, name, rows, report)
+
+
+def _publish_locked(root, name, rows, report):
     doc = root / "docs/SingleArmTaskDev.md"
     passed = sum(v["passed"] for v in report.values())
     successes = sum(row["success"] for row in rows)
