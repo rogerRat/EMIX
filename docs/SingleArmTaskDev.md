@@ -8,7 +8,7 @@
 | `beat_block_hammer` | 达标 | 35 / 100 | 六视角初始帧通过 6/6。 |
 | `blocks_ranking_rgb` | 达标 | 10 / 100 | 六视角初始帧通过 6/6。 |
 | `blocks_ranking_size` | 需复核 | 7 / 100 | 六视角初始帧通过 6/6。 |
-| `click_alarmclock` | 需复核 | 0 / 100 | 六视角初始帧通过 6/6。 |
+| `click_alarmclock` | 达标 | 55 / 100 | 六视角初始帧通过 6/6。 |
 | `click_bell` | 达标 | 81 / 100 | 六视角初始帧通过 6/6。 |
 | `dump_bin_bigbin` | 本批受限 | 未测 | 原场景使用地面大桶，垃圾末态高度须为 0.13 至 0.25 m，与桶在桌上初始化冲突。 |
 | `grab_roller` | 本批受限 | 未测 | 原判据要求左右夹爪同时闭合。 |
@@ -67,3 +67,9 @@ Tmux 使用项目随附二进制启动时缺少 `libutempter.so.0` 动态库；�
 首轮 `click_alarmclock` 为 0/100，`hanging_mug` 为 0/100，`move_stapler_pad` 为 5/100。首轮结果保留在 `outputs/left50/centered-v1/`。闹钟改用左臂可达抓取姿态，保留源任务接触判据；挂杯改为左臂直接将杯子移动至架子，保留功能点和高度判据；订书机将放置姿态改为符合源判据的等绝对值四元数。以上修复仍待实测。
 
 在远端 tmux 会话 `left50-repair` 中依次运行三项固定 seed 0–99 和六视角验收。结果写入 `outputs/left50/centered-v1-retry1/`，日志写入 `logs/left50-repair.log`。主队列继续运行。重测完成后依据实际结果继续调整未达标任务。
+
+## 重测实测记录
+
+| 任务 | 成功 seed | 视角初始帧 | 输出目录 |
+|---|---:|---:|---|
+| `click_alarmclock` | 55/100 | 6/6 | `outputs/left50/centered-v1-retry1/click_alarmclock` |
