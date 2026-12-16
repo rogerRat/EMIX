@@ -58,3 +58,8 @@ adjust_bottle 初轮 7/100。57 次规划失败，20 次初始化拒绝，16 次
 | place_object_basket | 0 | 未达标 | outputs/left50/centered-v1/place_object_basket |
 
 `place_object_scale` 已记录 88/100 seed，10 次满足三项固定判据；seed 88 遇到 `get_align_matrix` 中归一化点积越出 `arccos` 定义域，产生 NaN 并触发 `numpy.linalg.LinAlgError`。在 `third_party/RoboTwin/envs/utils/transforms.py` 对点积裁剪到 [-1, 1]，只处理浮点舍入边界，不改任务目标或动作顺序。
+
+
+## 2026-12-16 19:56 CST 修复后续跑
+
+`get_align_matrix` 数值边界修复已提交。通过 `scripts/exp/left50/ensure_acceptance.sh` 手动提交 `resume.sh`，确认 `left50-accept` tmux 会话已建立；启动前快照为 `place_object_scale` 88/100，续跑从 seed 88 开始。按用户要求没有设置 cron，也没有检查启动后的进度。
