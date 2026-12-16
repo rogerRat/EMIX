@@ -30,7 +30,7 @@
 | `place_bread_skillet` | 未达标 | 0 / 100 | 规划 40/100，原判据 0/100，右臂静止 100/100；六视角初始画面 5/6。输出 `outputs/left50/centered-v1/place_bread_skillet`。 |
 | `place_burger_fries` | 达标 | 10 / 100 | 规划 11/100，原判据 10/100，右臂静止 99/100；六视角初始画面 5/6。输出 `outputs/left50/centered-v1/place_burger_fries`。 |
 | `place_can_basket` | 未达标 | 0 / 100 | 规划 66/100，原判据 0/100，右臂静止 98/100；六视角初始画面 5/6。输出 `outputs/left50/centered-v1/place_can_basket`。 |
-| `place_cans_plasticbox` | 验收中 | 0 / 4 | 已记录 4/100 个 seed；字段映射已修复，按原判据续跑。输出 `outputs/left50/centered-v1/place_cans_plasticbox`。 |
+| `place_cans_plasticbox` | 达标 | 15 / 100 | 规划 26/100，原判据 15/100，右臂静止 37/100，初始画面可见性 5/6。 |
 | `place_container_plate` | 可开发，已接入 | 未测 | 已实现六视角，等待完整仿真验收。 |
 | `place_dual_shoes` | 可开发，已接入 | 未测 | 已实现六视角，等待完整仿真验收。 |
 | `place_empty_cup` | 可开发，已接入 | 未测 | 已实现六视角，等待完整仿真验收。 |
