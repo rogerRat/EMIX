@@ -19,7 +19,7 @@
 | `move_can_pot` | 达标 | 10 / 100 | 规划 14/100，原判据 10/100，右臂静止 99/100；六视角初始画面 6/6。输出 `outputs/left50/centered-v1/move_can_pot`。 |
 | `move_pillbottle_pad` | 达标 | 40 / 100 | 规划 45/100，原判据 40/100，右臂静止 100/100；六视角初始画面 6/6。输出 `outputs/left50/centered-v1/move_pillbottle_pad`。 |
 | `move_playingcard_away` | 达标 | 39 / 100 | 规划 64/100，原判据 39/100，右臂静止 92/100；六视角初始画面 6/6。输出 `outputs/left50/centered-v1/move_playingcard_away`。 |
-| `move_stapler_pad` | 未达标 | 0 / 100 | 规划 0/100，原判据 0/100，右臂静止 79/100；六视角初始画面 6/6。输出 `outputs/left50/centered-v1-retry1/move_stapler_pad`。 |
+| `move_stapler_pad` | 中心范围改造后待验收 | 旧版 0 / 100 | Stapler 与 Pad 保持正负对称，x 范围收至共享中心工作区 ±0.20；新结果待 `centered-v1-retry3`。 |
 | `open_laptop` | 达标 | 61 / 100 | 规划 63/100，原判据 61/100，右臂静止 71/100；六视角初始画面 6/6。输出 `outputs/left50/centered-v1/open_laptop`。 |
 | `open_microwave` | 达标 | 21 / 100 | 规划 21/100，原判据 21/100，右臂静止 68/100；六视角初始画面 6/6。输出 `outputs/left50/centered-v1/open_microwave`。 |
 | `pick_diverse_bottles` | 本批受限 | 未测 | 两瓶须同时在不同目标处高于 0.89 m，尚无可行单夹爪方案。 |
@@ -82,7 +82,7 @@ Tmux 使用项目随附二进制启动时缺少 `libutempter.so.0` 动态库；�
 |---|---:|---:|---|
 | `click_alarmclock` | 达标 | 55 / 100 | 规划 100/100，原判据 55/100，右臂静止 100/100；六视角初始画面 6/6。输出 `outputs/left50/centered-v1-retry1/click_alarmclock`。 |
 | `hanging_mug` | 改造后待验收 | 旧版 0 / 100 | Rack 竖直且底面贴桌；Mug 与 Rack 按左臂基座 x=0 的共享中心工作区采样。 |
-| `move_stapler_pad` | 未达标 | 0 / 100 | 规划 0/100，原判据 0/100，右臂静止 79/100；六视角初始画面 6/6。输出 `outputs/left50/centered-v1-retry1/move_stapler_pad`。 |
+| `move_stapler_pad` | 中心范围改造后待验收 | 旧版 0 / 100 | Stapler 与 Pad 保持正负对称，x 范围收至共享中心工作区 ±0.20；新结果待 `centered-v1-retry3`。 |
 
 ## 正面机位复核
 

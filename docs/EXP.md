@@ -737,3 +737,5 @@ left50/contact-v1 | 左臂原判据 | 三个试点准备中，暂无结果 | doc
 left50/centered-v1 | 41 个候选，9 个单列 | 运行中；26/41 项完整，重测后 19 项达标；place_object_scale 启动前为 88/100（10 次成功），修复姿态转换后已从 seed 88 续跑 | docs/exp/left50/centered-v1/exp.md
 
 left50/centered-v1-retry2 | Hanging Mug 中心基座验收 | 单项排队中；无新指标 | docs/exp/left50/centered-v1-retry2/exp.md
+
+left50/centered-v1-retry3 | move_stapler_pad 中心工作区调整 | 单项串行排队，暂无新指标 | docs/exp/left50/centered-v1-retry3/exp.md
