@@ -15,6 +15,12 @@ log() {
 
 if [[ -f "$BATCH/.complete" ]]; then
     log "batch complete; completed_tasks=${COMPLETED}/41"
+    CURRENT_CRONTAB=$(crontab -l 2>/dev/null || true)
+    UPDATED_CRONTAB=$(printf '%s\n' "$CURRENT_CRONTAB" | sed '\|/home/user/Projects/EMIX/scripts/exp/left50/ensure_acceptance.sh|d')
+    if [[ "$UPDATED_CRONTAB" != "$CURRENT_CRONTAB" ]]; then
+        printf '%s\n' "$UPDATED_CRONTAB" | crontab -
+        log "hourly schedule removed after batch completion"
+    fi
     exit 0
 fi
 

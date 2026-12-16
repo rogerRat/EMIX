@@ -40,4 +40,4 @@ adjust_bottle 初轮 7/100。57 次规划失败，20 次初始化拒绝，16 次
 
 ## 2026-12-16 18:29 续跑安排
 
-`emix-twin` 下 41 项入口与配置核对通过。已修复固定判据计算和 `place_cans_plasticbox` 源对象别名，并在远端 `left50-accept` tmux 中提交断点续跑。每小时 `0 * * * *` 运行一次 `scripts/exp/left50/ensure_acceptance.sh`：活动任务不重复启动；任务退出且批次未完成时从保存的 seed 续跑一次。此次启动仅确认会话建立，未轮询运行进度。
+`emix-twin` 下 41 项入口与配置核对通过。已修复固定判据计算和 `place_cans_plasticbox` 源对象别名，并在远端 `left50-accept` tmux 中提交断点续跑。每小时 `0 * * * *` 运行一次 `scripts/exp/left50/ensure_acceptance.sh`：活动任务不重复启动；任务退出且批次未完成时从保存的 seed 续跑一次；批次完成后自动移除此 cron。此次启动仅确认会话建立，未轮询运行进度。
