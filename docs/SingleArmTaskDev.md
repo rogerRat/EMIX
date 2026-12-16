@@ -14,7 +14,7 @@
 | `grab_roller` | 本批受限 | 未测 | 原判据要求左右夹爪同时闭合。 |
 | `handover_block` | 本批受限 | 未测 | 末态可用左臂摆放，但原任务要求两臂实际交接方块。 |
 | `handover_mic` | 本批受限 | 未测 | 原任务要求一臂抓取、另一臂接过麦克风。 |
-| `hanging_mug` | 未达标 | 0 / 100 | 规划 0/100，原判据 0/100，右臂静止 100/100；六视角初始画面 6/6。输出 `outputs/left50/centered-v1-retry1/hanging_mug`。 |
+| `hanging_mug` | 改造后待验收 | 旧版 0 / 100 | Rack 改为竖直、底面贴桌并移入左臂工作区；新结果待 `centered-v1-retry2`。 |
 | `lift_pot` | 本批受限 | 未测 | 原判据要求右臂末端距锅把小于 3 cm。 |
 | `move_can_pot` | 达标 | 10 / 100 | 规划 14/100，原判据 10/100，右臂静止 99/100；六视角初始画面 6/6。输出 `outputs/left50/centered-v1/move_can_pot`。 |
 | `move_pillbottle_pad` | 达标 | 40 / 100 | 规划 45/100，原判据 40/100，右臂静止 100/100；六视角初始画面 6/6。输出 `outputs/left50/centered-v1/move_pillbottle_pad`。 |
@@ -27,12 +27,12 @@
 | `place_a2b_left` | 达标 | 60 / 100 | 规划 60/100，原判据 60/100，右臂静止 77/100；六视角初始画面 6/6。输出 `outputs/left50/centered-v1/place_a2b_left`。 |
 | `place_a2b_right` | 达标 | 62 / 100 | 规划 62/100，原判据 62/100，右臂静止 79/100；六视角初始画面 5/6。输出 `outputs/left50/centered-v1/place_a2b_right`。 |
 | `place_bread_basket` | 达标 | 21 / 100 | 规划 23/100，原判据 21/100，右臂静止 98/100；六视角初始画面 5/6。输出 `outputs/left50/centered-v1/place_bread_basket`。 |
-| `place_bread_skillet` | 未达标 | 0 / 100 | 规划 40/100，原判据 0/100，右臂静止 100/100；六视角初始画面 5/6。输出 `outputs/left50/centered-v1/place_bread_skillet`。 |
+| `place_bread_skillet` | 改造后待验收 | 旧版 0 / 100 | 复用现有实现，改为左臂先搬放 skillet 再放 Bread；新结果待 `centered-v1-retry2`。 |
 | `place_burger_fries` | 达标 | 10 / 100 | 规划 11/100，原判据 10/100，右臂静止 99/100；六视角初始画面 5/6。输出 `outputs/left50/centered-v1/place_burger_fries`。 |
-| `place_can_basket` | 未达标 | 0 / 100 | 规划 66/100，原判据 0/100，右臂静止 98/100；六视角初始画面 5/6。输出 `outputs/left50/centered-v1/place_can_basket`。 |
+| `place_can_basket` | 改造后待验收 | 旧版 0 / 100 | 放 Can 后由同一左臂抓起 Basket；新流程采用源任务抬升判据，结果待 `centered-v1-retry2`。 |
 | `place_cans_plasticbox` | 达标 | 15 / 100 | 规划 26/100，原判据 15/100，右臂静止 37/100，初始画面可见性 5/6。 |
 | `place_container_plate` | 达标 | 22 / 100 | 规划 22/100，原判据 22/100，右臂静止 91/100，初始画面可见性 5/6。 |
-| `place_dual_shoes` | 未达标 | 0 / 100 | 规划 24/100，原判据 0/100，右臂静止 58/100，初始画面可见性 5/6。 |
+| `place_dual_shoes` | 改造后待验收 | 旧版 0 / 100 | 复用现有单臂顺序实现，第二只鞋改放到对应的功能点 1；新结果待 `centered-v1-retry2`。 |
 | `place_empty_cup` | 达标 | 22 / 100 | 规划 22/100，原判据 45/100，右臂静止 100/100，初始画面可见性 5/6。 |
 | `place_fan` | 未达标 | 2 / 100 | 规划 2/100，原判据 2/100，右臂静止 64/100，初始画面可见性 5/6。 |
 | `place_mouse_pad` | 达标 | 12 / 100 | 规划 12/100，原判据 12/100，右臂静止 81/100，初始画面可见性 5/6。 |
@@ -44,7 +44,7 @@
 | `press_stapler` | 未达标 | 4 / 100 | 规划 4/100，原判据 4/100，右臂静止 4/100，初始画面可见性 5/6。 |
 | `put_bottles_dustbin` | 本批受限 | 未测 | 原场景使用地面桶，瓶子末态高度须为 0.2 至 0.7 m，低于桌面。 |
 | `put_object_cabinet` | 未达标 | 0 / 100 | 规划 0/100，原判据 0/100，右臂静止 2/100，初始画面可见性 5/6。 |
-| `rotate_qrcode` | 可开发，已接入 | 未测 | 已实现六视角，等待完整仿真验收。 |
+| `rotate_qrcode` | 未达标 | 0 / 100 | 规划 0/100，原判据 0/100，右臂静止 92/100，初始画面可见性 5/6。 |
 | `scan_object` | 本批受限 | 未测 | 原判据要求左右夹爪同时闭合。 |
 | `shake_bottle` | 可开发，已接入 | 未测 | 已实现六视角，等待完整仿真验收。 |
 | `shake_bottle_horizontally` | 可开发，已接入 | 未测 | 已实现六视角，等待完整仿真验收。 |
@@ -81,9 +81,13 @@ Tmux 使用项目随附二进制启动时缺少 `libutempter.so.0` 动态库；�
 | 任务 | 成功 seed | 视角初始帧 | 输出目录 |
 |---|---:|---:|---|
 | `click_alarmclock` | 达标 | 55 / 100 | 规划 100/100，原判据 55/100，右臂静止 100/100；六视角初始画面 6/6。输出 `outputs/left50/centered-v1-retry1/click_alarmclock`。 |
-| `hanging_mug` | 未达标 | 0 / 100 | 规划 0/100，原判据 0/100，右臂静止 100/100；六视角初始画面 6/6。输出 `outputs/left50/centered-v1-retry1/hanging_mug`。 |
+| `hanging_mug` | 改造后待验收 | 旧版 0 / 100 | Rack 改为竖直、底面贴桌并移入左臂工作区；新结果待 `centered-v1-retry2`。 |
 | `move_stapler_pad` | 未达标 | 0 / 100 | 规划 0/100，原判据 0/100，右臂静止 79/100；六视角初始画面 6/6。输出 `outputs/left50/centered-v1-retry1/move_stapler_pad`。 |
 
 ## 正面机位复核
 
 同 seed 对比发现左夹爪遮挡正面画面。提高机位后，`move_playingcard_away` 的物体可见像素从 23 增至 151，`beat_block_hammer` 从 7 增至 210，`open_laptop` 从 494 变为 361。采用新机位，已完成任务通过 `scripts/exp/left50/refresh_front.py` 重新生成正面图，原图保留为 `cen_arm_front_cam-original.png`。重生成不改变 seed 成功率。
+
+## 2026-12-16 获准流程改造
+
+用户确认 Hanging Mug 可改为直接左臂挂杯并调整 Rack 初始化姿态/位置，要求 Rack 竖直且底面贴桌；同时确认 `place_bread_skillet`、`place_can_basket`、`place_dual_shoes` 可按当前单臂方案改动。已修改既有实现模块并建立 `left50/centered-v1-retry2` 串行验收批次。`place_cans_plasticbox` 既有实现已达标，保持复用且不重复开发。
