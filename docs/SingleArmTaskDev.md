@@ -1,36 +1,36 @@
 # RoboTwin 单左臂任务开发与验收
 
-更新于 2026-12-15 15:50:40。共 50 项，41 项已接入六个居中视角，9 项受限。固定 0–99 seed 全量验收已启动，使用 emix-twin 环境；原成功判据为规划成功、原任务判据成功且右臂静止。六个入口均已通过导入与配置检查。表中计数来自 outputs/left50/centered-v1；在 left_oppo_cam 上固定测试 seed 0–99，以原判据、规划成功且右臂静止为成功，至少成功 10 次通过。其他五机位的实际画面待验收。
+更新于 2026-12-16 18:27 CST。共 50 项，41 项已接入六个居中视角，9 项受限。固定 0–99 seed 验收在 emix-twin 环境运行，成功条件为规划成功、原任务 check_success 成立且右臂全程静止；至少 10/100 通过。旧运行器曾把规划成功单独计为成功，现依据每条 JSONL 中保留的 plan、original、stationary 字段重算成功率，原始尝试记录和固定判据不变。表中使用最近一次完整批次；其他五机位核对初始画面可见性。
 
 | 原任务 | 开发状态 | 成功数 / 已测 seed | 实现或受限原因 |
 |---|---|---:|---|
-| `adjust_bottle` | 达标 | 18 / 100 | 六视角初始帧通过 6/6。 |
-| `beat_block_hammer` | 达标 | 35 / 100 | 六视角初始帧通过 6/6。 |
-| `blocks_ranking_rgb` | 达标 | 10 / 100 | 六视角初始帧通过 6/6。 |
-| `blocks_ranking_size` | 需复核 | 7 / 100 | 六视角初始帧通过 6/6。 |
-| `click_alarmclock` | 达标 | 55 / 100 | 六视角初始帧通过 6/6。 |
-| `click_bell` | 达标 | 81 / 100 | 六视角初始帧通过 6/6。 |
+| `adjust_bottle` | 达标 | 18 / 100 | 规划 30/100，原判据 18/100，右臂静止 80/100；六视角初始画面 6/6。输出 `outputs/left50/centered-v1-retry1/adjust_bottle`。 |
+| `beat_block_hammer` | 达标 | 35 / 100 | 规划 50/100，原判据 35/100，右臂静止 100/100；六视角初始画面 6/6。输出 `outputs/left50/centered-v1/beat_block_hammer`。 |
+| `blocks_ranking_rgb` | 达标 | 10 / 100 | 规划 40/100，原判据 10/100，右臂静止 100/100；六视角初始画面 6/6。输出 `outputs/left50/centered-v1/blocks_ranking_rgb`。 |
+| `blocks_ranking_size` | 达标 | 40 / 100 | 规划 49/100，原判据 40/100，右臂静止 97/100；六视角初始画面 0/6。输出 `outputs/left50/centered-v1-retry1/blocks_ranking_size`。 |
+| `click_alarmclock` | 达标 | 55 / 100 | 规划 100/100，原判据 55/100，右臂静止 100/100；六视角初始画面 6/6。输出 `outputs/left50/centered-v1-retry1/click_alarmclock`。 |
+| `click_bell` | 达标 | 81 / 100 | 规划 100/100，原判据 81/100，右臂静止 100/100；六视角初始画面 6/6。输出 `outputs/left50/centered-v1/click_bell`。 |
 | `dump_bin_bigbin` | 本批受限 | 未测 | 原场景使用地面大桶，垃圾末态高度须为 0.13 至 0.25 m，与桶在桌上初始化冲突。 |
 | `grab_roller` | 本批受限 | 未测 | 原判据要求左右夹爪同时闭合。 |
 | `handover_block` | 本批受限 | 未测 | 末态可用左臂摆放，但原任务要求两臂实际交接方块。 |
 | `handover_mic` | 本批受限 | 未测 | 原任务要求一臂抓取、另一臂接过麦克风。 |
-| `hanging_mug` | 需复核 | 0 / 100 | 六视角初始帧通过 6/6。 |
+| `hanging_mug` | 未达标 | 0 / 100 | 规划 0/100，原判据 0/100，右臂静止 100/100；六视角初始画面 6/6。输出 `outputs/left50/centered-v1-retry1/hanging_mug`。 |
 | `lift_pot` | 本批受限 | 未测 | 原判据要求右臂末端距锅把小于 3 cm。 |
-| `move_can_pot` | 达标 | 10 / 100 | 六视角初始帧通过 6/6。 |
-| `move_pillbottle_pad` | 达标 | 40 / 100 | 六视角初始帧通过 6/6。 |
-| `move_playingcard_away` | 达标 | 39 / 100 | 六视角初始帧通过 6/6。 |
-| `move_stapler_pad` | 需复核 | 0 / 100 | 六视角初始帧通过 6/6。 |
-| `open_laptop` | 达标 | 61 / 100 | 六视角初始帧通过 6/6。 |
-| `open_microwave` | 达标 | 21 / 100 | 六视角初始帧通过 6/6。 |
+| `move_can_pot` | 达标 | 10 / 100 | 规划 14/100，原判据 10/100，右臂静止 99/100；六视角初始画面 6/6。输出 `outputs/left50/centered-v1/move_can_pot`。 |
+| `move_pillbottle_pad` | 达标 | 40 / 100 | 规划 45/100，原判据 40/100，右臂静止 100/100；六视角初始画面 6/6。输出 `outputs/left50/centered-v1/move_pillbottle_pad`。 |
+| `move_playingcard_away` | 达标 | 39 / 100 | 规划 64/100，原判据 39/100，右臂静止 92/100；六视角初始画面 6/6。输出 `outputs/left50/centered-v1/move_playingcard_away`。 |
+| `move_stapler_pad` | 未达标 | 0 / 100 | 规划 0/100，原判据 0/100，右臂静止 79/100；六视角初始画面 6/6。输出 `outputs/left50/centered-v1-retry1/move_stapler_pad`。 |
+| `open_laptop` | 达标 | 61 / 100 | 规划 63/100，原判据 61/100，右臂静止 71/100；六视角初始画面 6/6。输出 `outputs/left50/centered-v1/open_laptop`。 |
+| `open_microwave` | 达标 | 21 / 100 | 规划 21/100，原判据 21/100，右臂静止 68/100；六视角初始画面 6/6。输出 `outputs/left50/centered-v1/open_microwave`。 |
 | `pick_diverse_bottles` | 本批受限 | 未测 | 两瓶须同时在不同目标处高于 0.89 m，尚无可行单夹爪方案。 |
 | `pick_dual_bottles` | 本批受限 | 未测 | 两瓶须同时在不同目标处高于 0.89 m，尚无可行单夹爪方案。 |
-| `place_a2b_left` | 达标 | 60 / 100 | 六视角初始帧通过 6/6。 |
-| `place_a2b_right` | 需复核 | 62 / 100 | 六视角初始帧通过 5/6。 |
-| `place_bread_basket` | 规划达标 | 23 / 100 | 原判据及右臂静止 21/100，初始画面可见性 5/6。 |
-| `place_bread_skillet` | 规划达标 | 40 / 100 | 原判据及右臂静止 0/100，初始画面可见性 5/6。 |
-| `place_burger_fries` | 规划达标 | 11 / 100 | 原判据及右臂静止 10/100，初始画面可见性 5/6。 |
-| `place_can_basket` | 规划达标 | 66 / 100 | 原判据及右臂静止 0/100，初始画面可见性 5/6。 |
-| `place_cans_plasticbox` | 可开发，已接入 | 未测 | 已实现六视角，等待完整仿真验收。 |
+| `place_a2b_left` | 达标 | 60 / 100 | 规划 60/100，原判据 60/100，右臂静止 77/100；六视角初始画面 6/6。输出 `outputs/left50/centered-v1/place_a2b_left`。 |
+| `place_a2b_right` | 达标 | 62 / 100 | 规划 62/100，原判据 62/100，右臂静止 79/100；六视角初始画面 5/6。输出 `outputs/left50/centered-v1/place_a2b_right`。 |
+| `place_bread_basket` | 达标 | 21 / 100 | 规划 23/100，原判据 21/100，右臂静止 98/100；六视角初始画面 5/6。输出 `outputs/left50/centered-v1/place_bread_basket`。 |
+| `place_bread_skillet` | 未达标 | 0 / 100 | 规划 40/100，原判据 0/100，右臂静止 100/100；六视角初始画面 5/6。输出 `outputs/left50/centered-v1/place_bread_skillet`。 |
+| `place_burger_fries` | 达标 | 10 / 100 | 规划 11/100，原判据 10/100，右臂静止 99/100；六视角初始画面 5/6。输出 `outputs/left50/centered-v1/place_burger_fries`。 |
+| `place_can_basket` | 未达标 | 0 / 100 | 规划 66/100，原判据 0/100，右臂静止 98/100；六视角初始画面 5/6。输出 `outputs/left50/centered-v1/place_can_basket`。 |
+| `place_cans_plasticbox` | 验收中 | 0 / 4 | 已记录 4/100 个 seed；字段映射已修复，按原判据续跑。输出 `outputs/left50/centered-v1/place_cans_plasticbox`。 |
 | `place_container_plate` | 可开发，已接入 | 未测 | 已实现六视角，等待完整仿真验收。 |
 | `place_dual_shoes` | 可开发，已接入 | 未测 | 已实现六视角，等待完整仿真验收。 |
 | `place_empty_cup` | 可开发，已接入 | 未测 | 已实现六视角，等待完整仿真验收。 |
@@ -56,6 +56,10 @@
 | `turn_switch` | 可开发，已接入 | 未测 | 已实现六视角，等待完整仿真验收。 |
 
 
+## 2026-12-16 验收口径校正
+
+校正前程序将 planning success 直接当作任务 success。保留的 seed 明细含 plan、original 和 stationary，已将派生 success 改为三者同时为真，并按固定分母重算 summary.json。旧规划口径汇总保存在各输出目录的 `summary-plan-only.json`；源 seed、场景和判据均未删改。当前中心视角批次已完成 19 项 100-seed 记录，其中 12 项达到 10/100；adjust_bottle、blocks_ranking_size 和 click_alarmclock 重测后达标，hanging_mug 与 move_stapler_pad 重测后仍未达标。
+
 ## 2026-12-15 恢复记录
 
 远端连接恢复后确认没有验收进程存活。`blocks_ranking_size` 已写入 seed 0–38，3 次满足原判据。seed 39 在 `grasp_actor` 中因预抓取位姿规划返回空值触发断言，导致原队列退出。修改 `scripts/exp/left50/pilot.py`：仅将该精确断言记为本 seed 失败并继续；其他断言和异常仍会终止，以免隐藏程序错误。重启时从已保存 JSONL 继续，固定分母仍为 seed 0–99。
@@ -72,9 +76,9 @@ Tmux 使用项目随附二进制启动时缺少 `libutempter.so.0` 动态库；�
 
 | 任务 | 成功 seed | 视角初始帧 | 输出目录 |
 |---|---:|---:|---|
-| `click_alarmclock` | 55/100 | 6/6 | `outputs/left50/centered-v1-retry1/click_alarmclock` |
-| `hanging_mug` | 0/100 | 6/6 | `outputs/left50/centered-v1-retry1/hanging_mug` |
-| `move_stapler_pad` | 0/100 | 6/6 | `outputs/left50/centered-v1-retry1/move_stapler_pad` |
+| `click_alarmclock` | 达标 | 55 / 100 | 规划 100/100，原判据 55/100，右臂静止 100/100；六视角初始画面 6/6。输出 `outputs/left50/centered-v1-retry1/click_alarmclock`。 |
+| `hanging_mug` | 未达标 | 0 / 100 | 规划 0/100，原判据 0/100，右臂静止 100/100；六视角初始画面 6/6。输出 `outputs/left50/centered-v1-retry1/hanging_mug`。 |
+| `move_stapler_pad` | 未达标 | 0 / 100 | 规划 0/100，原判据 0/100，右臂静止 79/100；六视角初始画面 6/6。输出 `outputs/left50/centered-v1-retry1/move_stapler_pad`。 |
 
 ## 正面机位复核
 

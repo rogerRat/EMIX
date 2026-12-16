@@ -7,3 +7,37 @@ adjust_bottle 初轮 7/100。57 次规划失败，20 次初始化拒绝，16 次
 2026-12-15 01:10 检查：两套环境隔离验收通过。内核记录两个仿真进程在 00:56:38、00:56:40 段错误。初轮锤击保留 34 条，瓶子重测保留 10 条。改为单进程序列，分组重启释放原生图形资源，原生异常退出后按存档恢复，同一进度连续三次崩溃则停止。见 logs/left50-serial.log。
 
 2026-12-15 01:25：adjust_bottle 重测成功 18/100（首轮 7/100），beat_block_hammer 首轮成功 35/100。分别核对 centered-v1-retry1/adjust_bottle/views 与 centered-v1/beat_block_hammer/views 的六张头部相机初始帧及分割检查结果。六机位均通过现有可见性门槛，正面图夹爪与物体有部分重叠。以上为初始帧可见性，不是整段轨迹无遮挡率。资产解压完成。主队列正在执行 blocks_ranking_rgb。
+
+
+## 2026-12-16 验收口径校正与恢复
+
+核查发现旧运行器的 `success` 字段只反映规划成功，和批次约定的“规划成功、原任务 `check_success` 成立、右臂全程静止”不一致。保留的逐 seed JSONL 已按三个独立字段重算；原规划口径汇总另存为各输出目录的 `summary-plan-only.json`，未改种子、源判据或原始仿真记录。代码修复位于 `scripts/exp/left50/pilot.py` 和 `scripts/exp/left50/views.py`。
+
+| 任务 | 固定判据成功 / 100 | 状态 | 结果路径 |
+|---|---:|---|---|
+| adjust_bottle | 18 | 重测达标 | outputs/left50/centered-v1-retry1/adjust_bottle |
+| beat_block_hammer | 35 | 达标 | outputs/left50/centered-v1/beat_block_hammer |
+| blocks_ranking_rgb | 10 | 达标 | outputs/left50/centered-v1/blocks_ranking_rgb |
+| blocks_ranking_size | 40 | 重测达标 | outputs/left50/centered-v1-retry1/blocks_ranking_size |
+| click_alarmclock | 55 | 重测达标 | outputs/left50/centered-v1-retry1/click_alarmclock |
+| click_bell | 81 | 达标 | outputs/left50/centered-v1/click_bell |
+| hanging_mug | 0 | 未达标 | outputs/left50/centered-v1-retry1/hanging_mug |
+| move_can_pot | 10 | 达标 | outputs/left50/centered-v1/move_can_pot |
+| move_pillbottle_pad | 40 | 达标 | outputs/left50/centered-v1/move_pillbottle_pad |
+| move_playingcard_away | 39 | 达标 | outputs/left50/centered-v1/move_playingcard_away |
+| move_stapler_pad | 0 | 未达标 | outputs/left50/centered-v1-retry1/move_stapler_pad |
+| open_laptop | 61 | 达标 | outputs/left50/centered-v1/open_laptop |
+| open_microwave | 21 | 达标 | outputs/left50/centered-v1/open_microwave |
+| place_a2b_left | 60 | 达标 | outputs/left50/centered-v1/place_a2b_left |
+| place_a2b_right | 62 | 达标 | outputs/left50/centered-v1/place_a2b_right |
+| place_bread_basket | 21 | 达标 | outputs/left50/centered-v1/place_bread_basket |
+| place_bread_skillet | 0 | 未达标 | outputs/left50/centered-v1/place_bread_skillet |
+| place_burger_fries | 10 | 达标 | outputs/left50/centered-v1/place_burger_fries |
+| place_can_basket | 0 | 未达标 | outputs/left50/centered-v1/place_can_basket |
+
+`place_cans_plasticbox` 已写入 4/100 个 seed 后因单臂适配对象名 `can1/can2` 与源判据对象名 `object1/object2` 不匹配而退出。适配类现提供同一 actor 的源字段别名；续跑会从 seed 4 开始。表中未把尚未完成的结果计入通过。
+
+
+## 2026-12-16 18:29 续跑安排
+
+`emix-twin` 下 41 项入口与配置核对通过。已修复固定判据计算和 `place_cans_plasticbox` 源对象别名，并在远端 `left50-accept` tmux 中提交断点续跑。每小时 `0 * * * *` 运行一次 `scripts/exp/left50/ensure_acceptance.sh`：活动任务不重复启动；任务退出且批次未完成时从保存的 seed 续跑一次。此次启动仅确认会话建立，未轮询运行进度。

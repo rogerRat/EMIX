@@ -67,14 +67,17 @@ def publish(root, name, rows, report, folder=None):
 def _publish_locked(root, name, rows, report, folder):
     doc = root / "docs/SingleArmTaskDev.md"
     visible = sum(v["passed"] for v in report.values())
-    successes = sum(bool(row.get("plan")) for row in rows)
-    original = sum(bool(row.get("original")) and bool(row.get("stationary")) for row in rows)
+    successes = sum(bool(row.get("plan")) and bool(row.get("original"))
+                    and bool(row.get("stationary")) for row in rows)
+    planned = sum(bool(row.get("plan")) for row in rows)
+    original = sum(bool(row.get("original")) for row in rows)
+    stationary = sum(bool(row.get("stationary")) for row in rows)
     lines = doc.read_text().splitlines()
     for i, line in enumerate(lines):
         if line.startswith(f"| `{name}` |"):
             lines[i] = (f"| `{name}` | "
-                        + ("规划达标" if successes >= 10 else "规划需调整")
-                        + f" | {successes} / {len(rows)} | 原判据及右臂静止 {original}/{len(rows)}，初始画面可见性 {visible}/6。 |")
+                        + ("达标" if successes >= 10 else "未达标")
+                        + f" | {successes} / {len(rows)} | 规划 {planned}/{len(rows)}，原判据 {original}/{len(rows)}，右臂静止 {stationary}/{len(rows)}，初始画面可见性 {visible}/6。 |")
             break
     if "-retry" in folder.parent.name:
         artifact = str(folder.relative_to(root))
