@@ -7,14 +7,14 @@
 | `adjust_bottle` | 达标 | 18 / 100 | 规划 30/100，原判据 18/100，右臂静止 80/100；六视角初始画面 6/6。输出 `outputs/left50/centered-v1-retry1/adjust_bottle`。 |
 | `beat_block_hammer` | 达标 | 35 / 100 | 规划 50/100，原判据 35/100，右臂静止 100/100；六视角初始画面 6/6。输出 `outputs/left50/centered-v1/beat_block_hammer`。 |
 | `blocks_ranking_rgb` | 达标 | 10 / 100 | 规划 40/100，原判据 10/100，右臂静止 100/100；六视角初始画面 6/6。输出 `outputs/left50/centered-v1/blocks_ranking_rgb`。 |
-| `blocks_ranking_size` | 达标 | 40 / 100 | 规划 49/100，原判据 40/100，右臂静止 97/100；六视角初始画面 0/6。输出 `outputs/left50/centered-v1-retry1/blocks_ranking_size`。 |
+| `blocks_ranking_size` | 严格复用既有十项实现 | 40 / 100（临时间距版本历史值） | 目标间距与判据改动已回退；该历史值不代表恢复后的原实现。 |
 | `click_alarmclock` | 达标 | 55 / 100 | 规划 100/100，原判据 55/100，右臂静止 100/100；六视角初始画面 6/6。输出 `outputs/left50/centered-v1-retry1/click_alarmclock`。 |
 | `click_bell` | 达标 | 81 / 100 | 规划 100/100，原判据 81/100，右臂静止 100/100；六视角初始画面 6/6。输出 `outputs/left50/centered-v1/click_bell`。 |
 | `dump_bin_bigbin` | 本批受限 | 未测 | 原场景使用地面大桶，垃圾末态高度须为 0.13 至 0.25 m，与桶在桌上初始化冲突。 |
 | `grab_roller` | 本批受限 | 未测 | 原判据要求左右夹爪同时闭合。 |
 | `handover_block` | 本批受限 | 未测 | 末态可用左臂摆放，但原任务要求两臂实际交接方块。 |
 | `handover_mic` | 本批受限 | 未测 | 原任务要求一臂抓取、另一臂接过麦克风。 |
-| `hanging_mug` | 改造后待验收 | 旧版 0 / 100 | Rack 改为竖直、底面贴桌并移入左臂工作区；新结果待 `centered-v1-retry2`。 |
+| `hanging_mug` | 改造后待验收 | 旧版 0 / 100 | Rack 竖直且底面贴桌；Mug 与 Rack 按左臂基座 x=0 的共享中心工作区采样。 |
 | `lift_pot` | 本批受限 | 未测 | 原判据要求右臂末端距锅把小于 3 cm。 |
 | `move_can_pot` | 达标 | 10 / 100 | 规划 14/100，原判据 10/100，右臂静止 99/100；六视角初始画面 6/6。输出 `outputs/left50/centered-v1/move_can_pot`。 |
 | `move_pillbottle_pad` | 达标 | 40 / 100 | 规划 45/100，原判据 40/100，右臂静止 100/100；六视角初始画面 6/6。输出 `outputs/left50/centered-v1/move_pillbottle_pad`。 |
@@ -27,12 +27,12 @@
 | `place_a2b_left` | 达标 | 60 / 100 | 规划 60/100，原判据 60/100，右臂静止 77/100；六视角初始画面 6/6。输出 `outputs/left50/centered-v1/place_a2b_left`。 |
 | `place_a2b_right` | 达标 | 62 / 100 | 规划 62/100，原判据 62/100，右臂静止 79/100；六视角初始画面 5/6。输出 `outputs/left50/centered-v1/place_a2b_right`。 |
 | `place_bread_basket` | 达标 | 21 / 100 | 规划 23/100，原判据 21/100，右臂静止 98/100；六视角初始画面 5/6。输出 `outputs/left50/centered-v1/place_bread_basket`。 |
-| `place_bread_skillet` | 改造后待验收 | 旧版 0 / 100 | 复用现有实现，改为左臂先搬放 skillet 再放 Bread；新结果待 `centered-v1-retry2`。 |
+| `place_bread_skillet` | 严格复用既有十项实现 | 0 / 100（原记录） | 本轮临时流程改动已回退；不在 retry2 重测。 |
 | `place_burger_fries` | 达标 | 10 / 100 | 规划 11/100，原判据 10/100，右臂静止 99/100；六视角初始画面 5/6。输出 `outputs/left50/centered-v1/place_burger_fries`。 |
-| `place_can_basket` | 改造后待验收 | 旧版 0 / 100 | 放 Can 后由同一左臂抓起 Basket；新流程采用源任务抬升判据，结果待 `centered-v1-retry2`。 |
-| `place_cans_plasticbox` | 达标 | 15 / 100 | 规划 26/100，原判据 15/100，右臂静止 37/100，初始画面可见性 5/6。 |
+| `place_can_basket` | 严格复用既有十项实现 | 0 / 100（原记录） | 本轮临时流程改动已回退；不在 retry2 重测。 |
+| `place_cans_plasticbox` | 严格复用既有十项实现 | 15 / 100（临时别名版本历史值） | 源字段别名改动已回退；该历史值不代表恢复后的原实现。 |
 | `place_container_plate` | 达标 | 22 / 100 | 规划 22/100，原判据 22/100，右臂静止 91/100，初始画面可见性 5/6。 |
-| `place_dual_shoes` | 改造后待验收 | 旧版 0 / 100 | 复用现有单臂顺序实现，第二只鞋改放到对应的功能点 1；新结果待 `centered-v1-retry2`。 |
+| `place_dual_shoes` | 严格复用既有十项实现 | 0 / 100（原记录） | 本轮功能点改动已回退；不在 retry2 重测。 |
 | `place_empty_cup` | 达标 | 22 / 100 | 规划 22/100，原判据 45/100，右臂静止 100/100，初始画面可见性 5/6。 |
 | `place_fan` | 未达标 | 2 / 100 | 规划 2/100，原判据 2/100，右臂静止 64/100，初始画面可见性 5/6。 |
 | `place_mouse_pad` | 达标 | 12 / 100 | 规划 12/100，原判据 12/100，右臂静止 81/100，初始画面可见性 5/6。 |
@@ -81,13 +81,21 @@ Tmux 使用项目随附二进制启动时缺少 `libutempter.so.0` 动态库；�
 | 任务 | 成功 seed | 视角初始帧 | 输出目录 |
 |---|---:|---:|---|
 | `click_alarmclock` | 达标 | 55 / 100 | 规划 100/100，原判据 55/100，右臂静止 100/100；六视角初始画面 6/6。输出 `outputs/left50/centered-v1-retry1/click_alarmclock`。 |
-| `hanging_mug` | 改造后待验收 | 旧版 0 / 100 | Rack 改为竖直、底面贴桌并移入左臂工作区；新结果待 `centered-v1-retry2`。 |
+| `hanging_mug` | 改造后待验收 | 旧版 0 / 100 | Rack 竖直且底面贴桌；Mug 与 Rack 按左臂基座 x=0 的共享中心工作区采样。 |
 | `move_stapler_pad` | 未达标 | 0 / 100 | 规划 0/100，原判据 0/100，右臂静止 79/100；六视角初始画面 6/6。输出 `outputs/left50/centered-v1-retry1/move_stapler_pad`。 |
 
 ## 正面机位复核
 
 同 seed 对比发现左夹爪遮挡正面画面。提高机位后，`move_playingcard_away` 的物体可见像素从 23 增至 151，`beat_block_hammer` 从 7 增至 210，`open_laptop` 从 494 变为 361。采用新机位，已完成任务通过 `scripts/exp/left50/refresh_front.py` 重新生成正面图，原图保留为 `cen_arm_front_cam-original.png`。重生成不改变 seed 成功率。
 
-## 2026-12-16 获准流程改造
+## 2026-12-16 临时流程改造记录（重叠旧十任务部分已撤回）
 
 用户确认 Hanging Mug 可改为直接左臂挂杯并调整 Rack 初始化姿态/位置，要求 Rack 竖直且底面贴桌；同时确认 `place_bread_skillet`、`place_can_basket`、`place_dual_shoes` 可按当前单臂方案改动。已修改既有实现模块并建立 `left50/centered-v1-retry2` 串行验收批次。`place_cans_plasticbox` 既有实现已达标，保持复用且不重复开发。
+
+## 2026-12-16 中心基座澄清与旧十项恢复
+
+用户明确说明：活动左臂基座应在桌面中心 x=0，任务物体围绕该真实基座位置构造初始化范围；以先前十项为蓝本，不采用“原任务左侧分支”作为单臂采样原则。左臂中心批次在 `left_task_base.py` 中已补偿至 x=0，通用工作区 `CENTERED_WIDE_WORKSPACE` 为 x [-0.20,0.20]、y [-0.15,0.15]。Hanging Mug 已改用该共享工作区。
+
+旧十项中发现本轮临时改动：`place_bread_skillet`、`place_can_basket`、`place_dual_shoes` 的未提交改动已恢复；`place_cans_plasticbox` 别名提交以 `7e1f4f1` 撤销，`blocks_ranking_size` 间距/判据提交以 `4b53363` 撤销。相关历史实验输出未删除。
+
+曾提交的四任务 retry2 队列包含三项旧十任务，已取消；取消时 `outputs/left50/centered-v1-retry2/` 无新结果文件。本批现在仅保留 Hanging Mug，单项队列已重新提交。

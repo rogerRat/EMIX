@@ -133,7 +133,7 @@ def main():
         (folder / ".complete").touch()
         log("end", f"{summary} elapsed={time.monotonic()-START:.1f}s output={folder}")
         os.execv(sys.executable, [sys.executable, "-u", str(Path(__file__).resolve()), "--mode", "run"])
-    if args.mode == "run":
+    if args.mode == "run" and not RETEST:
         (OUT / ".complete").touch()
     log("end", f"elapsed={time.monotonic()-START:.1f}s output={OUT}")
 
