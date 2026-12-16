@@ -41,3 +41,20 @@ adjust_bottle 初轮 7/100。57 次规划失败，20 次初始化拒绝，16 次
 ## 2026-12-16 18:29 续跑安排
 
 `emix-twin` 下 41 项入口与配置核对通过。已修复固定判据计算和 `place_cans_plasticbox` 源对象别名，并在远端 `left50-accept` tmux 中提交断点续跑。每小时 `0 * * * *` 运行一次 `scripts/exp/left50/ensure_acceptance.sh`：活动任务不重复启动；任务退出且批次未完成时从保存的 seed 续跑一次；批次完成后自动移除此 cron。此次启动仅确认会话建立，未轮询运行进度。
+
+
+## 2026-12-16 19:50 第二次进度快照与中断
+
+远端 cron 已按用户要求移除，crontab 为空。本次快照时未发现 tmux session 或 left50 runner。41 个候选中 26 项已有完整 100-seed 记录；计入重测后 19 项达标，7 项仍未达标；另有 14 项尚未开始。
+
+| 新完成任务 | 固定判据成功 / 100 | 状态 | 结果路径 |
+|---|---:|---|---|
+| place_cans_plasticbox | 15 | 达标 | outputs/left50/centered-v1/place_cans_plasticbox |
+| place_container_plate | 22 | 达标 | outputs/left50/centered-v1/place_container_plate |
+| place_dual_shoes | 0 | 未达标 | outputs/left50/centered-v1/place_dual_shoes |
+| place_empty_cup | 22 | 达标 | outputs/left50/centered-v1/place_empty_cup |
+| place_fan | 2 | 未达标 | outputs/left50/centered-v1/place_fan |
+| place_mouse_pad | 12 | 达标 | outputs/left50/centered-v1/place_mouse_pad |
+| place_object_basket | 0 | 未达标 | outputs/left50/centered-v1/place_object_basket |
+
+`place_object_scale` 已记录 88/100 seed，10 次满足三项固定判据；seed 88 遇到 `get_align_matrix` 中归一化点积越出 `arccos` 定义域，产生 NaN 并触发 `numpy.linalg.LinAlgError`。在 `third_party/RoboTwin/envs/utils/transforms.py` 对点积裁剪到 [-1, 1]，只处理浮点舍入边界，不改任务目标或动作顺序。

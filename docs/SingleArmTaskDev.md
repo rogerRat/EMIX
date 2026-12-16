@@ -1,6 +1,6 @@
 # RoboTwin 单左臂任务开发与验收
 
-更新于 2026-12-16 18:27 CST。共 50 项，41 项已接入六个居中视角，9 项受限。固定 0–99 seed 验收在 emix-twin 环境运行，成功条件为规划成功、原任务 check_success 成立且右臂全程静止；至少 10/100 通过。旧运行器曾把规划成功单独计为成功，现依据每条 JSONL 中保留的 plan、original、stationary 字段重算成功率，原始尝试记录和固定判据不变。表中使用最近一次完整批次；其他五机位核对初始画面可见性。
+更新于 2026-12-16 19:50 CST。共 50 项，41 项候选，9 项受限。固定 seed 0–99 的成功条件为规划成功、原任务 check_success 成立且右臂全程静止；至少 10/100 通过。历史 success 已按保留字段校正。
 
 | 原任务 | 开发状态 | 成功数 / 已测 seed | 实现或受限原因 |
 |---|---|---:|---|
@@ -37,7 +37,7 @@
 | `place_fan` | 未达标 | 2 / 100 | 规划 2/100，原判据 2/100，右臂静止 64/100，初始画面可见性 5/6。 |
 | `place_mouse_pad` | 达标 | 12 / 100 | 规划 12/100，原判据 12/100，右臂静止 81/100，初始画面可见性 5/6。 |
 | `place_object_basket` | 未达标 | 0 / 100 | 规划 0/100，原判据 0/100，右臂静止 82/100，初始画面可见性 5/6。 |
-| `place_object_scale` | 可开发，已接入 | 未测 | 已实现六视角，等待完整仿真验收。 |
+| `place_object_scale` | 验收中 | 10 / 88 | 已记录 88/100 seed，其中 10 次满足固定判据；seed 88 的姿态转换数值异常导致 runner 退出，修复后续跑。输出 `outputs/left50/centered-v1/place_object_scale`。 |
 | `place_object_stand` | 可开发，已接入 | 未测 | 已实现六视角，等待完整仿真验收。 |
 | `place_phone_stand` | 可开发，已接入 | 未测 | 已实现六视角，等待完整仿真验收。 |
 | `place_shoe` | 可开发，已接入 | 未测 | 已实现六视角，等待完整仿真验收。 |
@@ -59,6 +59,10 @@
 ## 2026-12-16 验收口径校正
 
 校正前程序将 planning success 直接当作任务 success。保留的 seed 明细含 plan、original 和 stationary，已将派生 success 改为三者同时为真，并按固定分母重算 summary.json。旧规划口径汇总保存在各输出目录的 `summary-plan-only.json`；源 seed、场景和判据均未删改。当前中心视角批次已完成 19 项 100-seed 记录，其中 12 项达到 10/100；adjust_bottle、blocks_ranking_size 和 click_alarmclock 重测后达标，hanging_mug 与 move_stapler_pad 重测后仍未达标。
+
+## 2026-12-16 19:50 进度快照
+
+已完整记录 26/41 个候选任务；含 `centered-v1-retry1` 后 19 项达到 10/100。仍未达标：`hanging_mug`、`move_stapler_pad`、`place_bread_skillet`、`place_can_basket`、`place_dual_shoes`、`place_fan`、`place_object_basket`。`place_object_scale` 为 88/100、10 次固定判据成功，在姿态矩阵转换的 arccos 数值边界处中断。
 
 ## 2026-12-15 恢复记录
 

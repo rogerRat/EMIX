@@ -18,4 +18,4 @@
 - pick_diverse_bottles、pick_dual_bottles 要求两瓶在不同目标位置同时高于 0.89 米，暂无可行单夹爪方案，未证明绝对不可能。
 - dump_bin_bigbin、put_bottles_dustbin 使用地面大桶，分别要求垃圾高度 0.13 至 0.25 米和瓶高 0.2 至 0.7 米，与要求所有桶在桌面上初始化冲突。不可归因为运动规划失败。
 
-命令在项目根目录激活 emix-twin 后执行，设置 VK_ICD_FILENAMES=/etc/vulkan/icd.d/nvidia_icd.json 和 PYTHONPATH 为项目根目录。正式日志 logs/left50-3.log。 每小时远端续跑检查由 scripts/exp/left50/ensure_acceptance.sh 执行，使用 tmux 会话 left50-accept；定时器在整点运行。
+命令在项目根目录激活 emix-twin 后执行，设置 VK_ICD_FILENAMES=/etc/vulkan/icd.d/nvidia_icd.json 和 PYTHONPATH 为项目根目录。正式日志 logs/left50-3.log。 曾配置的远端每小时 cron 已于 2026-12-16 19:50 按用户要求移除；目前无定时任务。恢复仍使用 tmux 会话 left50-accept。

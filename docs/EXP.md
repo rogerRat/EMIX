@@ -734,4 +734,4 @@ left50/contact-v1 | 左臂原判据 | 三个试点准备中，暂无结果 | doc
 
 ## 2026-12-15 单臂任务 / 全量桌面规划
 
-left50/centered-v1 | 41 个候选，9 个单列 | 运行中；19 项已有完整 100-seed 记录，按固定判据 12 项达标；place_cans_plasticbox 4/100，队列续跑中 | docs/exp/left50/centered-v1/exp.md
+left50/centered-v1 | 41 个候选，9 个单列 | 运行中；26/41 项完整，重测后 19 项达标；place_object_scale 为 88/100（10 次成功），姿态转换数值异常后停止，修复待续跑 | docs/exp/left50/centered-v1/exp.md
