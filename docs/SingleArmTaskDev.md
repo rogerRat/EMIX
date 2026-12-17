@@ -36,7 +36,7 @@
 | `place_empty_cup` | 达标 | 22 / 100 | 规划 22/100，原判据 45/100，右臂静止 100/100，初始画面可见性 5/6。 |
 | `place_fan` | 未达标 | 1 / 100 | 规划 1/100，原判据 1/100，右臂静止 52/100，初始画面可见性 5/6。 |
 | `place_mouse_pad` | 达标 | 12 / 100 | 规划 12/100，原判据 12/100，右臂静止 81/100，初始画面可见性 5/6。 |
-| `place_object_basket` | 未达标 | 0 / 100 | 规划 0/100，原判据 0/100，右臂静止 89/100，初始画面可见性 5/6。 |
+| `place_object_basket` | 未达标 | 0 / 100 | 规划 0/100，原判据 0/100，右臂静止 93/100，初始画面可见性 5/6。 |
 | `place_object_scale` | 达标 | 12 / 100 | 规划 12/100，原判据 12/100，右臂静止 87/100，初始画面可见性 5/6。 |
 | `place_object_stand` | 达标 | 68 / 100 | 规划 68/100，原判据 68/100，右臂静止 77/100，初始画面可见性 5/6。 |
 | `place_phone_stand` | 达标 | 74 / 100 | 规划 79/100，原判据 74/100，右臂静止 100/100，初始画面可见性 5/6。 |
@@ -111,3 +111,4 @@ Tmux 使用项目随附二进制启动时缺少 `libutempter.so.0` 动态库；�
 | `hanging_mug` | 0/100 | 5/6 | `outputs/left50/centered-v1-retry11/hanging_mug` |
 | `move_stapler_pad` | 0/100 | 5/6 | `outputs/left50/centered-v1-retry12/move_stapler_pad` |
 | `place_fan` | 1/100 | 5/6 | `outputs/left50/centered-v1-retry13/place_fan` |
+| `place_object_basket` | 0/100 | 5/6 | `outputs/left50/centered-v1-retry14/place_object_basket` |
