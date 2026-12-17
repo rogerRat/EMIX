@@ -739,3 +739,5 @@ left50/centered-v1 | 41 个候选，9 个单列 | 运行中；26/41 项完整，
 left50/centered-v1-retry2 | Hanging Mug 中心基座验收 | 单项排队中；无新指标 | docs/exp/left50/centered-v1-retry2/exp.md
 
 left50/centered-v1-retry3 | move_stapler_pad 中心工作区调整 | 单项串行排队，暂无新指标 | docs/exp/left50/centered-v1-retry3/exp.md
+
+left50/centered-v1-retry4 | place_fan Pad 中心工作区调整 | 单项串行排队，暂无新指标 | docs/exp/left50/centered-v1-retry4/exp.md
