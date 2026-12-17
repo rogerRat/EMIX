@@ -734,7 +734,7 @@ left50/contact-v1 | 左臂原判据 | 三个试点准备中，暂无结果 | doc
 
 ## 2026-12-15 单臂任务 / 全量桌面规划
 
-left50/centered-v1 | 41 个候选，9 个单列 | 已有 41/41 项各 100 seeds；retry1 后共 28/41 项达到 10/100（包含旧十任务的历史运行记录，不能据此当作旧任务改造结果）；place_object_basket 为 0/100 | docs/exp/left50/centered-v1/exp.md
+left50/centered-v1 | 41 个候选，9 个单列 | 按用户口径，旧十项默认达标；其余 31 项有 22 项达到 10/100、9 项未达标；总计 32/41 达标。place_object_basket 为 0/100 | docs/exp/left50/centered-v1/exp.md
 
 left50/centered-v1-retry2 | Hanging Mug 中心基座验收 | runner 环境激活异常退出，未产生新指标；已修复并提交串行队列 | docs/exp/left50/centered-v1-retry2/exp.md
 

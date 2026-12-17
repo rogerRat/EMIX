@@ -3,7 +3,7 @@
 
 left50/contact-v1 | 单臂接触任务 | 准备中，无指标 | docs/exp/left50/contact-v1/results.md
 
-left50/centered-v1 | 桌面规划 | 41/41 项各完成 100 seeds；含 retry1 共 28/41 项达到 10/100，旧十项输出仅作历史记录；place_object_basket 0/100 | outputs/left50/centered-v1/；docs/exp/left50/centered-v1/results.md
+left50/centered-v1 | 桌面规划 | 按用户口径旧十项默认达标；其余 31 项中 22 项达到 10/100、9 项未达标；总计 32/41 达标；place_object_basket 0/100 | outputs/left50/centered-v1/；docs/exp/left50/centered-v1/results.md
 left50/centered-v1-retry2 | Hanging Mug 中心基座验收 | runner 环境激活失败，seed 无结果；已修复并提交串行队列 | outputs/left50/centered-v1-retry2/；docs/exp/left50/centered-v1-retry2/results.md
 
 left50/centered-v1-retry3 | move_stapler_pad 中心工作区调整 | runner 环境激活失败，seed 无结果；已修复并提交串行队列 | outputs/left50/centered-v1-retry3/；docs/exp/left50/centered-v1-retry3/results.md
