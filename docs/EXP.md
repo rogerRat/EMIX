@@ -750,12 +750,12 @@ left50/centered-v1-retry10 | Stack Bowls Three | 已完成，0/100未达标；�
 
 ## 2026-12-18 九项未达标任务迭代 2
 
-left50/centered-v1-retry11 | Hanging Mug | Rack 竖直贴桌，Mug 与 Rack 近中心采样；代码和文档准备完成，seed 0–99 待串行启动 | docs/exp/left50/centered-v1-retry11/exp.md
-left50/centered-v1-retry12 | Move Stapler Pad | 同侧镜像 x 区间，y 范围相关采样；代码和文档准备完成，seed 0–99 待串行启动 | docs/exp/left50/centered-v1-retry12/exp.md
-left50/centered-v1-retry13 | Place Fan | Fan 与 Pad 同侧近中心布局；代码和文档准备完成，seed 0–99 待串行启动 | docs/exp/left50/centered-v1-retry13/exp.md
-left50/centered-v1-retry14 | Place Object Basket | 收窄 y 并简化为单臂放物、提篮；代码和文档准备完成，seed 0–99 待串行启动 | docs/exp/left50/centered-v1-retry14/exp.md
-left50/centered-v1-retry15 | Place Shoe | x 对称、near-y 范围；代码和文档准备完成，seed 0–99 待串行启动 | docs/exp/left50/centered-v1-retry15/exp.md
-left50/centered-v1-retry16 | Press Stapler | 修正采样范围与任务清单覆盖；代码和文档准备完成，seed 0–99 待串行启动 | docs/exp/left50/centered-v1-retry16/exp.md
-left50/centered-v1-retry17 | Put Object Cabinet | 预开目标抽屉并单臂放物；代码和文档准备完成，seed 0–99 待串行启动 | docs/exp/left50/centered-v1-retry17/exp.md
-left50/centered-v1-retry18 | Rotate QR Code | 收窄 x/y 与倾角；代码和文档准备完成，seed 0–99 待串行启动 | docs/exp/left50/centered-v1-retry18/exp.md
-left50/centered-v1-retry19 | Stack Bowls Three | 移除旧左右分支排除，保留碗间与目标间距约束；代码和文档准备完成，seed 0–99 待串行启动 | docs/exp/left50/centered-v1-retry19/exp.md
+left50/centered-v1-retry11 | Hanging Mug | 已提交 detached 串行队列 2026-12-18 05:12:56 CST；seed 0–99 待序列执行，结果尚未检查 | docs/exp/left50/centered-v1-retry11/exp.md
+left50/centered-v1-retry12 | Move Stapler Pad | 已提交 detached 串行队列 2026-12-18 05:12:56 CST；seed 0–99 待序列执行，结果尚未检查 | docs/exp/left50/centered-v1-retry12/exp.md
+left50/centered-v1-retry13 | Place Fan | 已提交 detached 串行队列 2026-12-18 05:12:56 CST；seed 0–99 待序列执行，结果尚未检查 | docs/exp/left50/centered-v1-retry13/exp.md
+left50/centered-v1-retry14 | Place Object Basket | 已提交 detached 串行队列 2026-12-18 05:12:56 CST；seed 0–99 待序列执行，结果尚未检查 | docs/exp/left50/centered-v1-retry14/exp.md
+left50/centered-v1-retry15 | Place Shoe | 已提交 detached 串行队列 2026-12-18 05:12:56 CST；seed 0–99 待序列执行，结果尚未检查 | docs/exp/left50/centered-v1-retry15/exp.md
+left50/centered-v1-retry16 | Press Stapler | 已提交 detached 串行队列 2026-12-18 05:12:56 CST；seed 0–99 待序列执行，结果尚未检查 | docs/exp/left50/centered-v1-retry16/exp.md
+left50/centered-v1-retry17 | Put Object Cabinet | 已提交 detached 串行队列 2026-12-18 05:12:56 CST；seed 0–99 待序列执行，结果尚未检查 | docs/exp/left50/centered-v1-retry17/exp.md
+left50/centered-v1-retry18 | Rotate QR Code | 已提交 detached 串行队列 2026-12-18 05:12:56 CST；seed 0–99 待序列执行，结果尚未检查 | docs/exp/left50/centered-v1-retry18/exp.md
+left50/centered-v1-retry19 | Stack Bowls Three | 已提交 detached 串行队列 2026-12-18 05:12:56 CST；seed 0–99 待序列执行，结果尚未检查 | docs/exp/left50/centered-v1-retry19/exp.md

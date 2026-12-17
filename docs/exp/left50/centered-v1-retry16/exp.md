@@ -28,6 +28,7 @@
 ## 执行细节
 
 - 实现提交：RoboTwin emix 0ec504c。
+- 队列提交：主仓库 detached runner 于 2026-12-18 05:12:56 CST 启动，session 为 left50-center-retests-11-19。
 - 实现：`third_party/RoboTwin/envs/left/impl/press_stapler_left_impl.py; third_party/RoboTwin/envs/left/left_task_manifests.py`。
 - 入口：`scripts/exp/left50/pilot.py --mode run`。
 - 单项命令：`LEFT50_RETEST_TASK=press_stapler LEFT50_RETEST_NUMBER=16 python -u scripts/exp/left50/pilot.py --mode run`。
