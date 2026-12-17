@@ -14,7 +14,7 @@
 | `grab_roller` | 本批受限 | 未测 | 原判据要求左右夹爪同时闭合。 |
 | `handover_block` | 本批受限 | 未测 | 末态可用左臂摆放，但原任务要求两臂实际交接方块。 |
 | `handover_mic` | 本批受限 | 未测 | 原任务要求一臂抓取、另一臂接过麦克风。 |
-| `hanging_mug` | 改造后待验收 | 旧版 0 / 100 | Rack 竖直且底面贴桌；Mug 与 Rack 按左臂基座 x=0 的共享中心工作区采样。 |
+| `hanging_mug` | 未达标 | 0 / 100 | 规划 0/100，原判据 0/100，右臂静止 100/100，初始画面可见性 5/6。 |
 | `lift_pot` | 本批受限 | 未测 | 原判据要求右臂末端距锅把小于 3 cm。 |
 | `move_can_pot` | 达标 | 10 / 100 | 规划 14/100，原判据 10/100，右臂静止 99/100；六视角初始画面 6/6。输出 `outputs/left50/centered-v1/move_can_pot`。 |
 | `move_pillbottle_pad` | 达标 | 40 / 100 | 规划 45/100，原判据 40/100，右臂静止 100/100；六视角初始画面 6/6。输出 `outputs/left50/centered-v1/move_pillbottle_pad`。 |
@@ -99,3 +99,4 @@ Tmux 使用项目随附二进制启动时缺少 `libutempter.so.0` 动态库；�
 旧十项中发现本轮临时改动：`place_bread_skillet`、`place_can_basket`、`place_dual_shoes` 的未提交改动已恢复；`place_cans_plasticbox` 别名提交以 `7e1f4f1` 撤销，`blocks_ranking_size` 间距/判据提交以 `4b53363` 撤销。相关历史实验输出未删除。
 
 曾提交的四任务 retry2 队列包含三项旧十任务，已取消；取消时 `outputs/left50/centered-v1-retry2/` 无新结果文件。本批现在仅保留 Hanging Mug，单项队列已重新提交。
+| `hanging_mug` | 0/100 | 5/6 | `outputs/left50/centered-v1-retry2/hanging_mug` |
