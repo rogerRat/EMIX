@@ -734,10 +734,11 @@ left50/contact-v1 | 左臂原判据 | 三个试点准备中，暂无结果 | doc
 
 ## 2026-12-15 单臂任务 / 全量桌面规划
 
-left50/centered-v1 | 41 个候选，9 个单列 | 运行中；26/41 项完整，重测后 19 项达标；place_object_scale 启动前为 88/100（10 次成功），修复姿态转换后已从 seed 88 续跑 | docs/exp/left50/centered-v1/exp.md
+left50/centered-v1 | 41 个候选，9 个单列 | 已有 41/41 项各 100 seeds；retry1 后共 28/41 项达到 10/100（包含旧十任务的历史运行记录，不能据此当作旧任务改造结果）；place_object_basket 为 0/100 | docs/exp/left50/centered-v1/exp.md
 
-left50/centered-v1-retry2 | Hanging Mug 中心基座验收 | 单项排队中；无新指标 | docs/exp/left50/centered-v1-retry2/exp.md
+left50/centered-v1-retry2 | Hanging Mug 中心基座验收 | runner 环境激活异常退出，未产生新指标；已修复并提交串行队列 | docs/exp/left50/centered-v1-retry2/exp.md
 
-left50/centered-v1-retry3 | move_stapler_pad 中心工作区调整 | 单项串行排队，暂无新指标 | docs/exp/left50/centered-v1-retry3/exp.md
+left50/centered-v1-retry3 | move_stapler_pad 中心工作区调整 | runner 环境激活异常退出，未产生新指标；已修复并提交串行队列 | docs/exp/left50/centered-v1-retry3/exp.md
 
-left50/centered-v1-retry4 | place_fan Pad 中心工作区调整 | 单项串行排队，暂无新指标 | docs/exp/left50/centered-v1-retry4/exp.md
+left50/centered-v1-retry4 | place_fan Pad 中心工作区调整 | runner 环境激活异常退出，未产生新指标；已修复并提交串行队列 | docs/exp/left50/centered-v1-retry4/exp.md
+left50/centered-v1-retry5 | place_object_basket x=0 镜像布局 | 实现已提交，runner 已排入 retry2–retry4 后的串行队列；暂无新指标 | docs/exp/left50/centered-v1-retry5/exp.md
