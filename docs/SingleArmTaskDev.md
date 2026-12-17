@@ -41,7 +41,7 @@
 | `place_object_stand` | 达标 | 68 / 100 | 规划 68/100，原判据 68/100，右臂静止 77/100，初始画面可见性 5/6。 |
 | `place_phone_stand` | 达标 | 74 / 100 | 规划 79/100，原判据 74/100，右臂静止 100/100，初始画面可见性 5/6。 |
 | `place_shoe` | 未达标 | 0 / 100 | 规划 1/100，原判据 0/100，右臂静止 84/100，初始画面可见性 5/6。 |
-| `press_stapler` | 未达标 | 4 / 100 | 规划 4/100，原判据 4/100，右臂静止 4/100，初始画面可见性 5/6。 |
+| `press_stapler` | 达标 | 29 / 100 | 规划 29/100，原判据 29/100，右臂静止 30/100，初始画面可见性 5/6。 |
 | `put_bottles_dustbin` | 本批受限 | 未测 | 原场景使用地面桶，瓶子末态高度须为 0.2 至 0.7 m，低于桌面。 |
 | `put_object_cabinet` | 未达标 | 0 / 100 | 规划 0/100，原判据 0/100，右臂静止 0/100，初始画面可见性 5/6。 |
 | `rotate_qrcode` | 未达标 | 0 / 100 | 规划 0/100，原判据 0/100，右臂静止 94/100，初始画面可见性 5/6。 |
@@ -113,3 +113,4 @@ Tmux 使用项目随附二进制启动时缺少 `libutempter.so.0` 动态库；�
 | `place_fan` | 1/100 | 5/6 | `outputs/left50/centered-v1-retry13/place_fan` |
 | `place_object_basket` | 0/100 | 5/6 | `outputs/left50/centered-v1-retry14/place_object_basket` |
 | `place_shoe` | 0/100 | 5/6 | `outputs/left50/centered-v1-retry15/place_shoe` |
+| `press_stapler` | 29/100 | 5/6 | `outputs/left50/centered-v1-retry16/press_stapler` |
