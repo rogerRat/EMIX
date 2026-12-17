@@ -10,3 +10,8 @@ left50/centered-v1-retry3 | move_stapler_pad 中心工作区调整 | runner 环�
 
 left50/centered-v1-retry4 | place_fan Pad 中心工作区调整 | runner 环境激活失败，seed 无结果；已修复并提交串行队列 | outputs/left50/centered-v1-retry4/；docs/exp/left50/centered-v1-retry4/results.md
 left50/centered-v1-retry5 | place_object_basket 中心镜像布局 | 代码已提交，等待 retry2–retry4 串行任务后运行，无新指标 | outputs/left50/centered-v1-retry5/；docs/exp/left50/centered-v1-retry5/results.md
+left50/centered-v1-retry6 | Place Shoe | 代码已修改，等待前序队列后运行；无新指标 | outputs/left50/centered-v1-retry6/；docs/exp/left50/centered-v1-retry6/results.md
+left50/centered-v1-retry7 | Press Stapler | 代码已修改，等待前序队列后运行；无新指标 | outputs/left50/centered-v1-retry7/；docs/exp/left50/centered-v1-retry7/results.md
+left50/centered-v1-retry8 | Put Object Cabinet | 代码已修改，等待前序队列后运行；无新指标 | outputs/left50/centered-v1-retry8/；docs/exp/left50/centered-v1-retry8/results.md
+left50/centered-v1-retry9 | Rotate QR Code | 代码已修改，等待前序队列后运行；无新指标 | outputs/left50/centered-v1-retry9/；docs/exp/left50/centered-v1-retry9/results.md
+left50/centered-v1-retry10 | Stack Bowls Three | 代码已修改，等待前序队列后运行；无新指标 | outputs/left50/centered-v1-retry10/；docs/exp/left50/centered-v1-retry10/results.md

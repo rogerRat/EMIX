@@ -742,3 +742,8 @@ left50/centered-v1-retry3 | move_stapler_pad 中心工作区调整 | runner 环�
 
 left50/centered-v1-retry4 | place_fan Pad 中心工作区调整 | runner 环境激活异常退出，未产生新指标；已修复并提交串行队列 | docs/exp/left50/centered-v1-retry4/exp.md
 left50/centered-v1-retry5 | place_object_basket x=0 镜像布局 | 实现已提交，runner 已排入 retry2–retry4 后的串行队列；暂无新指标 | docs/exp/left50/centered-v1-retry5/exp.md
+left50/centered-v1-retry6 | Place Shoe 中心工作区调整 | 已修改代码，排在 retry2–retry5 后；暂无新指标 | docs/exp/left50/centered-v1-retry6/exp.md
+left50/centered-v1-retry7 | Press Stapler 中心工作区调整 | 已修改代码，排在 retry2–retry5 后；暂无新指标 | docs/exp/left50/centered-v1-retry7/exp.md
+left50/centered-v1-retry8 | Put Object Cabinet 中心工作区调整 | 已修改代码，排在 retry2–retry5 后；暂无新指标 | docs/exp/left50/centered-v1-retry8/exp.md
+left50/centered-v1-retry9 | Rotate QR Code 中心工作区调整 | 已修改代码，排在 retry2–retry5 后；暂无新指标 | docs/exp/left50/centered-v1-retry9/exp.md
+left50/centered-v1-retry10 | Stack Bowls Three 中心工作区调整 | 已修改代码，排在 retry2–retry5 后；暂无新指标 | docs/exp/left50/centered-v1-retry10/exp.md
