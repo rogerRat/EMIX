@@ -50,7 +50,7 @@
 | `shake_bottle_horizontally` | 达标 | 37 / 100 | 规划 39/100，原判据 37/100，右臂静止 58/100，初始画面可见性 5/6。 |
 | `stack_blocks_three` | 达标 | 28 / 100 | 规划 28/100，原判据 28/100，右臂静止 100/100，初始画面可见性 5/6。 |
 | `stack_blocks_two` | 达标 | 62 / 100 | 规划 62/100，原判据 65/100，右臂静止 100/100，初始画面可见性 5/6。 |
-| `stack_bowls_three` | 未达标 | 0 / 100 | 规划 0/100，原判据 0/100，右臂静止 100/100，初始画面可见性 5/6。 |
+| `stack_bowls_three` | 未达标 | 0 / 100 | 规划 0/100，原判据 0/100，右臂静止 99/100，初始画面可见性 5/6。 |
 | `stack_bowls_two` | 未达标 | 9 / 100 | 规划 11/100，原判据 30/100，右臂静止 58/100，初始画面可见性 5/6。 |
 | `stamp_seal` | 达标 | 48 / 100 | 规划 49/100，原判据 48/100，右臂静止 100/100，初始画面可见性 5/6。 |
 | `turn_switch` | 达标 | 77 / 100 | 规划 88/100，原判据 77/100，右臂静止 98/100，初始画面可见性 5/6。 |
@@ -116,3 +116,4 @@ Tmux 使用项目随附二进制启动时缺少 `libutempter.so.0` 动态库；�
 | `press_stapler` | 29/100 | 5/6 | `outputs/left50/centered-v1-retry16/press_stapler` |
 | `put_object_cabinet` | 0/100 | 5/6 | `outputs/left50/centered-v1-retry17/put_object_cabinet` |
 | `rotate_qrcode` | 0/100 | 5/6 | `outputs/left50/centered-v1-retry18/rotate_qrcode` |
+| `stack_bowls_three` | 0/100 | 5/6 | `outputs/left50/centered-v1-retry19/stack_bowls_three` |
