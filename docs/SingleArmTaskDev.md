@@ -34,7 +34,7 @@
 | `place_container_plate` | 达标 | 22 / 100 | 规划 22/100，原判据 22/100，右臂静止 91/100，初始画面可见性 5/6。 |
 | `place_dual_shoes` | 严格复用既有十项实现 | 0 / 100（原记录） | 本轮功能点改动已回退；不在 retry2 重测。 |
 | `place_empty_cup` | 达标 | 22 / 100 | 规划 22/100，原判据 45/100，右臂静止 100/100，初始画面可见性 5/6。 |
-| `place_fan` | 未达标 | 2 / 100 | 规划 2/100，原判据 2/100，右臂静止 64/100，初始画面可见性 5/6。 |
+| `place_fan` | 未达标 | 1 / 100 | 规划 1/100，原判据 1/100，右臂静止 64/100，初始画面可见性 5/6。 |
 | `place_mouse_pad` | 达标 | 12 / 100 | 规划 12/100，原判据 12/100，右臂静止 81/100，初始画面可见性 5/6。 |
 | `place_object_basket` | 未达标 | 0 / 100 | 规划 0/100，原判据 0/100，右臂静止 82/100，初始画面可见性 5/6。 |
 | `place_object_scale` | 达标 | 12 / 100 | 规划 12/100，原判据 12/100，右臂静止 87/100，初始画面可见性 5/6。 |
@@ -101,3 +101,4 @@ Tmux 使用项目随附二进制启动时缺少 `libutempter.so.0` 动态库；�
 曾提交的四任务 retry2 队列包含三项旧十任务，已取消；取消时 `outputs/left50/centered-v1-retry2/` 无新结果文件。本批现在仅保留 Hanging Mug，单项队列已重新提交。
 | `hanging_mug` | 0/100 | 5/6 | `outputs/left50/centered-v1-retry2/hanging_mug` |
 | `move_stapler_pad` | 0/100 | 5/6 | `outputs/left50/centered-v1-retry3/move_stapler_pad` |
+| `place_fan` | 1/100 | 5/6 | `outputs/left50/centered-v1-retry4/place_fan` |
