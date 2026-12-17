@@ -104,3 +104,4 @@ Tmux 使用项目随附二进制启动时缺少 `libutempter.so.0` 动态库；�
 | `place_fan` | 1/100 | 5/6 | `outputs/left50/centered-v1-retry4/place_fan` |
 | `place_object_basket` | 0/100 | 5/6 | `outputs/left50/centered-v1-retry5/place_object_basket` |
 | `place_shoe` | 0/100 | 5/6 | `outputs/left50/centered-v1-retry6/place_shoe` |
+| `press_stapler` | 4/100 | 5/6 | `outputs/left50/centered-v1-retry7/press_stapler` |
