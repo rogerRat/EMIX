@@ -1,9 +1,15 @@
 # left50/centered-v1-retry5 结果
 
-批次状态：2026-12-17 21:42:38 CST 已提交 detached 串行任务，等待 retry2–retry4 后运行；提交时无本批 seed 结果。
+批次状态：已完成，未达到 10/100 验收线。指标取自逐 seed 记录和 summary 文件。
 
-| 任务 | 成功 / 100 | 规划成功 | 源判据成功 | 右臂静止 | 状态与路径 |
-|---|---:|---:|---:|---:|---|
-| `place_object_basket` | 暂无 | 暂无 | 暂无 | 暂无 | 等待运行；`outputs/left50/centered-v1-retry5/place_object_basket` |
+| 任务 | 尝试数 | 完整成功 | 规划成功 | 源任务判据成功 | 右臂静止 | 验收 |
+|---|---:|---:|---:|---:|---:|---|
+| `place_object_basket` | 100/100 | 0/100 (0%) | 0/100 | 0/100 | 89/100 | 未达标 |
 
-对照数据仅用于本次布局选择：原 `centered-v1` 为成功 0/100、规划 0/100、静止 82/100、18 次 planner error。新采样结果生成后再更新本文件；不据旧数据推断改造有效。
+失败分解：规划直接失败 89 次，planner_error 11 次，初始化拒绝 0 次。规划错误时没有源判据或右臂静止记录的 seed 不算完整成功。规则是 planning、原任务 `check_success` 和右臂静止同时成立至少 10 次。
+
+- 实际运行：2026-12-17 22:06:24 CST 至 2026-12-17 22:07:44 CST。
+- Seed 记录：`outputs/left50/centered-v1-retry5/place_object_basket/seeds.jsonl`。
+- 汇总：`outputs/left50/centered-v1-retry5/place_object_basket/summary.json`。
+- 可视化：`outputs/left50/centered-v1-retry5/place_object_basket/views/`。
+- 当前总口径不变：旧十项复用并默认达标；31 项中 22 项达标、9 项仍未达标，总计 32/41。

@@ -1,16 +1,15 @@
 # left50/centered-v1-retry2 结果
 
-批次状态：Hanging Mug 单项队列已提交，等待既有 left50 主队列退出；当前没有新 seed 结果。旧 seed 和原输出均保留。
+批次状态：已完成，未达到 10/100 验收线。指标取自逐 seed 记录和 summary 文件。
 
-| 任务 | 新成功 / 100 | 规划成功 | 原判据 | 右臂静止 | 状态 |
-|---|---:|---:|---:|---:|---|
-| `hanging_mug` | 暂无 | 暂无 | 暂无 | 暂无 | 等待运行；`outputs/left50/centered-v1-retry2/hanging_mug` |
-| `place_bread_skillet` | 不适用 | 不适用 | 不适用 | 不适用 | 已取消：属于既有十项任务，恢复原实现，本批不重测 |
-| `place_can_basket` | 不适用 | 不适用 | 不适用 | 不适用 | 已取消：属于既有十项任务，恢复原实现，本批不重测 |
-| `place_dual_shoes` | 不适用 | 不适用 | 不适用 | 不适用 | 已取消：属于既有十项任务，恢复原实现，本批不重测 |
+| 任务 | 尝试数 | 完整成功 | 规划成功 | 源任务判据成功 | 右臂静止 | 验收 |
+|---|---:|---:|---:|---:|---:|---|
+| `hanging_mug` | 100/100 | 0/100 (0%) | 0/100 | 0/100 | 100/100 | 未达标 |
 
-此次取消发生在新批次输出目录生成之前，未产生这些旧十任务的新 seed 记录。此前结果继续留在原目录。
+失败分解：规划直接失败 100 次，planner_error 0 次，初始化拒绝 0 次。规划错误时没有源判据或右臂静止记录的 seed 不算完整成功。规则是 planning、原任务 `check_success` 和右臂静止同时成立至少 10 次。
 
-2026-12-17 状态更正：runner 先前在 Conda 激活期间因 set -u 与环境脚本未定义变量冲突退出，未写入 seed 文件；已移除 runner 的 nounset 设置并重新排队。对应输出目录没有 summary.json，因此结果仍为空。重启顺序保持为 Hanging Mug 本批。
-
-2026-12-17 21:42:38 CST：已提交 detached 串行队列；Hanging Mug 本批将在前序队列释放后运行。此记录只确认提交，不包含启动后的进度或 seed 结果。
+- 实际运行：2026-12-17 21:48:06 CST 至 2026-12-17 21:49:38 CST。
+- Seed 记录：`outputs/left50/centered-v1-retry2/hanging_mug/seeds.jsonl`。
+- 汇总：`outputs/left50/centered-v1-retry2/hanging_mug/summary.json`。
+- 可视化：`outputs/left50/centered-v1-retry2/hanging_mug/views/`。
+- 当前总口径不变：旧十项复用并默认达标；31 项中 22 项达标、9 项仍未达标，总计 32/41。
