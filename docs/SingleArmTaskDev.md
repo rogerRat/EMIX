@@ -108,3 +108,4 @@ Tmux 使用项目随附二进制启动时缺少 `libutempter.so.0` 动态库；�
 | `put_object_cabinet` | 0/100 | 5/6 | `outputs/left50/centered-v1-retry8/put_object_cabinet` |
 | `rotate_qrcode` | 0/100 | 5/6 | `outputs/left50/centered-v1-retry9/rotate_qrcode` |
 | `stack_bowls_three` | 0/100 | 5/6 | `outputs/left50/centered-v1-retry10/stack_bowls_three` |
+| `hanging_mug` | 0/100 | 5/6 | `outputs/left50/centered-v1-retry11/hanging_mug` |
