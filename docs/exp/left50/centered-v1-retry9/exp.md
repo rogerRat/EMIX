@@ -7,7 +7,7 @@
 - 要回答的问题：按左臂基座 x=0 的中心工作区和本批单项布局改动，固定 seed 0–99 后是否达到至少 10/100。
 - 目标：规划成功、源 `check_success` 成立、右臂静止三项同时为真至少 10 次。
 - 上批结果：`outputs/left50/centered-v1/rotate_qrcode/summary.json` 为 0/100；planning 0/100; stationary 92/100; planner_error 8。仅用已落盘结果作布局依据。
-- 创建/更新时间：2026-12-17；RoboTwin 代码提交 `e2bdf5b`，运行队列提交后记录实际时间.
+- 创建/更新时间：2026-12-17；RoboTwin 代码提交 `e2bdf5b`；串行队列于 2026-12-17 22:16:42 CST 提交。
 - 环境：远程 `BAAI-desktop`，项目 `/home/user/Projects/EMIX`，Conda `emix-twin`，RTX 5060；其余设置沿用 `left50/centered-v1`。
 
 ## 单项方法和决策
@@ -34,4 +34,4 @@
 
 ## 当前状态
 
-代码已准备；本批 seed 结果尚未生成。结果文件在运行完成后按实际数据更新。
+代码已提交；`left50-center-retests-6-10` 于 2026-12-17 22:16:42 CST 创建并脱手运行。本项等待 retry2–retry5 后执行，提交时尚无新 seed 结果。
