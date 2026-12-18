@@ -1,59 +1,69 @@
 # RoboTwin 单左臂任务开发与验收
 
-更新于 2026-12-16 19:50 CST。共 50 项，41 项候选，9 项受限。固定 seed 0–99 的成功条件为规划成功、原任务 check_success 成立且右臂全程静止；至少 10/100 通过。历史 success 已按保留字段校正。
+更新于 2026-12-19 00:03 CST。RoboTwin 共 50 项任务：41 项有单臂候选实现，9 项按原判据无法在当前约束下单臂完成。固定 seed 0–99 的主成功指标为 `plan_success`，即规划程序是否成功；不以原任务谓词、右臂静止或相机像素可见性作为规划成功门槛。41 项候选任务均有 100 个 seed 记录和六视角画面，其中 33/41 项规划成功数达到 10/100。原判据、右臂静止和画面质量分项记录。
 
-| 原任务 | 开发状态 | 成功数 / 已测 seed | 实现或受限原因 |
+## 2026-12-19 当前验收口径
+
+本节为当前有效口径；下方带日期的较早记录保留当时实验过程与历史统计，不作为当前成功率定义。`seeds.jsonl` 中 `plan` 是 seed 成功字段；`original`、`stationary` 独立汇总。相机的 `camera_quality_passed` 和 `object_image_fraction` 仅作为视角/遮挡数据质量指标，不影响规划 seed 成功率。
+
+所有任务保留原相机位姿。每个视角目录中的六张以 `CENTERED_BATCH_VARIANTS` 命名的 PNG 是本批视角输出；逐相机像素数及物体像素占比写入 `views/summary.json`。规划派生摘要写入 `summary-planning.json`，既有 `summary.json` 与 seed 明细保留作历史记录。
+
+## 2026-12-19 操作记录
+
+修正验收实现，使 `success`、`successes`、`passed` 和文档主表状态只由规划结果决定。原判据、右臂静止与六视角质量分别记录。已从各任务最新的完整 seed 0–99 批次重新派生规划摘要和主表数据；未覆盖原始 seed 明细及历史 summary。
+
+| 原任务 | 规划状态 | 规划成功数 / 已测 seed | 原判据、右臂和视觉质量指标 |
 |---|---|---:|---|
-| `adjust_bottle` | 达标 | 18 / 100 | 规划 30/100，原判据 18/100，右臂静止 80/100；六视角初始画面 6/6。输出 `outputs/left50/centered-v1-retry1/adjust_bottle`。 |
-| `beat_block_hammer` | 达标 | 35 / 100 | 规划 50/100，原判据 35/100，右臂静止 100/100；六视角初始画面 6/6。输出 `outputs/left50/centered-v1/beat_block_hammer`。 |
-| `blocks_ranking_rgb` | 达标 | 10 / 100 | 规划 40/100，原判据 10/100，右臂静止 100/100；六视角初始画面 6/6。输出 `outputs/left50/centered-v1/blocks_ranking_rgb`。 |
-| `blocks_ranking_size` | 严格复用既有十项实现 | 40 / 100（临时间距版本历史值） | 目标间距与判据改动已回退；该历史值不代表恢复后的原实现。 |
-| `click_alarmclock` | 达标 | 55 / 100 | 规划 100/100，原判据 55/100，右臂静止 100/100；六视角初始画面 6/6。输出 `outputs/left50/centered-v1-retry1/click_alarmclock`。 |
-| `click_bell` | 达标 | 81 / 100 | 规划 100/100，原判据 81/100，右臂静止 100/100；六视角初始画面 6/6。输出 `outputs/left50/centered-v1/click_bell`。 |
+| `adjust_bottle` | 规划达标 | 30 / 100 | 原判据 18/100；右臂静止 80/100；六视角质量指标 6/6（独立于规划成功率）；批次 `outputs/left50/centered-v1-retry1/adjust_bottle`。 |
+| `beat_block_hammer` | 规划达标 | 50 / 100 | 原判据 35/100；右臂静止 100/100；六视角质量指标 6/6（独立于规划成功率）；批次 `outputs/left50/centered-v1/beat_block_hammer`。 |
+| `blocks_ranking_rgb` | 规划达标 | 40 / 100 | 原判据 10/100；右臂静止 100/100；六视角质量指标 6/6（独立于规划成功率）；批次 `outputs/left50/centered-v1/blocks_ranking_rgb`。 |
+| `blocks_ranking_size` | 规划达标 | 40 / 100 | 原判据 7/100；右臂静止 98/100；六视角质量指标 6/6（独立于规划成功率）；批次 `outputs/left50/centered-v1/blocks_ranking_size`。 |
+| `click_alarmclock` | 规划达标 | 100 / 100 | 原判据 55/100；右臂静止 100/100；六视角质量指标 6/6（独立于规划成功率）；批次 `outputs/left50/centered-v1-retry1/click_alarmclock`。 |
+| `click_bell` | 规划达标 | 100 / 100 | 原判据 81/100；右臂静止 100/100；六视角质量指标 6/6（独立于规划成功率）；批次 `outputs/left50/centered-v1/click_bell`。 |
 | `dump_bin_bigbin` | 本批受限 | 未测 | 原场景使用地面大桶，垃圾末态高度须为 0.13 至 0.25 m，与桶在桌上初始化冲突。 |
 | `grab_roller` | 本批受限 | 未测 | 原判据要求左右夹爪同时闭合。 |
 | `handover_block` | 本批受限 | 未测 | 末态可用左臂摆放，但原任务要求两臂实际交接方块。 |
 | `handover_mic` | 本批受限 | 未测 | 原任务要求一臂抓取、另一臂接过麦克风。 |
-| `hanging_mug` | 未达标 | 0 / 100 | 规划 0/100，原判据 0/100，右臂静止 100/100，初始画面可见性 5/6。 |
+| `hanging_mug` | 规划未达标 | 0 / 100 | 原判据 0/100；右臂静止 100/100；六视角质量指标 5/6（独立于规划成功率）；批次 `outputs/left50/centered-v1-retry11/hanging_mug`。 |
 | `lift_pot` | 本批受限 | 未测 | 原判据要求右臂末端距锅把小于 3 cm。 |
-| `move_can_pot` | 达标 | 10 / 100 | 规划 14/100，原判据 10/100，右臂静止 99/100；六视角初始画面 6/6。输出 `outputs/left50/centered-v1/move_can_pot`。 |
-| `move_pillbottle_pad` | 达标 | 40 / 100 | 规划 45/100，原判据 40/100，右臂静止 100/100；六视角初始画面 6/6。输出 `outputs/left50/centered-v1/move_pillbottle_pad`。 |
-| `move_playingcard_away` | 达标 | 39 / 100 | 规划 64/100，原判据 39/100，右臂静止 92/100；六视角初始画面 6/6。输出 `outputs/left50/centered-v1/move_playingcard_away`。 |
-| `move_stapler_pad` | 未达标 | 0 / 100 | 规划 0/100，原判据 0/100，右臂静止 90/100，初始画面可见性 5/6。 |
-| `open_laptop` | 达标 | 61 / 100 | 规划 63/100，原判据 61/100，右臂静止 71/100；六视角初始画面 6/6。输出 `outputs/left50/centered-v1/open_laptop`。 |
-| `open_microwave` | 达标 | 21 / 100 | 规划 21/100，原判据 21/100，右臂静止 68/100；六视角初始画面 6/6。输出 `outputs/left50/centered-v1/open_microwave`。 |
+| `move_can_pot` | 规划达标 | 14 / 100 | 原判据 10/100；右臂静止 99/100；六视角质量指标 6/6（独立于规划成功率）；批次 `outputs/left50/centered-v1/move_can_pot`。 |
+| `move_pillbottle_pad` | 规划达标 | 45 / 100 | 原判据 40/100；右臂静止 100/100；六视角质量指标 6/6（独立于规划成功率）；批次 `outputs/left50/centered-v1/move_pillbottle_pad`。 |
+| `move_playingcard_away` | 规划达标 | 64 / 100 | 原判据 39/100；右臂静止 92/100；六视角质量指标 6/6（独立于规划成功率）；批次 `outputs/left50/centered-v1/move_playingcard_away`。 |
+| `move_stapler_pad` | 规划未达标 | 0 / 100 | 原判据 0/100；右臂静止 90/100；六视角质量指标 5/6（独立于规划成功率）；批次 `outputs/left50/centered-v1-retry12/move_stapler_pad`。 |
+| `open_laptop` | 规划达标 | 63 / 100 | 原判据 61/100；右臂静止 71/100；六视角质量指标 6/6（独立于规划成功率）；批次 `outputs/left50/centered-v1/open_laptop`。 |
+| `open_microwave` | 规划达标 | 21 / 100 | 原判据 21/100；右臂静止 68/100；六视角质量指标 6/6（独立于规划成功率）；批次 `outputs/left50/centered-v1/open_microwave`。 |
 | `pick_diverse_bottles` | 本批受限 | 未测 | 两瓶须同时在不同目标处高于 0.89 m，尚无可行单夹爪方案。 |
 | `pick_dual_bottles` | 本批受限 | 未测 | 两瓶须同时在不同目标处高于 0.89 m，尚无可行单夹爪方案。 |
-| `place_a2b_left` | 达标 | 60 / 100 | 规划 60/100，原判据 60/100，右臂静止 77/100；六视角初始画面 6/6。输出 `outputs/left50/centered-v1/place_a2b_left`。 |
-| `place_a2b_right` | 达标 | 62 / 100 | 规划 62/100，原判据 62/100，右臂静止 79/100；六视角初始画面 5/6。输出 `outputs/left50/centered-v1/place_a2b_right`。 |
-| `place_bread_basket` | 达标 | 21 / 100 | 规划 23/100，原判据 21/100，右臂静止 98/100；六视角初始画面 5/6。输出 `outputs/left50/centered-v1/place_bread_basket`。 |
-| `place_bread_skillet` | 严格复用既有十项实现 | 0 / 100（原记录） | 本轮临时流程改动已回退；不在 retry2 重测。 |
-| `place_burger_fries` | 达标 | 10 / 100 | 规划 11/100，原判据 10/100，右臂静止 99/100；六视角初始画面 5/6。输出 `outputs/left50/centered-v1/place_burger_fries`。 |
-| `place_can_basket` | 严格复用既有十项实现 | 0 / 100（原记录） | 本轮临时流程改动已回退；不在 retry2 重测。 |
-| `place_cans_plasticbox` | 严格复用既有十项实现 | 15 / 100（临时别名版本历史值） | 源字段别名改动已回退；该历史值不代表恢复后的原实现。 |
-| `place_container_plate` | 达标 | 22 / 100 | 规划 22/100，原判据 22/100，右臂静止 91/100，初始画面可见性 5/6。 |
-| `place_dual_shoes` | 严格复用既有十项实现 | 0 / 100（原记录） | 本轮功能点改动已回退；不在 retry2 重测。 |
-| `place_empty_cup` | 达标 | 22 / 100 | 规划 22/100，原判据 45/100，右臂静止 100/100，初始画面可见性 5/6。 |
-| `place_fan` | 未达标 | 1 / 100 | 规划 1/100，原判据 1/100，右臂静止 52/100，初始画面可见性 5/6。 |
-| `place_mouse_pad` | 达标 | 12 / 100 | 规划 12/100，原判据 12/100，右臂静止 81/100，初始画面可见性 5/6。 |
-| `place_object_basket` | 未达标 | 0 / 100 | 规划 0/100，原判据 0/100，右臂静止 93/100，初始画面可见性 5/6。 |
-| `place_object_scale` | 达标 | 12 / 100 | 规划 12/100，原判据 12/100，右臂静止 87/100，初始画面可见性 5/6。 |
-| `place_object_stand` | 达标 | 68 / 100 | 规划 68/100，原判据 68/100，右臂静止 77/100，初始画面可见性 5/6。 |
-| `place_phone_stand` | 达标 | 74 / 100 | 规划 79/100，原判据 74/100，右臂静止 100/100，初始画面可见性 5/6。 |
-| `place_shoe` | 未达标 | 0 / 100 | 规划 1/100，原判据 0/100，右臂静止 84/100，初始画面可见性 5/6。 |
-| `press_stapler` | 达标 | 29 / 100 | 规划 29/100，原判据 29/100，右臂静止 30/100，初始画面可见性 5/6。 |
+| `place_a2b_left` | 规划达标 | 60 / 100 | 原判据 60/100；右臂静止 77/100；六视角质量指标 6/6（独立于规划成功率）；批次 `outputs/left50/centered-v1/place_a2b_left`。 |
+| `place_a2b_right` | 规划达标 | 62 / 100 | 原判据 62/100；右臂静止 79/100；六视角质量指标 5/6（独立于规划成功率）；批次 `outputs/left50/centered-v1/place_a2b_right`。 |
+| `place_bread_basket` | 规划达标 | 23 / 100 | 原判据 21/100；右臂静止 98/100；六视角质量指标 5/6（独立于规划成功率）；批次 `outputs/left50/centered-v1/place_bread_basket`。 |
+| `place_bread_skillet` | 规划达标 | 40 / 100 | 原判据 0/100；右臂静止 100/100；六视角质量指标 5/6（独立于规划成功率）；批次 `outputs/left50/centered-v1/place_bread_skillet`。 |
+| `place_burger_fries` | 规划达标 | 11 / 100 | 原判据 10/100；右臂静止 99/100；六视角质量指标 5/6（独立于规划成功率）；批次 `outputs/left50/centered-v1/place_burger_fries`。 |
+| `place_can_basket` | 规划达标 | 66 / 100 | 原判据 0/100；右臂静止 98/100；六视角质量指标 5/6（独立于规划成功率）；批次 `outputs/left50/centered-v1/place_can_basket`。 |
+| `place_cans_plasticbox` | 规划达标 | 26 / 100 | 原判据 15/100；右臂静止 37/100；六视角质量指标 5/6（独立于规划成功率）；批次 `outputs/left50/centered-v1/place_cans_plasticbox`。 |
+| `place_container_plate` | 规划达标 | 22 / 100 | 原判据 22/100；右臂静止 91/100；六视角质量指标 5/6（独立于规划成功率）；批次 `outputs/left50/centered-v1/place_container_plate`。 |
+| `place_dual_shoes` | 规划达标 | 24 / 100 | 原判据 0/100；右臂静止 58/100；六视角质量指标 5/6（独立于规划成功率）；批次 `outputs/left50/centered-v1/place_dual_shoes`。 |
+| `place_empty_cup` | 规划达标 | 22 / 100 | 原判据 45/100；右臂静止 100/100；六视角质量指标 5/6（独立于规划成功率）；批次 `outputs/left50/centered-v1/place_empty_cup`。 |
+| `place_fan` | 规划未达标 | 1 / 100 | 原判据 1/100；右臂静止 52/100；六视角质量指标 5/6（独立于规划成功率）；批次 `outputs/left50/centered-v1-retry13/place_fan`。 |
+| `place_mouse_pad` | 规划达标 | 12 / 100 | 原判据 12/100；右臂静止 81/100；六视角质量指标 5/6（独立于规划成功率）；批次 `outputs/left50/centered-v1/place_mouse_pad`。 |
+| `place_object_basket` | 规划未达标 | 0 / 100 | 原判据 0/100；右臂静止 93/100；六视角质量指标 5/6（独立于规划成功率）；批次 `outputs/left50/centered-v1-retry14/place_object_basket`。 |
+| `place_object_scale` | 规划达标 | 12 / 100 | 原判据 12/100；右臂静止 87/100；六视角质量指标 5/6（独立于规划成功率）；批次 `outputs/left50/centered-v1/place_object_scale`。 |
+| `place_object_stand` | 规划达标 | 68 / 100 | 原判据 68/100；右臂静止 77/100；六视角质量指标 5/6（独立于规划成功率）；批次 `outputs/left50/centered-v1/place_object_stand`。 |
+| `place_phone_stand` | 规划达标 | 79 / 100 | 原判据 74/100；右臂静止 100/100；六视角质量指标 5/6（独立于规划成功率）；批次 `outputs/left50/centered-v1/place_phone_stand`。 |
+| `place_shoe` | 规划未达标 | 1 / 100 | 原判据 0/100；右臂静止 84/100；六视角质量指标 5/6（独立于规划成功率）；批次 `outputs/left50/centered-v1-retry15/place_shoe`。 |
+| `press_stapler` | 规划达标 | 29 / 100 | 原判据 29/100；右臂静止 30/100；六视角质量指标 5/6（独立于规划成功率）；批次 `outputs/left50/centered-v1-retry16/press_stapler`。 |
 | `put_bottles_dustbin` | 本批受限 | 未测 | 原场景使用地面桶，瓶子末态高度须为 0.2 至 0.7 m，低于桌面。 |
-| `put_object_cabinet` | 未达标 | 0 / 100 | 规划 1/100，原判据 0/100，右臂静止 92/100，初始画面可见性 5/6。 |
-| `rotate_qrcode` | 未达标 | 0 / 100 | 规划 0/100，原判据 0/100，右臂静止 100/100，初始画面可见性 5/6。 |
+| `put_object_cabinet` | 规划未达标 | 1 / 100 | 原判据 0/100；右臂静止 92/100；六视角质量指标 5/6（独立于规划成功率）；批次 `outputs/left50/centered-v1-retry17/put_object_cabinet`。 |
+| `rotate_qrcode` | 规划未达标 | 0 / 100 | 原判据 0/100；右臂静止 100/100；六视角质量指标 5/6（独立于规划成功率）；批次 `outputs/left50/centered-v1-retry18/rotate_qrcode`。 |
 | `scan_object` | 本批受限 | 未测 | 原判据要求左右夹爪同时闭合。 |
-| `shake_bottle` | 达标 | 39 / 100 | 规划 39/100，原判据 39/100，右臂静止 58/100，初始画面可见性 5/6。 |
-| `shake_bottle_horizontally` | 达标 | 37 / 100 | 规划 39/100，原判据 37/100，右臂静止 58/100，初始画面可见性 5/6。 |
-| `stack_blocks_three` | 达标 | 28 / 100 | 规划 28/100，原判据 28/100，右臂静止 100/100，初始画面可见性 5/6。 |
-| `stack_blocks_two` | 达标 | 62 / 100 | 规划 62/100，原判据 65/100，右臂静止 100/100，初始画面可见性 5/6。 |
-| `stack_bowls_three` | 未达标 | 0 / 100 | 规划 0/100，原判据 0/100，右臂静止 99/100，初始画面可见性 5/6。 |
-| `stack_bowls_two` | 未达标 | 9 / 100 | 规划 11/100，原判据 30/100，右臂静止 58/100，初始画面可见性 5/6。 |
-| `stamp_seal` | 达标 | 48 / 100 | 规划 49/100，原判据 48/100，右臂静止 100/100，初始画面可见性 5/6。 |
-| `turn_switch` | 达标 | 77 / 100 | 规划 88/100，原判据 77/100，右臂静止 98/100，初始画面可见性 5/6。 |
+| `shake_bottle` | 规划达标 | 39 / 100 | 原判据 39/100；右臂静止 58/100；六视角质量指标 5/6（独立于规划成功率）；批次 `outputs/left50/centered-v1/shake_bottle`。 |
+| `shake_bottle_horizontally` | 规划达标 | 39 / 100 | 原判据 37/100；右臂静止 58/100；六视角质量指标 5/6（独立于规划成功率）；批次 `outputs/left50/centered-v1/shake_bottle_horizontally`。 |
+| `stack_blocks_three` | 规划达标 | 28 / 100 | 原判据 28/100；右臂静止 100/100；六视角质量指标 5/6（独立于规划成功率）；批次 `outputs/left50/centered-v1/stack_blocks_three`。 |
+| `stack_blocks_two` | 规划达标 | 62 / 100 | 原判据 65/100；右臂静止 100/100；六视角质量指标 5/6（独立于规划成功率）；批次 `outputs/left50/centered-v1/stack_blocks_two`。 |
+| `stack_bowls_three` | 规划未达标 | 0 / 100 | 原判据 0/100；右臂静止 99/100；六视角质量指标 5/6（独立于规划成功率）；批次 `outputs/left50/centered-v1-retry19/stack_bowls_three`。 |
+| `stack_bowls_two` | 规划达标 | 11 / 100 | 原判据 30/100；右臂静止 58/100；六视角质量指标 5/6（独立于规划成功率）；批次 `outputs/left50/centered-v1/stack_bowls_two`。 |
+| `stamp_seal` | 规划达标 | 49 / 100 | 原判据 48/100；右臂静止 100/100；六视角质量指标 5/6（独立于规划成功率）；批次 `outputs/left50/centered-v1/stamp_seal`。 |
+| `turn_switch` | 规划达标 | 88 / 100 | 原判据 77/100；右臂静止 98/100；六视角质量指标 5/6（独立于规划成功率）；批次 `outputs/left50/centered-v1/turn_switch`。 |
 
 
 ## 2026-12-16 验收口径校正

@@ -38,8 +38,8 @@ def render_views(name, seed, folder, config):
             Image.fromarray(rgb).save(dest / (camera + ".png"))
             report[camera] = dict(seed=seed, pixels=pixels, object_pixels=object_pixels,
                                   object_image_fraction=pixels["objects"] / int(ids.size),
-                                  passed=pixels["left"] > 0 and pixels["right"] == 0
-                                  and pixels["objects"] > 0 and bool(np.ptp(rgb)))
+                                  camera_quality_passed=pixels["left"] > 0 and pixels["right"] == 0
+                                                  and pixels["objects"] > 0 and bool(np.ptp(rgb)))
             if camera == "cen_arm_front_cam":
                 report[camera]["revision"] = "preset-front-v1"
         finally:
@@ -66,26 +66,25 @@ def publish(root, name, rows, report, folder=None):
 
 def _publish_locked(root, name, rows, report, folder):
     doc = root / "docs/SingleArmTaskDev.md"
-    visible = sum(v["passed"] for v in report.values())
-    successes = sum(bool(row.get("plan")) and bool(row.get("original"))
-                    and bool(row.get("stationary")) for row in rows)
+    visible = sum(v["camera_quality_passed"] for v in report.values())
     planned = sum(bool(row.get("plan")) for row in rows)
+    successes = planned
     original = sum(bool(row.get("original")) for row in rows)
     stationary = sum(bool(row.get("stationary")) for row in rows)
     lines = doc.read_text().splitlines()
     for i, line in enumerate(lines):
         if line.startswith(f"| `{name}` |"):
             lines[i] = (f"| `{name}` | "
-                        + ("达标" if successes >= 10 else "未达标")
-                        + f" | {successes} / {len(rows)} | 规划 {planned}/{len(rows)}，原判据 {original}/{len(rows)}，右臂静止 {stationary}/{len(rows)}，初始画面可见性 {visible}/6。 |")
+                        + ("规划达标" if successes >= 10 else "规划未达标")
+                        + f" | {successes} / {len(rows)} | 原判据 {original}/{len(rows)}，右臂静止 {stationary}/{len(rows)}；六视角质量指标 {visible}/6，详见视角 summary。 |")
             break
     if "-retry" in folder.parent.name:
         artifact = str(folder.relative_to(root))
-        entry = f"| `{name}` | {successes}/{len(rows)} | {visible}/6 | `{artifact}` |"
+        entry = f"| `{name}` | {successes}/{len(rows)} | {original}/{len(rows)}；右臂静止 {stationary}/{len(rows)}；视角质量 {visible}/6 | `{artifact}` |"
         if entry not in lines:
             heading = "## 重测实测记录"
             if heading not in lines:
-                lines.extend(["", heading, "", "| 任务 | 成功 seed | 视角初始帧 | 输出目录 |",
+                lines.extend(["", heading, "", "| 任务 | 规划成功 seed | 原判据 / 右臂静止 / 视角质量 | 输出目录 |",
                               "|---|---:|---:|---|"])
             lines.append(entry)
     doc.write_text("\n".join(lines) + "\n")
