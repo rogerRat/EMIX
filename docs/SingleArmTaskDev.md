@@ -20,6 +20,10 @@
 
 已提交 `centered-v1-retry20`，固定 seed 0–99 重测及六视角输出待完成；其结果尚未计入主表。
 
+### Place Fan 规划失败分析
+
+已有固定 seed 结果中，`centered-v1` 为规划 2/100，其中 36/100 记录了精确断言 `target_pose cannot be None for move action.`；`centered-v1-retry13` 为规划 1/100，其中同一断言出现 48/100。其余未成功 seed 记为规划失败，不等于相机遮挡失败。成功 seed 72、88（原批）和 64（retry13）分别覆盖正、负 x 侧，说明两侧目标存在可达例子；仅凭历史字段无法区分随机风扇朝向、模型与后续动作各自贡献。下一批诊断将记录失败动作组和目标位姿，再据实调整姿态采样或规划步骤。历史输出位于 `outputs/left50/centered-v1/place_fan` 与 `outputs/left50/centered-v1-retry13/place_fan`。
+
 | 原任务 | 规划状态 | 规划成功数 / 已测 seed | 原判据、右臂和视觉质量指标 |
 |---|---|---:|---|
 | `adjust_bottle` | 规划达标 | 30 / 100 | 原判据 18/100；右臂静止 80/100；六视角质量指标 6/6（独立于规划成功率）；批次 `outputs/left50/centered-v1-retry1/adjust_bottle`。 |
