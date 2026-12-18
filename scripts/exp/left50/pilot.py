@@ -107,7 +107,7 @@ def main():
             try:
                 task.setup_demo(now_ep_num=seed, seed=seed, **config)
                 row["bounds"] = task.spawn_bounds
-                original_move = task.move
+                original_move = type(task).move.__get__(task, type(task))
 
                 def traced_move(actions_by_arm1=None, actions_by_arm2=None, save_freq=-1):
                     was_plannable = bool(task.plan_success)
@@ -137,6 +137,7 @@ def main():
                 traceback.print_exc()
                 raise
             finally:
+                task.__dict__.pop("move", None)
                 if hasattr(task, "scene"):
                     task.close_env()
             with results.open("a") as stream:
