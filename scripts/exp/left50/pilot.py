@@ -27,6 +27,20 @@ def log(stage, message):
     print(f"{time.strftime('%F %T')}-[pilot]-[{stage}]-[{message}]", flush=True)
 
 
+def describe_action(action):
+    detail = {"kind": str(getattr(action, "action", type(action).__name__))}
+    target_pose = getattr(action, "target_pose", None)
+    if target_pose is not None:
+        detail["target_pose"] = [round(float(value), 5) for value in target_pose]
+    gripper_pos = getattr(action, "target_gripper_pos", None)
+    if gripper_pos is not None:
+        detail["target_gripper_pos"] = round(float(gripper_pos), 5)
+    args = getattr(action, "args", None)
+    if args:
+        detail["args"] = {str(key): repr(value)[:128] for key, value in args.items()}
+    return detail
+
+
 def describe_action_group(group):
     if group is None:
         return None
@@ -35,7 +49,7 @@ def describe_action_group(group):
     arm_tag, actions = group
     return {
         "arm": str(getattr(arm_tag, "arm", arm_tag)),
-        "actions": [repr(action)[:384] for action in actions] if actions else [],
+        "actions": [describe_action(action) for action in actions] if actions else [],
     }
 
 
