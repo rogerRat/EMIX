@@ -27,6 +27,18 @@ def log(stage, message):
     print(f"{time.strftime('%F %T')}-[pilot]-[{stage}]-[{message}]", flush=True)
 
 
+def describe_action_group(group):
+    if group is None:
+        return None
+    if not isinstance(group, (tuple, list)) or len(group) != 2:
+        return repr(group)[:512]
+    arm_tag, actions = group
+    return {
+        "arm": str(getattr(arm_tag, "arm", arm_tag)),
+        "actions": [repr(action)[:384] for action in actions] if actions else [],
+    }
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--mode", required=True, choices=["prepare", "run"])
@@ -81,6 +93,19 @@ def main():
             try:
                 task.setup_demo(now_ep_num=seed, seed=seed, **config)
                 row["bounds"] = task.spawn_bounds
+                original_move = task.move
+
+                def traced_move(actions_by_arm1=None, actions_by_arm2=None, save_freq=-1):
+                    was_plannable = bool(task.plan_success)
+                    result = original_move(actions_by_arm1, actions_by_arm2, save_freq=save_freq)
+                    if was_plannable and not task.plan_success and "failure_action" not in row:
+                        row["failure_action"] = {
+                            "arm1": describe_action_group(actions_by_arm1),
+                            "arm2": describe_action_group(actions_by_arm2),
+                        }
+                    return result
+
+                task.move = traced_move
                 task.play_once()
                 row.update(plan=bool(task.plan_success), original=bool(original.check_success(task)),
                            stationary=bool(task.right_arm_stationary()))
