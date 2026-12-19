@@ -107,6 +107,9 @@ def main():
             try:
                 task.setup_demo(now_ep_num=seed, seed=seed, **config)
                 row["bounds"] = task.spawn_bounds
+                layout = getattr(task, "left50_layout", None)
+                if layout is not None:
+                    row["layout"] = layout
                 original_move = type(task).move.__get__(task, type(task))
                 move_index = 0
 

@@ -152,3 +152,10 @@ retry22 已完成固定 seed 0–99：规划成功 0/100，源任务判据成功
 
 retry23 将放置目标平移到 `(rack_base + rack_functional_point) / 2`，即源任务判据所计算的架子中点；保持 mug 当前功能点四元数，源 `check_success`、初始化分布、六个预设相机及右臂行为均不修改。该变更只调整放置目标，不改成功判据。结果输出到 `outputs/left50/centered-v1-retry23/hanging_mug/`，运行日志到 `logs/left50-hanging-mug-retry23.log`。验收口径为规划成功至少 10/100；源判据、右臂静止和六视角像素质量分别记录，不参与规划成功率计算。retry23 于 2026-12-19 14:12:54 CST 在 tmux 会话 `left50-hang23` 启动并已完成：规划 100/100（通过阈值 10/100），源判据 0/100，右臂静止 100/100，六视角图文件 6/6，像素质量 5/6。结果见 `outputs/left50/centered-v1-retry23/hanging_mug/summary.json`；`.complete` 已生成。图像质量和源判据均独立记录，不计入规划成功率。
 | `hanging_mug` | 100/100 | 源判据 0/100；右臂静止 100/100；六视角图 6/6；像素质量 5/6 | `outputs/left50/centered-v1-retry23/hanging_mug` |
+
+
+## place_fan 后续诊断安排
+
+`centered-v1-retry4` 和 `centered-v1-retry13` 均为规划 1/100；后者源判据 1/100、右臂静止 52/100。retry13 中 48 个 seed 因抓取规划无预抓取位姿触发既有精确异常处理，其他失败行缺少首个动作位置。历史 seed 只保留 actor 边界，未保存 fan 型号、初始四元数和 pad 姿态，无法从现存 JSONL 判断失败与型号或朝向的关系。
+
+下一批 `centered-v1-retry14/place_fan` 先不改初始化或任务动作，只在 seed 明细中附加 fan 型号、fan 初始位姿和 pad 位姿，用 100 个固定 seed 复测并保存动作诊断。该轮用于定位后续布局调整方向，不把诊断轮结果当作通过；成功阈值仍为规划成功至少 10/100，源判据、右臂静止和视觉像素质量分别记录。六个预设相机不修改。
