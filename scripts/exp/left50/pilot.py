@@ -108,12 +108,17 @@ def main():
                 task.setup_demo(now_ep_num=seed, seed=seed, **config)
                 row["bounds"] = task.spawn_bounds
                 original_move = type(task).move.__get__(task, type(task))
+                move_index = 0
 
                 def traced_move(actions_by_arm1=None, actions_by_arm2=None, save_freq=-1):
+                    nonlocal move_index
+                    current_move_index = move_index
+                    move_index += 1
                     was_plannable = bool(task.plan_success)
                     result = original_move(actions_by_arm1, actions_by_arm2, save_freq=save_freq)
                     if was_plannable and not task.plan_success and "failure_action" not in row:
                         row["failure_action"] = {
+                            "move_index": current_move_index,
                             "arm1": describe_action_group(actions_by_arm1),
                             "arm2": describe_action_group(actions_by_arm2),
                         }

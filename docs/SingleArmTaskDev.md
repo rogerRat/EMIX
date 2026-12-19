@@ -16,10 +16,11 @@
 
 ### Hanging Mug 规划失败分析与重测
 
-固定 seed 0 的动作追踪显示：左臂抓取和抬升均规划成功，第三个 `place_actor` 放置动作组规划失败；原判据在该 seed 上为 false。场景中 Mug 的包围盒中心约为 `(-0.181, -0.109, 0.797)`，Rack 的包围盒中心约为 `(-0.004, -0.105, 0.860)`。失败阶段是放置姿态约束，不是初始抓取。已将放置约束由 `align` 改为 `free`：仍对准功能点位置与 z 方向，放宽源判据未要求的平面内旋转；源任务位置/高度/夹爪判据保持原样，相机位姿未改。
+固定 seed 0 的逐动作追踪显示左臂抓取和抬升成功，首次失败在 `place_actor` 放置组。将朝向约束从 `align` 放宽为 `free` 后，完整 retry20 仍为规划 0/100、原判据 0/100、右臂静止 100/100；六张视角图像齐全，独立画面质量指标 5/6。放宽朝向本身没有改善规划率。
 
-`centered-v1-retry20` 首次运行在 seed 0 写入一条记录后因诊断包装器递归包装 `task.move` 而中断，未生成 summary/视角验收；该 seed 保留但不计为完整批次。已修复为每 seed 使用类级原始方法并在 finally 中移除实例包装，现从 seed 1 恢复 retry20；结果尚未计入主表。
+retry20 新诊断记录显示：59 个 seed 首次失败于三动作组（两次 move 加 gripper），其中 57 个动作目标更靠近 Rack 包围盒、2 个仍有歧义；另外 41 个 seed 的首次失败组为单 move，且 Mug 位于正 x 侧。历史记录缺少 move 调用序号，不能把单 move 失败进一步断定为抬升或撤退。逐 seed 明细和六视角在 `outputs/left50/centered-v1-retry20/hanging_mug`。
 
+基于目标组空间关系和正 x 侧失败分布，RoboTwin 将 Rack 平移至 x [-0.13,-0.08]、y [-0.02,0.02]，Mug 固定采样在左臂已证明可抓取的负 x 区间 [-0.20,-0.16]，保持两者分离、Rack 直立贴桌和 Mug 姿态。任务判据与预设相机未变。诊断记录现加入动作组序号。retry21 正在对 seed 0–99 重测；结果未完成前不计入主表。
 ### Place Fan 规划失败分析
 
 已有固定 seed 结果中，`centered-v1` 为规划 2/100，其中 36/100 记录了精确断言 `target_pose cannot be None for move action.`；`centered-v1-retry13` 为规划 1/100，其中同一断言出现 48/100。其余未成功 seed 记为规划失败，不等于相机遮挡失败。成功 seed 72、88（原批）和 64（retry13）分别覆盖正、负 x 侧，说明两侧目标存在可达例子；仅凭历史字段无法区分随机风扇朝向、模型与后续动作各自贡献。下一批诊断将记录失败动作组和目标位姿，再据实调整姿态采样或规划步骤。历史输出位于 `outputs/left50/centered-v1/place_fan` 与 `outputs/left50/centered-v1-retry13/place_fan`。
@@ -36,7 +37,7 @@
 | `grab_roller` | 本批受限 | 未测 | 原判据要求左右夹爪同时闭合。 |
 | `handover_block` | 本批受限 | 未测 | 末态可用左臂摆放，但原任务要求两臂实际交接方块。 |
 | `handover_mic` | 本批受限 | 未测 | 原任务要求一臂抓取、另一臂接过麦克风。 |
-| `hanging_mug` | 规划未达标 | 0 / 100 | 原判据 0/100，右臂静止 100/100；六视角质量指标 5/6，详见视角 summary。 |
+| `hanging_mug` | 规划未达标 | 0 / 100 | 原判据 0/100；右臂静止 100/100；六视角质量指标 5/6（独立于规划成功率）；批次 `outputs/left50/centered-v1-retry20/hanging_mug`。 |
 | `lift_pot` | 本批受限 | 未测 | 原判据要求右臂末端距锅把小于 3 cm。 |
 | `move_can_pot` | 规划达标 | 14 / 100 | 原判据 10/100；右臂静止 99/100；六视角质量指标 6/6（独立于规划成功率）；批次 `outputs/left50/centered-v1/move_can_pot`。 |
 | `move_pillbottle_pad` | 规划达标 | 45 / 100 | 原判据 40/100；右臂静止 100/100；六视角质量指标 6/6（独立于规划成功率）；批次 `outputs/left50/centered-v1/move_pillbottle_pad`。 |

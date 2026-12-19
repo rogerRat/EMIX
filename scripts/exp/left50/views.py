@@ -76,7 +76,7 @@ def _publish_locked(root, name, rows, report, folder):
         if line.startswith(f"| `{name}` |"):
             lines[i] = (f"| `{name}` | "
                         + ("规划达标" if successes >= 10 else "规划未达标")
-                        + f" | {successes} / {len(rows)} | 原判据 {original}/{len(rows)}，右臂静止 {stationary}/{len(rows)}；六视角质量指标 {visible}/6，详见视角 summary。 |")
+                        + f" | {successes} / {len(rows)} | 原判据 {original}/{len(rows)}，右臂静止 {stationary}/{len(rows)}；六视角质量指标 {visible}/6（独立指标）；批次 `{folder.relative_to(root)}`。 |")
             break
     if "-retry" in folder.parent.name:
         artifact = str(folder.relative_to(root))
