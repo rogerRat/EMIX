@@ -156,7 +156,10 @@ retry23 将放置目标平移到 `(rack_base + rack_functional_point) / 2`，即
 
 ## place_fan 后续诊断安排
 
-`centered-v1-retry4` 和 `centered-v1-retry13` 均为规划 1/100；后者源判据 1/100、右臂静止 52/100。retry13 中 48 个 seed 因抓取规划无预抓取位姿触发既有精确异常处理，其他失败行缺少首个动作位置。历史 seed 只保留 actor 边界，未保存 fan 型号、初始四元数和 pad 姿态，无法从现存 JSONL 判断失败与型号或朝向的关系。
+`centered-v1-retry4`、`retry13` 和诊断批 `retry14` 的规划成功均为 1/100；retry14 源判据 1/100、右臂静止 52/100、六张视角图 6/6、像素质量 5/6。retry14 保存了初始布局：型号 4 共 42 个 seed，规划成功 0；型号 5 共 58 个 seed，规划成功 1。唯一成功 seed 64 使用型号 5，四元数 `[-0.283216, -0.283216, 0.647794, 0.647794]`。这只是单个成功样本，方向关联需复测。
 
-`centered-v1-retry14/place_fan` 保持初始化和任务动作不变，仅在 seed 明细中附加 fan 型号、fan 初始位姿和 pad 位姿，使用 100 个固定 seed 复测并保存动作诊断。该轮用于定位后续布局调整方向，不把诊断轮结果当作通过；成功阈值仍为规划成功至少 10/100，源判据、右臂静止和视觉像素质量分别记录。六个预设相机不修改。该批于 2026-12-19 14:42:07 CST 在 tmux `left50-fan14` 启动，尚无 seed 结果。
-| `place_fan` | 1/100 | 1/100；右臂静止 52/100；视角质量 5/6 | `outputs/left50/centered-v1-retry14/place_fan` |
+retry15 固定型号 5 和 retry14 唯一成功 seed 的初始四元数，保持原始 fan/pad 位置抽样代码和动作不变；创建 pose 前仍消耗原有随机朝向与型号抽样，从而让固定 seed 下的位置布局与 retry14 配对一致。该方向由一条成功样本提出，retry15 以 100 个固定 seed 实测，成功阈值仍为规划成功至少 10/100，源判据、右臂静止和像素质量分别记录；六个预设相机不修改。实现已提交并推送 RoboTwin `emix` 的 `5b4f714`，retry15 待启动。结果写入 `outputs/left50/centered-v1-retry15/place_fan/`，日志写入 `logs/left50-place-fan-retry15.log`。
+
+| 批次 | 规划成功 | 源判据 | 右臂静止 | 六视角图 | 像素质量 | 输出目录 |
+|---|---:|---:|---:|---:|---:|---|
+| retry14 | 1/100 | 1/100 | 52/100 | 6/6 | 5/6 | `outputs/left50/centered-v1-retry14/place_fan` |
