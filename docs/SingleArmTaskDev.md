@@ -16,11 +16,11 @@
 
 ### Hanging Mug 规划失败分析与重测
 
-固定 seed 0 的逐动作追踪显示左臂抓取和抬升成功，首次失败在 `place_actor` 放置组。将朝向约束从 `align` 放宽为 `free` 后，完整 retry20 仍为规划 0/100、原判据 0/100、右臂静止 100/100；六张视角图像齐全，独立画面质量指标 5/6。放宽朝向本身没有改善规划率。
+固定 seed 0 的旧版逐动作追踪显示抓取和抬升成功，首次失败在放置组。改用 `constrain=free` 后，完整 retry20 为规划 0/100、原判据 0/100、右臂静止 100/100；六张视角图像齐全，质量指标 5/6。retry20 的首次失败组分布是 59 个三动作组、41 个单 move；当时没有记录 move 调用序号。
 
-retry20 新诊断记录显示：59 个 seed 首次失败于三动作组（两次 move 加 gripper），其中 57 个动作目标更靠近 Rack 包围盒、2 个仍有歧义；另外 41 个 seed 的首次失败组为单 move，且 Mug 位于正 x 侧。历史记录缺少 move 调用序号，不能把单 move 失败进一步断定为抬升或撤退。逐 seed 明细和六视角在 `outputs/left50/centered-v1-retry20/hanging_mug`。
+retry21 按负 x Mug 和左移 Rack 布局完成固定 seed 0–99，仍为规划 0/100、原判据 0/100、右臂静止 100/100。所有 100 个首次失败都发生在 `move_index=2` 的 `place_actor` 三动作组（两次 move 加 gripper），确认布局调整未解决放置规划。六张预设相机图像齐全，画面质量指标 5/6；逐相机物体像素占比 2.81%–3.35%。输出 `outputs/left50/centered-v1-retry21/hanging_mug`。
 
-基于目标组空间关系和正 x 侧失败分布，RoboTwin 将 Rack 平移至 x [-0.13,-0.08]、y [-0.02,0.02]，Mug 固定采样在左臂已证明可抓取的负 x 区间 [-0.20,-0.16]，保持两者分离、Rack 直立贴桌和 Mug 姿态。任务判据与预设相机未变。诊断记录现加入动作组序号。retry21 正在对 seed 0–99 重测；结果未完成前不计入主表。 2026-12-19 12:36 CST 的一次进度快照已写入 `docs/logs/2026-12-19-hanging-mug-retry21-progress.md`：seed 0–33 有记录，规划成功 0；runner 当时仍运行，尚无完整 summary/六视角发布。
+基于 100/100 都在放置阶段失败、而源判据不检查 Mug 朝向，retry22 保留抓取后的 Mug 功能点姿态，把目标姿态四元数设为当前 Mug 功能点四元数，并沿当前抓取方向接近。Rack 与 Mug 初始化范围、Rack 直立贴桌、原谓词、六个预设机位均不变。retry22 正在验收 seed 0–99，未完成前不计入主表。
 ### Place Fan 规划失败分析
 
 已有固定 seed 结果中，`centered-v1` 为规划 2/100，其中 36/100 记录了精确断言 `target_pose cannot be None for move action.`；`centered-v1-retry13` 为规划 1/100，其中同一断言出现 48/100。其余未成功 seed 记为规划失败，不等于相机遮挡失败。成功 seed 72、88（原批）和 64（retry13）分别覆盖正、负 x 侧，说明两侧目标存在可达例子；仅凭历史字段无法区分随机风扇朝向、模型与后续动作各自贡献。下一批诊断将记录失败动作组和目标位姿，再据实调整姿态采样或规划步骤。历史输出位于 `outputs/left50/centered-v1/place_fan` 与 `outputs/left50/centered-v1-retry13/place_fan`。
@@ -37,7 +37,7 @@ retry20 新诊断记录显示：59 个 seed 首次失败于三动作组（两次
 | `grab_roller` | 本批受限 | 未测 | 原判据要求左右夹爪同时闭合。 |
 | `handover_block` | 本批受限 | 未测 | 末态可用左臂摆放，但原任务要求两臂实际交接方块。 |
 | `handover_mic` | 本批受限 | 未测 | 原任务要求一臂抓取、另一臂接过麦克风。 |
-| `hanging_mug` | 规划未达标 | 0 / 100 | 原判据 0/100，右臂静止 100/100；六视角质量指标 5/6（独立指标）；批次 `outputs/left50/centered-v1-retry21/hanging_mug`。 |
+| `hanging_mug` | 规划未达标 | 0 / 100 | 原判据 0/100；右臂静止 100/100；六视角质量指标 5/6（独立于规划成功率）；批次 `outputs/left50/centered-v1-retry21/hanging_mug`。 |
 | `lift_pot` | 本批受限 | 未测 | 原判据要求右臂末端距锅把小于 3 cm。 |
 | `move_can_pot` | 规划达标 | 14 / 100 | 原判据 10/100；右臂静止 99/100；六视角质量指标 6/6（独立于规划成功率）；批次 `outputs/left50/centered-v1/move_can_pot`。 |
 | `move_pillbottle_pad` | 规划达标 | 45 / 100 | 原判据 40/100；右臂静止 100/100；六视角质量指标 6/6（独立于规划成功率）；批次 `outputs/left50/centered-v1/move_pillbottle_pad`。 |
