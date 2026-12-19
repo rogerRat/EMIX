@@ -10,4 +10,6 @@
 - 输出路径：`outputs/left50/centered-v1-retry15/place_fan/`。
 - 日志路径：`logs/left50-place-fan-retry15.log`。
 - 启动：2026-12-19 22:42:11 CST 在 tmux `left50-fan15` 启动；22:42:14 pilot 已输出 41 个任务配置、100 seed 参数。
-- 状态：运行中；启动时无 retry15 实测结果。
+- 完成确认：2026-12-20 00:46 CST 定时快照。规划成功 26/100（0.26，达标）；源判据 19/100；右臂静止 86/100；六张相机图 6/6；像素质量 5/6。`summary.json` 为 `planning_passed=true`，`.complete` 存在。图像指标独立记录。
+- 相机质量分布：除 `cen_arm_front_cam` 未过像素质量阈值外，其余五个视角通过；六张固定机位图均已生成。相机姿态未改。
+- 输出：`outputs/left50/centered-v1-retry15/place_fan/`。
