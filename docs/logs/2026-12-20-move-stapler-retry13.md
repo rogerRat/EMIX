@@ -7,4 +7,5 @@
 - 方法：固定 seed 0–99，记录规划成功率和首个失败动作；不以原判据、右臂静止或相机质量替代主指标。阈值为 10/100。
 - 输出路径：`outputs/left50/centered-v1-retry13/move_stapler_pad/`。
 - 日志路径：`logs/left50-move-stapler-retry13.log`。
-- 状态：诊断实现待推送和启动；无 retry13 实测结果。
+- 启动：2026-12-20 00:50:53 CST，在 tmux `left50-stapler13` 运行。pilot 已输出 41 项配置及 100 seed 参数；启动时尚无实测结果。
+- 状态：诊断批运行中。
