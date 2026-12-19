@@ -1,6 +1,6 @@
 # place_fan retry15 设计与执行记录
 
-- 检查时间：2026-12-19 17:49 CST
+- 检查时间：2026-12-19 22:42:14 CST
 - 批次：`centered-v1-retry15/place_fan`
 - 问题：重试 4、13、14 的规划成功均为 1/100，需判断 fan 型号和初始朝向是否为主要限制因素。
 - retry14 依据：型号 4 为 0/42，型号 5 为 1/58；唯一成功 seed 64 的 fan 初始四元数为 `[-0.283216, -0.283216, 0.647794, 0.647794]`。
@@ -9,4 +9,5 @@
 - submodule 实现：RoboTwin `emix` commit `5b4f714`，已推送。
 - 输出路径：`outputs/left50/centered-v1-retry15/place_fan/`。
 - 日志路径：`logs/left50-place-fan-retry15.log`。
-- 状态：实现已推送，验收待启动；无 retry15 实测结果。
+- 启动：2026-12-19 22:42:11 CST 在 tmux `left50-fan15` 启动；22:42:14 pilot 已输出 41 个任务配置、100 seed 参数。
+- 状态：运行中；启动时无 retry15 实测结果。
