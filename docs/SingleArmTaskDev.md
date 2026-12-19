@@ -165,3 +165,10 @@ retry15 固定型号 5 和 retry14 唯一成功 seed 的初始四元数，保持
 | retry14 | 1/100 | 1/100 | 52/100 | 6/6 | 5/6 | `outputs/left50/centered-v1-retry14/place_fan` |
 | retry15 | 26/100 | 19/100 | 86/100 | 6/6 | 5/6 | `outputs/left50/centered-v1-retry15/place_fan` |
 | `place_fan` | 26/100 | 19/100；右臂静止 86/100；视角质量 5/6 | `outputs/left50/centered-v1-retry15/place_fan` |
+
+
+## move_stapler_pad 后续诊断安排
+
+`centered-v1-retry12` 的 100 个 seed 规划成功 0/100、源判据 0/100、右臂静止 90/100、六视角质量 5/6。seed 明细中 90 个规划返回 false，10 个落入预抓取位姿空值异常；该批未记录失败动作组或 Stapler 型号/四元数，因此尚不能区分抓取可达性、型号和后续放置规划。
+
+retry13 保持现有左右对称位置采样、随机朝向、Stapler 型号范围、动作和六个相机不变；写入每 seed 的 Stapler 型号及 Stapler/Pad 初始位姿，并由 pilot 记录首个失败动作组。固定 seed 0–99，输出 `outputs/left50/centered-v1-retry13/move_stapler_pad/`，阈值仍为规划成功至少 10/100。该批用于诊断，尚无实测结果。
