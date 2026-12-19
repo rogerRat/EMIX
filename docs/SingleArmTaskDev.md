@@ -57,7 +57,7 @@ retry21 按负 x Mug 和左移 Rack 布局完成固定 seed 0–99，仍为规�
 | `place_container_plate` | 规划达标 | 22 / 100 | 原判据 22/100；右臂静止 91/100；六视角质量指标 5/6（独立于规划成功率）；批次 `outputs/left50/centered-v1/place_container_plate`。 |
 | `place_dual_shoes` | 规划达标 | 24 / 100 | 原判据 0/100；右臂静止 58/100；六视角质量指标 5/6（独立于规划成功率）；批次 `outputs/left50/centered-v1/place_dual_shoes`。 |
 | `place_empty_cup` | 规划达标 | 22 / 100 | 原判据 45/100；右臂静止 100/100；六视角质量指标 5/6（独立于规划成功率）；批次 `outputs/left50/centered-v1/place_empty_cup`。 |
-| `place_fan` | 规划未达标 | 1 / 100 | 原判据 1/100，右臂静止 52/100；六视角质量指标 5/6（独立指标）；批次 `outputs/left50/centered-v1-retry14/place_fan`。 |
+| `place_fan` | 规划达标 | 26 / 100 | 原判据 19/100，右臂静止 86/100；六视角质量指标 5/6（独立指标）；批次 `outputs/left50/centered-v1-retry15/place_fan`。 |
 | `place_mouse_pad` | 规划达标 | 12 / 100 | 原判据 12/100；右臂静止 81/100；六视角质量指标 5/6（独立于规划成功率）；批次 `outputs/left50/centered-v1/place_mouse_pad`。 |
 | `place_object_basket` | 规划未达标 | 0 / 100 | 原判据 0/100；右臂静止 93/100；六视角质量指标 5/6（独立于规划成功率）；批次 `outputs/left50/centered-v1-retry14/place_object_basket`。 |
 | `place_object_scale` | 规划达标 | 12 / 100 | 原判据 12/100；右臂静止 87/100；六视角质量指标 5/6（独立于规划成功率）；批次 `outputs/left50/centered-v1/place_object_scale`。 |
@@ -163,3 +163,4 @@ retry15 固定型号 5 和 retry14 唯一成功 seed 的初始四元数，保持
 | 批次 | 规划成功 | 源判据 | 右臂静止 | 六视角图 | 像素质量 | 输出目录 |
 |---|---:|---:|---:|---:|---:|---|
 | retry14 | 1/100 | 1/100 | 52/100 | 6/6 | 5/6 | `outputs/left50/centered-v1-retry14/place_fan` |
+| `place_fan` | 26/100 | 19/100；右臂静止 86/100；视角质量 5/6 | `outputs/left50/centered-v1-retry15/place_fan` |
