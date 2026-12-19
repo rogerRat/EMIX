@@ -57,7 +57,7 @@ retry21 按负 x Mug 和左移 Rack 布局完成固定 seed 0–99，仍为规�
 | `place_container_plate` | 规划达标 | 22 / 100 | 原判据 22/100；右臂静止 91/100；六视角质量指标 5/6（独立于规划成功率）；批次 `outputs/left50/centered-v1/place_container_plate`。 |
 | `place_dual_shoes` | 规划达标 | 24 / 100 | 原判据 0/100；右臂静止 58/100；六视角质量指标 5/6（独立于规划成功率）；批次 `outputs/left50/centered-v1/place_dual_shoes`。 |
 | `place_empty_cup` | 规划达标 | 22 / 100 | 原判据 45/100；右臂静止 100/100；六视角质量指标 5/6（独立于规划成功率）；批次 `outputs/left50/centered-v1/place_empty_cup`。 |
-| `place_fan` | 规划未达标 | 1 / 100 | 原判据 1/100；右臂静止 52/100；六视角质量指标 5/6（独立于规划成功率）；批次 `outputs/left50/centered-v1-retry13/place_fan`。 |
+| `place_fan` | 规划未达标 | 1 / 100 | 原判据 1/100，右臂静止 52/100；六视角质量指标 5/6（独立指标）；批次 `outputs/left50/centered-v1-retry14/place_fan`。 |
 | `place_mouse_pad` | 规划达标 | 12 / 100 | 原判据 12/100；右臂静止 81/100；六视角质量指标 5/6（独立于规划成功率）；批次 `outputs/left50/centered-v1/place_mouse_pad`。 |
 | `place_object_basket` | 规划未达标 | 0 / 100 | 原判据 0/100；右臂静止 93/100；六视角质量指标 5/6（独立于规划成功率）；批次 `outputs/left50/centered-v1-retry14/place_object_basket`。 |
 | `place_object_scale` | 规划达标 | 12 / 100 | 原判据 12/100；右臂静止 87/100；六视角质量指标 5/6（独立于规划成功率）；批次 `outputs/left50/centered-v1/place_object_scale`。 |
@@ -159,3 +159,4 @@ retry23 将放置目标平移到 `(rack_base + rack_functional_point) / 2`，即
 `centered-v1-retry4` 和 `centered-v1-retry13` 均为规划 1/100；后者源判据 1/100、右臂静止 52/100。retry13 中 48 个 seed 因抓取规划无预抓取位姿触发既有精确异常处理，其他失败行缺少首个动作位置。历史 seed 只保留 actor 边界，未保存 fan 型号、初始四元数和 pad 姿态，无法从现存 JSONL 判断失败与型号或朝向的关系。
 
 `centered-v1-retry14/place_fan` 保持初始化和任务动作不变，仅在 seed 明细中附加 fan 型号、fan 初始位姿和 pad 位姿，使用 100 个固定 seed 复测并保存动作诊断。该轮用于定位后续布局调整方向，不把诊断轮结果当作通过；成功阈值仍为规划成功至少 10/100，源判据、右臂静止和视觉像素质量分别记录。六个预设相机不修改。该批于 2026-12-19 14:42:07 CST 在 tmux `left50-fan14` 启动，尚无 seed 结果。
+| `place_fan` | 1/100 | 1/100；右臂静止 52/100；视角质量 5/6 | `outputs/left50/centered-v1-retry14/place_fan` |
