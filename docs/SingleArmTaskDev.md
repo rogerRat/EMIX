@@ -150,5 +150,5 @@ Tmux 使用项目随附二进制启动时缺少 `libutempter.so.0` 动态库；�
 
 retry22 已完成固定 seed 0–99：规划成功 0/100，源任务判据成功 0/100，右臂静止 100/100，六张视角图已生成，像素质量为 5/6。100 个规划失败的首个失败点均在 `place_actor`（`move_index=2`），此前把 mug 功能点送到 rack 功能点，产生约 1.03–1.13 m 的高位放置路径并全部规划失败。
 
-retry23 将放置目标平移到 `(rack_base + rack_functional_point) / 2`，即源任务判据所计算的架子中点；保持 mug 当前功能点四元数，源 `check_success`、初始化分布、六个预设相机及右臂行为均不修改。该变更只调整放置目标，不改成功判据。结果输出到 `outputs/left50/centered-v1-retry23/hanging_mug/`，运行日志到 `logs/left50-hanging-mug-retry23.log`。验收口径为规划成功至少 10/100；源判据、右臂静止和六视角像素质量分别记录，不参与规划成功率计算。2026-12-19 14:12:54 CST 已在 tmux 会话 `left50-hang23` 启动验收，pilot 已报告 41 个任务配置和 100 个 seed；当前尚无 retry23 实测 seed 结果。
-| `hanging_mug` | 100/100 | 0/100；右臂静止 100/100；视角质量 5/6 | `outputs/left50/centered-v1-retry23/hanging_mug` |
+retry23 将放置目标平移到 `(rack_base + rack_functional_point) / 2`，即源任务判据所计算的架子中点；保持 mug 当前功能点四元数，源 `check_success`、初始化分布、六个预设相机及右臂行为均不修改。该变更只调整放置目标，不改成功判据。结果输出到 `outputs/left50/centered-v1-retry23/hanging_mug/`，运行日志到 `logs/left50-hanging-mug-retry23.log`。验收口径为规划成功至少 10/100；源判据、右臂静止和六视角像素质量分别记录，不参与规划成功率计算。retry23 于 2026-12-19 14:12:54 CST 在 tmux 会话 `left50-hang23` 启动并已完成：规划 100/100（通过阈值 10/100），源判据 0/100，右臂静止 100/100，六视角图文件 6/6，像素质量 5/6。结果见 `outputs/left50/centered-v1-retry23/hanging_mug/summary.json`；`.complete` 已生成。图像质量和源判据均独立记录，不计入规划成功率。
+| `hanging_mug` | 100/100 | 源判据 0/100；右臂静止 100/100；六视角图 6/6；像素质量 5/6 | `outputs/left50/centered-v1-retry23/hanging_mug` |
