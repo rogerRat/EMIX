@@ -36,7 +36,7 @@
 | `grab_roller` | 本批受限 | 未测 | 原判据要求左右夹爪同时闭合。 |
 | `handover_block` | 本批受限 | 未测 | 末态可用左臂摆放，但原任务要求两臂实际交接方块。 |
 | `handover_mic` | 本批受限 | 未测 | 原任务要求一臂抓取、另一臂接过麦克风。 |
-| `hanging_mug` | 规划未达标 | 0 / 100 | 原判据 0/100；右臂静止 100/100；六视角质量指标 5/6（独立于规划成功率）；批次 `outputs/left50/centered-v1-retry11/hanging_mug`。 |
+| `hanging_mug` | 规划未达标 | 0 / 100 | 原判据 0/100，右臂静止 100/100；六视角质量指标 5/6，详见视角 summary。 |
 | `lift_pot` | 本批受限 | 未测 | 原判据要求右臂末端距锅把小于 3 cm。 |
 | `move_can_pot` | 规划达标 | 14 / 100 | 原判据 10/100；右臂静止 99/100；六视角质量指标 6/6（独立于规划成功率）；批次 `outputs/left50/centered-v1/move_can_pot`。 |
 | `move_pillbottle_pad` | 规划达标 | 45 / 100 | 原判据 40/100；右臂静止 100/100；六视角质量指标 6/6（独立于规划成功率）；批次 `outputs/left50/centered-v1/move_pillbottle_pad`。 |
@@ -139,3 +139,4 @@ Tmux 使用项目随附二进制启动时缺少 `libutempter.so.0` 动态库；�
 | `put_object_cabinet` | 0/100 | 5/6 | `outputs/left50/centered-v1-retry17/put_object_cabinet` |
 | `rotate_qrcode` | 0/100 | 5/6 | `outputs/left50/centered-v1-retry18/rotate_qrcode` |
 | `stack_bowls_three` | 0/100 | 5/6 | `outputs/left50/centered-v1-retry19/stack_bowls_three` |
+| `hanging_mug` | 0/100 | 0/100；右臂静止 100/100；视角质量 5/6 | `outputs/left50/centered-v1-retry20/hanging_mug` |
