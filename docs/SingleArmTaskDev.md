@@ -42,7 +42,7 @@ retry21 按负 x Mug 和左移 Rack 布局完成固定 seed 0–99，仍为规�
 | `move_can_pot` | 规划达标 | 14 / 100 | 原判据 10/100；右臂静止 99/100；六视角质量指标 6/6（独立于规划成功率）；批次 `outputs/left50/centered-v1/move_can_pot`。 |
 | `move_pillbottle_pad` | 规划达标 | 45 / 100 | 原判据 40/100；右臂静止 100/100；六视角质量指标 6/6（独立于规划成功率）；批次 `outputs/left50/centered-v1/move_pillbottle_pad`。 |
 | `move_playingcard_away` | 规划达标 | 64 / 100 | 原判据 39/100；右臂静止 92/100；六视角质量指标 6/6（独立于规划成功率）；批次 `outputs/left50/centered-v1/move_playingcard_away`。 |
-| `move_stapler_pad` | 规划未达标 | 0 / 100 | 原判据 0/100；右臂静止 90/100；六视角质量指标 5/6（独立于规划成功率）；批次 `outputs/left50/centered-v1-retry12/move_stapler_pad`。 |
+| `move_stapler_pad` | 规划未达标 | 0 / 100 | 原判据 0/100，右臂静止 90/100；六视角质量指标 5/6（独立指标）；批次 `outputs/left50/centered-v1-retry13/move_stapler_pad`。 |
 | `open_laptop` | 规划达标 | 63 / 100 | 原判据 61/100；右臂静止 71/100；六视角质量指标 6/6（独立于规划成功率）；批次 `outputs/left50/centered-v1/open_laptop`。 |
 | `open_microwave` | 规划达标 | 21 / 100 | 原判据 21/100；右臂静止 68/100；六视角质量指标 6/6（独立于规划成功率）；批次 `outputs/left50/centered-v1/open_microwave`。 |
 | `pick_diverse_bottles` | 本批受限 | 未测 | 两瓶须同时在不同目标处高于 0.89 m，尚无可行单夹爪方案。 |
@@ -172,3 +172,4 @@ retry15 固定型号 5 和 retry14 唯一成功 seed 的初始四元数，保持
 `centered-v1-retry12` 的 100 个 seed 规划成功 0/100、源判据 0/100、右臂静止 90/100、六视角质量 5/6。seed 明细中 90 个规划返回 false，10 个落入预抓取位姿空值异常；该批未记录失败动作组或 Stapler 型号/四元数，因此尚不能区分抓取可达性、型号和后续放置规划。
 
 retry13 保持现有左右对称位置采样、随机朝向、Stapler 型号范围、动作和六个相机不变；写入每 seed 的 Stapler 型号及 Stapler/Pad 初始位姿，并由 pilot 记录首个失败动作组。固定 seed 0–99，输出 `outputs/left50/centered-v1-retry13/move_stapler_pad/`，阈值仍为规划成功至少 10/100。该批于 2026-12-20 00:50:53 CST 在 tmux `left50-stapler13` 启动，当前尚无本批 seed 结果。
+| `move_stapler_pad` | 0/100 | 0/100；右臂静止 90/100；视角质量 5/6 | `outputs/left50/centered-v1-retry13/move_stapler_pad` |
