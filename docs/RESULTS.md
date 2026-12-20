@@ -28,4 +28,4 @@ left50/centered-v1-retry17 | Place Object Basket、Put Object Cabinet | 已完�
 left50/centered-v1-retry18 | Rotate QR Code | 已完成；规划 0/100、源判据 0/100、右臂静止 100/100、视角质量 5/6 | outputs/left50/centered-v1-retry18/rotate_qrcode/；docs/exp/left50/centered-v1-retry18/results.md
 left50/centered-v1-retry19 | Stack Bowls Three | 已完成；规划 0/100、源判据 0/100、右臂静止 99/100、视角质量 5/6 | outputs/left50/centered-v1-retry19/stack_bowls_three/；docs/exp/left50/centered-v1-retry19/results.md
 
-left50/diagnostic-retries-19-20 | Basket、Shoe、Cabinet、QR Code、Stack Bowls Three | 待启动，无本批结果 | outputs/left50/centered-v1-retry20/ 与 outputs/left50/centered-v1-retry19/rotate_qrcode/；docs/exp/left50/diagnostic-retries-19-20/results.md
+left50/diagnostic-retries-19-20 | Basket、Shoe、Cabinet、QR Code、Stack Bowls Three | 运行中；16:22 Basket 中途 8/81 规划成功，尚无最终结果 | outputs/left50/centered-v1-retry20/；docs/exp/left50/diagnostic-retries-19-20/results.md

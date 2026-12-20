@@ -761,4 +761,4 @@ left50/centered-v1-retry18 | Rotate QR Code | 已完成，规划 0/100 未达标
 left50/centered-v1-retry19 | Stack Bowls Three | 已完成，规划 0/100 未达标；源判据 0/100，右臂静止 99/100，视角 6 张/质量 5/6 | outputs/left50/centered-v1-retry19/stack_bowls_three/；docs/exp/left50/centered-v1-retry19/results.md
 
 ## 2026-12-20 单臂低成功率任务诊断迭代
-left50/diagnostic-retries-19-20 | Basket、Shoe、Cabinet、QR Code、Stack Bowls Three | 已准备串行固定 seed 0–99 诊断；Basket 重试另一篮子功能点，Cabinet 改为左臂依次开抽屉再放物，其余三项记录布局/失败动作 | 待启动，暂无本批结果；docs/exp/left50/diagnostic-retries-19-20/exp.md
+left50/diagnostic-retries-19-20 | Basket、Shoe、Cabinet、QR Code、Stack Bowls Three | detached 串行运行中；16:22 Basket seed 0–80 规划成功 8 个，中途数据未作为最终验收 | docs/exp/left50/diagnostic-retries-19-20/exp.md
