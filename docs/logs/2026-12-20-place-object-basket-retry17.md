@@ -9,4 +9,4 @@
 - Output: `outputs/left50/centered-v1-retry17/place_object_basket/`.
 - Log: `logs/left50-place-object-basket-retry17.log`.
 - Started: 2026-12-20 15:12:07 CST in tmux `left50-basket17`; pilot loaded the 41-task registry and 100-seed settings. No retry17 measurements at launch.
-- State: running.
+- Partial checkpoint: 2026-12-20 15:14:45 CST, 60/100 seeds recorded, 0 planning successes. Event totals across those rows: move1=16, move2=38, move3=54. Events can repeat within a seed; this is not a final acceptance result. No follow-up progress query was run.
