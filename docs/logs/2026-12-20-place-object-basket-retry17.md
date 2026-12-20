@@ -8,4 +8,5 @@
 - Preserve: left-arm sequence, object layout, source `check_success`, fixed cameras, seeds 0–99. Planning acceptance threshold remains 10/100.
 - Output: `outputs/left50/centered-v1-retry17/place_object_basket/`.
 - Log: `logs/left50-place-object-basket-retry17.log`.
-- State: fix pushed; retry17 not started; no retry17 measurements.
+- Started: 2026-12-20 15:12:07 CST in tmux `left50-basket17`; pilot loaded the 41-task registry and 100-seed settings. No retry17 measurements at launch.
+- State: running.
