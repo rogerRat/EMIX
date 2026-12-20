@@ -235,3 +235,9 @@ retry19 保持二维码位置范围、随机角度、目标位姿、规划动作
 | `place_shoe` | 1/100 | 0/100；右臂静止 84/100；视角质量 5/6 | `outputs/left50/centered-v1-retry20/place_shoe` |
 | `put_object_cabinet` | 0/100 | 0/100；右臂静止 0/100；视角质量 5/6 | `outputs/left50/centered-v1-retry20/put_object_cabinet` |
 | `rotate_qrcode` | 0/100 | 0/100；右臂静止 100/100；视角质量 5/6 | `outputs/left50/centered-v1-retry19/rotate_qrcode` |
+
+## 2026-12-20 固定相机预设复核（当前有效）
+
+相机代码历史核验显示：六个居中机位的 `CameraSpec` 与原始子模块提交 `4640cc4` 完全一致；当前子模块包含恢复提交 `a725cd2`。此前 `7306d3c` 与 `6dfce74` 临时改变了正面机位，最终 raised 位姿为 `(0, -0.85, 1.60)`；当前固定预设已恢复为 `(0, -0.30, 0.8)`。规划 seed 结果不依赖机位。
+
+对主表当前指向的 41 个完整输出目录核对相机版本时，28 个正面报告标记为 `preset-front-v1`，13 个仍标记为 `raised-front-v1`，因此“文件齐全”不能等同于“机位已验收”。13 项中 10 项保留有 `cen_arm_front_cam-original.png`，另外 3 项没有备份；全部计划用当前原始预设按已记录 seed 重新生成正面图及像素报告。其他五张视角图与规划 seed 结果不需重测。恢复脚本 `scripts/temp/restore_original_front_views.py` 已准备并通过语法检查，尚未运行；等待当前诊断 runner 结束后再执行，避免竞争仿真资源。历史相机调整记录保留在 `docs/logs/20261215-left50-front.md`，本段覆盖其“采用新机位”的当前状态。
