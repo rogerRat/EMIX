@@ -57,7 +57,7 @@
 | 任务 | 最近完整 plan 成功数 | 最近完整结果 |
 |---|---:|---|
 | `place_shoe` | 规划未达标 | 0 / 100 | 原判据 0/100，右臂静止 100/100；六视角质量指标 5/6（独立指标）；批次 `outputs/left50/centered-v1-retry24/place_shoe`。 |
-| `rotate_qrcode` | 0/100 | `outputs/left50/centered-v1-retry19/rotate_qrcode/` |
+| `rotate_qrcode` | 规划未达标 | 0 / 100 | 原判据 0/100，右臂静止 100/100；六视角质量指标 5/6（独立指标）；批次 `outputs/left50/centered-v1-retry24/rotate_qrcode`。 |
 | `stack_bowls_three` | 0/100 | `outputs/left50/centered-v1-retry20/stack_bowls_three/` |
 | `put_object_cabinet` | 0/100 | `outputs/left50/centered-v1-retry20/put_object_cabinet/` |
 
@@ -88,3 +88,4 @@ RoboTwin `emix` 分支提交 `3b2ebac` 保留已达标任务代码，移除九�
 | 任务 | 规划成功 seed | 原判据 / 右臂静止 / 视角质量 | 输出目录 |
 |---|---:|---:|---|
 | `place_shoe` | 0/100 | 0/100；右臂静止 100/100；视角质量 5/6 | `outputs/left50/centered-v1-retry24/place_shoe` |
+| `rotate_qrcode` | 0/100 | 0/100；右臂静止 100/100；视角质量 5/6 | `outputs/left50/centered-v1-retry24/rotate_qrcode` |
