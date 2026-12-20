@@ -1,6 +1,6 @@
 # RoboTwin 单左臂任务开发与验收
 
-更新于 2026-12-20 22:43 CST。RoboTwin 共 50 项任务：49 项有单臂候选实现，1 项仍受限未测；已有完整 seed 结果的 41 项中，37 项 plan_success 达到至少 10/100，4 项未达标；lift_pot、grab_roller、pick_diverse_bottles、pick_dual_bottles、dump_bin_bigbin、handover_block、handover_mic、put_bottles_dustbin 八项候选待测。旧十项按用户约定默认计为达标后，新 40 项当前为：27/40 达标；13/40 未达标，其中 4 项已有完整结果但低于门槛、1 项受限未测、8 项已实现但待 seed 测试。retry21 四项在最近结果门禁检查时均无完整发布标记，故未纳入新结果。八个待测候选的导入与配置准备检查通过，不代表 seed 达标。
+更新于 2026-12-20 22:46 CST。RoboTwin 共 50 项任务均已有单左臂候选入口；已有完整 seed 结果的 41 项中，37 项 plan_success 达到至少 10/100，4 项未达标，9 项新候选待测。九项待测为 lift_pot、grab_roller、pick_diverse_bottles、pick_dual_bottles、dump_bin_bigbin、handover_block、handover_mic、put_bottles_dustbin、scan_object。旧十项按用户约定默认计为达标后，新 40 项当前为：27/40 达标；13/40 未达标，其中4项已有完整结果但低于门槛、9项候选已实现待seed测试。retry21 四项在最近结果门禁检查时均无完整发布标记，故未纳入新结果。九个待测候选的导入与配置准备检查通过，不代表 seed 达标。
 
 ## 2026-12-19 当前验收口径
 
@@ -88,7 +88,7 @@ centered-v1-retry15 的固定 100 个 seed 中，规划成功 1 个（seed 52）
 | `put_bottles_dustbin` | 候选已实现，seed待测 | 待测 | 三瓶原终态不变；正 x 瓶子不再由右臂搬运交接，左臂依次抓放并在原落瓶位置释放；x采样改为[-0.20,0.20]。 |
 | `put_object_cabinet` | 规划未达标 | 0 / 100 | 原判据 0/100，右臂静止 0/100；六视角质量指标 5/6（独立指标）；批次 `outputs/left50/centered-v1-retry20/put_object_cabinet`。 |
 | `rotate_qrcode` | 规划未达标 | 0 / 100 | 原判据 0/100，右臂静止 100/100；六视角质量指标 5/6（独立指标）；批次 `outputs/left50/centered-v1-retry19/rotate_qrcode`。 |
-| `scan_object` | 本批受限 | 未测 | 原判据要求左右夹爪同时闭合。 |
+| `scan_object` | 候选已实现，seed待测 | 待测 | 物体静置桌面，左臂持扫描器对准；判据保留源投影几何和距离条件，要求左夹爪闭合。 |
 | `shake_bottle` | 规划达标 | 39 / 100 | 原判据 39/100；右臂静止 58/100；六视角质量指标 5/6（独立于规划成功率）；批次 `outputs/left50/centered-v1/shake_bottle`。 |
 | `shake_bottle_horizontally` | 规划达标 | 39 / 100 | 原判据 37/100；右臂静止 58/100；六视角质量指标 5/6（独立于规划成功率）；批次 `outputs/left50/centered-v1/shake_bottle_horizontally`。 |
 | `stack_blocks_three` | 规划达标 | 28 / 100 | 原判据 28/100；右臂静止 100/100；六视角质量指标 5/6（独立于规划成功率）；批次 `outputs/left50/centered-v1/stack_blocks_three`。 |
