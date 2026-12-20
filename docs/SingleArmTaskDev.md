@@ -272,3 +272,7 @@ RoboTwin 子仓库 `emix` 分支当前提交 `e08ea70`，与50项开发前基线
 ## 2026-12-20 23:15:34 CST retry21 四项单左臂实现静态复核
 
 retry21 使用的四个实际实现模块中，place_shoe、rotate_qrcode、stack_bowls_three、put_object_cabinet 的操纵调用均固定 ArmTag("left")。针对 ArmTag、arm_tag、actions_by_arm2、right_arm 和 move 的静态扫描未发现右臂动作路径。此项不改变实现、不代表 seed SR 结果；四项当前实现保持不变以免影响本批验收。
+
+## 2026-12-20 23:26:09 CST 九项未测任务居中采样静态复核
+
+LeftTaskBase 将活动左臂基座补偿至 x=0。九项候选的源/覆写初始化范围核对结果：lift_pot 的 pot x[-0.05,0.05]；grab_roller x[-0.15,0.15]；handover_block 的 box 与 target x[-0.15,0.15]；handover_mic x[-0.20,0.20]；scan_object 的 scanner 与 tea box 均 x[-0.15,0.15]；dump_bin_bigbin 的 desk bin x[-0.20,0.20]；put_bottles_dustbin 的 bottle x[-0.25,0.30]，中心0.025；两项双瓶任务分别在 x[-0.25,-0.05] 与 [0.05,0.25] 采样，瓶对范围关于 x=0 对称。dump_bin_bigbin 与 put_bottles_dustbin 的 table_xy_bias=[0.3,0] 是桌面位置，不改左臂基座坐标。此为静态采样检查，不证明可达性或 seed SR；本次不改采样。
