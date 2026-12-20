@@ -280,3 +280,7 @@ LeftTaskBase 将活动左臂基座补偿至 x=0。九项候选的源/覆写初�
 ## 2026-12-20 23:30 retry21 结果门禁
 
 23:30 的完整产物检查中，place_shoe、rotate_qrcode、stack_bowls_three、put_object_cabinet 均无 .complete、summary.json、seeds.jsonl。没有新增 seed 指标，统计保持新40项27达标、13未达标或未测（4项已测未达标，9项未测）。未检查进程或中间输出，不推断批次状态；retry22 不启动，等待下一次定时完整结果门禁。
+
+## 2026-12-20 23:35:58 CST 定时 SSH 连接配置修复
+
+定时任务22:30运行记录显示本地 SSH 配置错误导致未接触远端。核验本机配置目录/文件权限为700/600，交互环境解析 BAAI-desktop 成功；两个自动化已改用显式配置路径 /Users/rogers/.ssh/config，并恢复半点任务为 active。错峰时点为00:00/00:30。此项不涉及任务代码或seed结果。
