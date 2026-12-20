@@ -7,4 +7,6 @@
 - 验收：固定 seed 0–99，规划成功阈值 10/100；原判据、右臂静止、六视角图数和像素质量分项报告。
 - 输出：`outputs/left50/centered-v1-retry15/place_object_basket/`。
 - 日志：`logs/left50-place-object-basket-retry15.log`。
-- 状态：代码待推送；无 retry15 实测结果。
+- submodule：RoboTwin `emix` commit `6dafc45`，已推送。
+- 启动：2026-12-20 11:24:53 CST 在 tmux `left50-basket15` 启动固定 seed 0–99；pilot 已输出 41 个任务配置及验收参数。启动时无新实测结果。
+- 状态：运行中。
