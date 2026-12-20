@@ -230,3 +230,5 @@ retry19 保持二维码位置范围、随机角度、目标位姿、规划动作
 本次是入口、任务名和配置的静态覆盖核对，不代表 seed 成功率或像素质量验收；既有及进行中的实测结果仍按各自 100-seed 输出记录。
 
 交叉计数补充：再按 RoboTwin 的 `envs/*.py` 顶层模块核对，54 个模块中排除 3 个框架模块（`_GLOBAL_CONFIGS`、`_base_task`、`model_utils`）及额外的历史单左臂 `click_bell_left` 模块后，得到 50 个原始任务模块。41 个候选入口与这 50 项逐项匹配，差集仍是表中 9 个受限任务。此交叉计数不依赖指令 JSON 中的生成变体命名。
+
+成功判据静态复核：41 个候选实现的 `check_success` 都通过原任务类的继承链委托给原始 RoboTwin 任务方法，或显式调用原任务类的 `check_success(self)`。验收脚本另行计算 `plan_success`、原始 `check_success` 与右臂静止；主成功率只累计 `plan_success`。本次复核没有改动任何判据。
