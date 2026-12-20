@@ -256,3 +256,7 @@ retry19 保持二维码位置范围、随机角度、目标位姿、规划动作
   - put_object_cabinet：原任务由两臂分别处理物体和抽屉；当前改为左臂先开抽屉并释放，再抓物体放入。retry20 规划 0/100。
 - retry21：全局索引仍记为四项固定 seed 验收运行中，结果待发布；本次未查询进程或轮询结果。
 - 除上述恢复提交和本范围内的文档记录外，没有操作其他本地或远程项目。
+
+## 2026-12-20 两项流程改动的用户确认
+
+用户已阅读并批准 place_object_basket 与 put_object_cabinet 的单臂改造，要求所有涉及右臂回退或按物体位置选择左右臂的路径统一使用左臂。静态核对当前实际 left-oppo-cam 入口：两项入口分别继承 PlaceObjectBasketCenteredLeft 与 PutObjectCabinetCenteredLeft。篮子任务的 arm_tag 在初始化中固定为 left，主放置与回退路径均复用该值；柜子任务在完整 play_once 中固定 ArmTag('left')，开抽屉和放物体均用左臂。物体位于左/右侧的采样只决定物体初始化位置，不切换机械臂。未发现右臂回退或按位置选择左右臂的执行分支，因此无需新增代码修改。RoboTwin 原始双臂任务定义保持原样，单臂运行入口使用上述 left-only 覆盖实现。
