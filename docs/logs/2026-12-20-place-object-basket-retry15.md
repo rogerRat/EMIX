@@ -1,0 +1,10 @@
+# place_object_basket retry15 修复与验收
+
+- 检查时间：2026-12-20 01:27 CST
+- 问题：上一完整批 retry14 规划 0/100，源判据 0/100，右臂静止 93/100，六视角质量 5/6。
+- 静态差异：源任务的 `play_once` 在首次 basket 放置规划失败时执行恢复路径（重置规划状态、侧移/抬高、手动释放）；单臂包装器缺少该分支。
+- 修复：将源恢复路径适配到左臂单臂序列；篮子仍由左臂抓取并抬起，原 `check_success` 不变。记录每个 seed 的物体和篮子型号、位姿，以分析失败。
+- 验收：固定 seed 0–99，规划成功阈值 10/100；原判据、右臂静止、六视角图数和像素质量分项报告。
+- 输出：`outputs/left50/centered-v1-retry15/place_object_basket/`。
+- 日志：`logs/left50-place-object-basket-retry15.log`。
+- 状态：代码待推送；无 retry15 实测结果。
