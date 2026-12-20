@@ -753,6 +753,8 @@ left50/centered-v1-retry10 | Stack Bowls Three | 已完成，0/100未达标；�
 
 left50/diagnostic-retry21 | Place Shoe、Rotate QR Code、Stack Bowls Three、Put Object Cabinet | 修正 launcher Conda 路径后于 2026-12-20 22:53:24 CST 重新提交；固定 seed 0–99、门槛 >=0.1；提交后不轮询，等待完整结果发布 | outputs/left50/centered-v1-retry21/；docs/exp/left50/diagnostic-retry21/results.md
 
+left50/diagnostic-retry22 | 九项未测候选；retry21失败项待追加 | 已准备、未启动；固定 seed 0–99、SR门槛>=0.1；等待 retry21 完整发布并更新任务清单 | outputs/left50/centered-v1-retry22/；docs/exp/left50/diagnostic-retry22/exp.md
+
 ## 2026-12-18 九项未达标任务迭代 2
 
 left50/centered-v1-retry11 | Hanging Mug | 已完成，规划 0/100 未达标；源判据 0/100，右臂静止 100/100，视角 6 张/质量 5/6 | outputs/left50/centered-v1-retry11/hanging_mug/；docs/exp/left50/centered-v1-retry11/results.md
