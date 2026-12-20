@@ -223,7 +223,7 @@ retry19 保持二维码位置范围、随机角度、目标位姿、规划动作
 
 ## 2026-12-20 六视角覆盖静态复核
 
-检查时间：`date -u '+%Y-%m-%d %H:%M UTC'`（远端执行时替换）。RoboTwin 的 `description/task_instruction/` 顶层包含任务原始说明和生成变体；排除视角后缀文件，再去掉 11 个已存在的左臂兼容名称，得到 50 个原始任务名。11 个兼容名称为 `blocks_ranking_rgb_left`、`blocks_ranking_size_left`、`hanging_mug_left`、`place_bread_basket_left`、`place_bread_skillet_left`、`place_burger_fries_left`、`place_can_basket_left`、`place_cans_plasticbox_left`、`place_dual_shoes_left`、`stack_blocks_two_left`、`stack_bowls_two_left`。
+检查时间：2026-12-20 16:35 CST。RoboTwin 的 `description/task_instruction/` 顶层包含任务原始说明和生成变体；排除视角后缀文件，再去掉 11 个已存在的左臂兼容名称，得到 50 个原始任务名。11 个兼容名称为 `blocks_ranking_rgb_left`、`blocks_ranking_size_left`、`hanging_mug_left`、`place_bread_basket_left`、`place_bread_skillet_left`、`place_burger_fries_left`、`place_can_basket_left`、`place_cans_plasticbox_left`、`place_dual_shoes_left`、`stack_blocks_two_left`、`stack_bowls_two_left`。
 
 41 个原始任务名与左臂 `cen_arm_top_cam` 任务入口逐项一致；与其余五个视角目录的任务名集合也一致。六个目录各有 41 个任务入口，缺失入口数为 0。`task_config/left/<camera>/` 中与这些任务及视角对应的配置缺失数为 0。与原始 50 项相比，未列入候选实现的 9 项是 `dump_bin_bigbin`、`grab_roller`、`handover_block`、`handover_mic`、`lift_pot`、`pick_diverse_bottles`、`pick_dual_bottles`、`put_bottles_dustbin`、`scan_object`，与本表受限任务一致。
 
