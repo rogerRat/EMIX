@@ -748,6 +748,11 @@ left50/centered-v1-retry8 | Put Object Cabinet | 已完成，0/100未达标；�
 left50/centered-v1-retry9 | Rotate QR Code | 已完成，0/100未达标；规划 0/100，源判据 0/100，右臂静止 94/100；2026-12-17 22:28:45 CST–2026-12-17 22:34:09 CST | docs/exp/left50/centered-v1-retry9/exp.md
 left50/centered-v1-retry10 | Stack Bowls Three | 已完成，0/100未达标；规划 0/100，源判据 0/100，右臂静止 100/100；2026-12-17 22:34:12 CST–2026-12-17 22:38:31 CST | docs/exp/left50/centered-v1-retry10/exp.md
 
+
+## 2026-12-20 低成功率任务 planner retry21
+
+left50/diagnostic-retry21 | Place Shoe、Rotate QR Code、Stack Bowls Three、Put Object Cabinet | 运行中；每项固定 seed 0–99，规划成功门槛至少 10/100；代码调整已推送，结果待验收 | outputs/left50/centered-v1-retry21/；docs/exp/left50/diagnostic-retry21/results.md
+
 ## 2026-12-18 九项未达标任务迭代 2
 
 left50/centered-v1-retry11 | Hanging Mug | 已完成，规划 0/100 未达标；源判据 0/100，右臂静止 100/100，视角 6 张/质量 5/6 | outputs/left50/centered-v1-retry11/hanging_mug/；docs/exp/left50/centered-v1-retry11/results.md
@@ -761,4 +766,4 @@ left50/centered-v1-retry18 | Rotate QR Code | 已完成，规划 0/100 未达标
 left50/centered-v1-retry19 | Stack Bowls Three | 已完成，规划 0/100 未达标；源判据 0/100，右臂静止 99/100，视角 6 张/质量 5/6 | outputs/left50/centered-v1-retry19/stack_bowls_three/；docs/exp/left50/centered-v1-retry19/results.md
 
 ## 2026-12-20 单臂低成功率任务诊断迭代
-left50/diagnostic-retries-19-20 | Basket、Shoe、Cabinet、QR Code、Stack Bowls Three | detached 串行运行中；Basket retry20 已完成：规划 10/100、源判据 0/100、右臂静止 67/100、六视角质量 5/6；runner 遇旧 shell 解析错误后已用 bundled tmux 恢复，其他四项待运行 | docs/exp/left50/diagnostic-retries-19-20/exp.md
+left50/diagnostic-retries-19-20 | Basket、Shoe、Cabinet、QR Code、Stack Bowls Three | 已完成：规划分别 10/100、1/100、0/100、0/100、0/100；五项原判据均 0/100；右臂静止分别 67/100、84/100、未测得、100/100、100/100；视角质量均 5/6 | docs/exp/left50/diagnostic-retries-19-20/results.md

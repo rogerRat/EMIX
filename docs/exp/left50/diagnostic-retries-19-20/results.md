@@ -1,19 +1,17 @@
 # left50/diagnostic-retries-19-20 结果
 
-当前状态：运行中。固定 seed 为 0–99，规划成功门槛为至少 10/100；原任务 check_success、右臂静止和六视角质量分开记录。
+状态：已完成。固定 seed 0–99，规划成功门槛至少 10/100；原始 check_success、右臂静止和六视角质量分开报告。
 
-| 任务 | 批次 | 规划成功 | 原判据 | 右臂静止 | 六视角质量 | 当前状态 / 结果目录 |
+| 任务 | 批次 | 规划成功 | 原判据 | 右臂静止 | 六视角质量 | 结果目录 |
 |---|---|---:|---:|---:|---:|---|
-| Place Object Basket | retry20 | 10/100 | 0/100 | 67/100 | 5/6 | 已完成，`outputs/left50/centered-v1-retry20/place_object_basket/` |
-| Place Shoe | retry20 | — | — | — | — | 尚未开始本轮 |
-| Put Object Cabinet | retry20 | — | — | — | — | 尚未开始本轮 |
-| Rotate QR Code | retry19 | — | — | — | — | 尚未开始本轮 |
-| Stack Bowls Three | retry20 | — | — | — | — | 尚未开始本轮 |
+| Place Object Basket | retry20 | 10/100 | 0/100 | 67/100 | 5/6 | outputs/left50/centered-v1-retry20/place_object_basket/ |
+| Place Shoe | retry20 | 1/100 | 0/100 | 84/100 | 5/6 | outputs/left50/centered-v1-retry20/place_shoe/ |
+| Put Object Cabinet | retry20 | 0/100 | 0/100 | 未测得 | 5/6 | outputs/left50/centered-v1-retry20/put_object_cabinet/ |
+| Rotate QR Code | retry19 | 0/100 | 0/100 | 100/100 | 5/6 | outputs/left50/centered-v1-retry19/rotate_qrcode/ |
+| Stack Bowls Three | retry20 | 0/100 | 0/100 | 100/100 | 5/6 | outputs/left50/centered-v1-retry20/stack_bowls_three/ |
 
-Basket retry20 的固定 100 个 seed 已完整结束；`summary.json` 为规划 10/100 且 `acceptance_rule=planning_success_only`，`seeds.jsonl` 有 100 条，任务目录 `.complete` 与 `views/.published` 均存在。原判据为 0/100、右臂静止 67/100、六视角质量 5/6。原有修复尝试把 place_object_basket 的放置回退改为另一个篮子功能点；达标线刚好通过，数据收集可行性仅有 0.1 边界余量。
+Basket retry20 达到规划门槛的下限，但源判据为 0/100，表示仅规划成功不代表已执行任务成功。Place Shoe 仅 1/100；首败主要在 move_index=2 的放置动作，少数 seed 在 grasp pose 生成时报空目标。QR Code 0/100，首败发生在 move_index=1 或 2。Stack Bowls Three 0/100，首败分布于连续叠放阶段 move_index=1、2、5、6。Cabinet 100 个 seed 均记录 planner 空目标断言；pilot 在该异常路径没有进入最终右臂检查，因此 summary 的 stationary_successes=0 是未测得，不应解释为 0/100 实测静止成功。
 
-## 2026-12-20 16:53 定时快照与恢复
+所有五项输出均保存固定 100 条 seed 记录和六张视角图；质量评分各 5/6。规划指标仅由 plan_success 计算，视角遮挡不参与成功判定。相机位姿复核后，六个预设与 RoboTwin 原始相机定义一致。
 
-在半小时检查点，旧 tmux 句柄 `left50-lowdiag-20261220` 已不存在。basket20 已完成；其余四个预期输出目录均无 seed 结果。日志记录 runner 在完成 Basket 后因旧 shell 启动文本引号未闭合而报 unexpected EOF。当前受跟踪的 `scripts/exp/left50/run_low_success_diagnostics.sh` 经 `bash -n` 检查通过；使用项目内 `scripts/temp/runtime/usr/bin/tmux` 和对应库路径重新启动为 `left50-lowdiag-20261220-resume`，日志追加到 `logs/left50-low-success-diagnostics-retry20.log`。启动时确认新 tmux 句柄存在。
-
-此后不连续查看进度；下一次状态检查按 30 分钟节奏进行。后续四项每项结束后仍须读取 seeds、summary 和六视角报告，低于 10/100 时先按失败阶段/布局分析再修改。
+Stack Bowls Three 的 seed 100 条已存在时，发布步骤被临时 index.lock 阻止。确认锁文件消失且无活跃进程后恢复发布，没有重复运行 seed；完成标记和六视角发布已写入，更新已推送到远端。
