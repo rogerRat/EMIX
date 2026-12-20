@@ -10,3 +10,7 @@
 | Put Object Cabinet | 待测 | 待测 | 待测 | 待测 | 已提交，串行等待前项；outputs/left50/centered-v1-retry21/put_object_cabinet/ |
 
 本批没有完成项，因此不报告推测结果。各项 seed 数与结果以对应 seeds.jsonl、summary.json、views/summary.json 为准。
+
+## 2026-12-20 23:30 CST 定时完整结果门禁
+
+本次仅核验完整发布标记。place_shoe、rotate_qrcode、stack_bowls_three、put_object_cabinet 的 .complete、summary.json、seeds.jsonl 均不存在；无 retry21 seed 指标可更新。未查询运行进程、会话、日志或部分结果；不据此推断批次仍在运行或已经终止，不重启任务、不启动重叠批次。当前达标统计保持27/40，未达标或未测13/40（已测未达标4项、未测9项）。
