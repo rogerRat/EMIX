@@ -9,4 +9,5 @@
 - 日志：`logs/left50-place-object-basket-retry15.log`。
 - submodule：RoboTwin `emix` commit `6dafc45`，已推送。
 - 启动：2026-12-20 11:24:53 CST 在 tmux `left50-basket15` 启动固定 seed 0–99；pilot 已输出 41 个任务配置及验收参数。启动时无新实测结果。
-- 状态：运行中。
+- 完成确认：2026-12-20 12:54 CST 定时快照。规划成功 0/100、源判据 0/100、右臂静止 93/100；六视角图 6/6，像素质量 5/6；`.complete` 已生成。
+- 首次失败分布：放置 `move_index=2` 为 62/100，抬升 `move_index=1` 为 31/100，预抓取空目标异常 7/100。fallback 恢复未使整段规划通过；现有 tracer 只保存首次失败.

@@ -118,13 +118,25 @@ def main():
                     current_move_index = move_index
                     move_index += 1
                     was_plannable = bool(task.plan_success)
-                    result = original_move(actions_by_arm1, actions_by_arm2, save_freq=save_freq)
-                    if was_plannable and not task.plan_success and "failure_action" not in row:
-                        row["failure_action"] = {
+                    def record_failure(error=None):
+                        event = {
                             "move_index": current_move_index,
                             "arm1": describe_action_group(actions_by_arm1),
                             "arm2": describe_action_group(actions_by_arm2),
                         }
+                        if error is not None:
+                            event["exception"] = str(error)
+                        row.setdefault("failure_actions", []).append(event)
+                        row.setdefault("failure_action", event)
+
+                    try:
+                        result = original_move(actions_by_arm1, actions_by_arm2, save_freq=save_freq)
+                    except AssertionError as error:
+                        if was_plannable and str(error) == "target_pose cannot be None for move action.":
+                            record_failure(error)
+                        raise
+                    if was_plannable and not task.plan_success:
+                        record_failure()
                     return result
 
                 task.move = traced_move
