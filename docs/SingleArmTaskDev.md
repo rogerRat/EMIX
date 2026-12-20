@@ -1,6 +1,6 @@
 # RoboTwin 单左臂任务开发与验收
 
-更新于 2026-12-20 09:25 CST。RoboTwin 共 50 项任务：41 项有单臂候选实现，9 项按原判据无法在当前约束下单臂完成。固定 seed 0–99 的主成功指标为 `plan_success`，即规划程序是否成功；不以原任务谓词、右臂静止或相机像素可见性作为规划成功门槛。41 项候选任务均有 100 个 seed 记录和六视角画面，其中 35/41 项规划成功数达到 10/100。原判据、右臂静止和画面质量分项记录。
+更新于 2026-12-20 09:59 CST。RoboTwin 共 50 项任务：41 项有单臂候选实现，9 项按原判据无法在当前约束下单臂完成。固定 seed 0–99 的主成功指标为 `plan_success`，即规划程序是否成功；不以原任务谓词、右臂静止或相机像素可见性作为规划成功门槛。41 项候选任务均有 100 个 seed 记录和六视角画面，其中 36/41 项规划成功数达到 10/100。原判据、右臂静止和画面质量分项记录。
 
 ## 2026-12-19 当前验收口径
 
@@ -171,11 +171,12 @@ retry15 固定型号 5 和 retry14 唯一成功 seed 的初始四元数，保持
 
 `centered-v1-retry12` 的 100 个 seed 规划成功 0/100、源判据 0/100、右臂静止 90/100、六视角质量 5/6。retry13 加入布局和失败动作诊断，结果仍为规划 0/100、源判据 0/100、右臂静止 90/100、六张视角图 6/6、像素质量 5/6。首次失败分布为 `move_index=2` 放置 88 次、抓取/抬升各 1 次，另有 10 次预抓取位姿空值异常。88 个放置失败里有 69 个末端目标 z 低于桌面高度 0.741 m。
 
-定位到 centered wrapper 的 `pad_pose` 目标四元数为 `[0.5, 0.5, 0.5, 0.5]`，而源专家的 target frame 是 `[0.707, 0, 0, 0.707]`。现已将 wrapper 改为使用源专家目标 frame（RoboTwin `emix` commit `c1ec161`）；原 `check_success`、左右位置范围、随机姿态、型号和六个相机保持不变。retry14 于 2026-12-20 09:25:43 CST 在 tmux `left50-stapler14` 启动，在新 frame 下固定 seed 0–99 重测；启动时尚无本批实测结果，阈值仍为 10/100。输出 `outputs/left50/centered-v1-retry14/move_stapler_pad/`，日志 `logs/left50-move-stapler-retry14.log`。
+定位到 centered wrapper 的 `pad_pose` 目标四元数为 `[0.5, 0.5, 0.5, 0.5]`，而源专家的 target frame 是 `[0.707, 0, 0, 0.707]`。现已将 wrapper 改为使用源专家目标 frame（RoboTwin `emix` commit `c1ec161`）；原 `check_success`、左右位置范围、随机姿态、型号和六个相机保持不变。retry14 于 2026-12-20 09:25:43 CST 在 tmux `left50-stapler14` 启动并已完成：规划 37/100、源判据 37/100、右臂静止 90/100、六视角图 6/6、像素质量 5/6。阈值为 10/100，结果见 `outputs/left50/centered-v1-retry14/move_stapler_pad/summary.json`；`.complete` 已生成。输出 `outputs/left50/centered-v1-retry14/move_stapler_pad/`，日志 `logs/left50-move-stapler-retry14.log`。
 
 | 批次 | 规划成功 | 源判据 | 右臂静止 | 六视角图 | 像素质量 | 输出目录 |
 |---|---:|---:|---:|---:|---:|---|
 | retry13 | 0/100 | 0/100 | 90/100 | 6/6 | 5/6 | `outputs/left50/centered-v1-retry13/move_stapler_pad` |
+| retry14 | 37/100 | 37/100 | 90/100 | 6/6 | 5/6 | `outputs/left50/centered-v1-retry14/move_stapler_pad` |
 | `move_stapler_pad` | 0/100 | 0/100；右臂静止 90/100；视角质量 5/6 | `outputs/left50/centered-v1-retry13/move_stapler_pad` |
 
 
