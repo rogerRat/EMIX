@@ -4,7 +4,7 @@
 
 - 批次代号：left50/diagnostic-retries-19-20。
 - 问题：修复 Basket 失败回退和 Cabinet 单臂动作顺序；为 Shoe、QR Code、Stack Bowls Three 记录失败布局/动作证据并继续逐项验收。
-- 状态：首次 detached 启动在 Conda 激活阶段退出，未运行 seed；已修复 shell unset 变量问题，待重新启动。本批尚无 seed 结果。
+- 状态：前两次 detached 启动在 Conda 激活阶段退出，均未运行 seed；runner 现在显式关闭继承的 nounset 并初始化 NVCC 标志变量，待重启。本批尚无 seed 结果。
 - 创建时间：2026-12-20 16:02 CST；实际启动时间：待 tmux 启动时填写。
 - 固定目标：每项 seed 0–99，规划成功至少 10/100。源 check_success、右臂静止和六视角像素质量独立报告，不改变预设相机位姿。
 

@@ -1,5 +1,8 @@
 #!/usr/bin/env bash
 set -eo pipefail
+set +u
+if [ -z "$NVCC_PREPEND_FLAGS" ]; then export NVCC_PREPEND_FLAGS=; fi
+if [ -z "$NVCC_APPEND_FLAGS" ]; then export NVCC_APPEND_FLAGS=; fi
 
 ROOT=/home/user/Projects/EMIX
 cd "$ROOT"
