@@ -42,7 +42,7 @@ retry21 按负 x Mug 和左移 Rack 布局完成固定 seed 0–99，仍为规�
 | `move_can_pot` | 规划达标 | 14 / 100 | 原判据 10/100；右臂静止 99/100；六视角质量指标 6/6（独立于规划成功率）；批次 `outputs/left50/centered-v1/move_can_pot`。 |
 | `move_pillbottle_pad` | 规划达标 | 45 / 100 | 原判据 40/100；右臂静止 100/100；六视角质量指标 6/6（独立于规划成功率）；批次 `outputs/left50/centered-v1/move_pillbottle_pad`。 |
 | `move_playingcard_away` | 规划达标 | 64 / 100 | 原判据 39/100；右臂静止 92/100；六视角质量指标 6/6（独立于规划成功率）；批次 `outputs/left50/centered-v1/move_playingcard_away`。 |
-| `move_stapler_pad` | 规划未达标 | 0 / 100 | 原判据 0/100，右臂静止 90/100；六视角质量指标 5/6（独立指标）；批次 `outputs/left50/centered-v1-retry13/move_stapler_pad`。 |
+| `move_stapler_pad` | 规划达标 | 37 / 100 | 原判据 37/100，右臂静止 90/100；六视角质量指标 5/6（独立指标）；批次 `outputs/left50/centered-v1-retry14/move_stapler_pad`。 |
 | `open_laptop` | 规划达标 | 63 / 100 | 原判据 61/100；右臂静止 71/100；六视角质量指标 6/6（独立于规划成功率）；批次 `outputs/left50/centered-v1/open_laptop`。 |
 | `open_microwave` | 规划达标 | 21 / 100 | 原判据 21/100；右臂静止 68/100；六视角质量指标 6/6（独立于规划成功率）；批次 `outputs/left50/centered-v1/open_microwave`。 |
 | `pick_diverse_bottles` | 本批受限 | 未测 | 两瓶须同时在不同目标处高于 0.89 m，尚无可行单夹爪方案。 |
@@ -188,3 +188,4 @@ retry15 为单臂包装器补回该源恢复步骤，仍只用左臂完成放物
 | 批次 | 规划成功 | 源判据 | 右臂静止 | 六视角图 | 像素质量 | 输出目录 |
 |---|---:|---:|---:|---:|---:|---|
 | retry14 | 0/100 | 0/100 | 93/100 | 6/6 | 5/6 | `outputs/left50/centered-v1-retry14/place_object_basket` |
+| `move_stapler_pad` | 37/100 | 37/100；右臂静止 90/100；视角质量 5/6 | `outputs/left50/centered-v1-retry14/move_stapler_pad` |
