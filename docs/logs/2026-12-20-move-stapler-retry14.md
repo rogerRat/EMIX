@@ -1,0 +1,10 @@
+# move_stapler_pad retry14 修复与验收
+
+- 检查时间：2026-12-20 01:30 CST
+- 问题：retry13 规划 0/100。88/100 个 seed 首次失败在 place_actor；69/88 个末端放置 z 低于桌面。centered wrapper 使用的 pad target quaternion 与源任务不同。
+- 修复：wrapper 的 pad target quaternion 恢复为源专家 `[0.707, 0, 0, 0.707]`。RoboTwin `emix` commit `c1ec161` 已推送。
+- 保持：源 `check_success`、seed 0–99、左右对称位置范围、随机姿态、七种 stapler 型号和六个 preset camera pose。
+- 验收：规划成功阈值 10/100；源谓词、右臂静止、视角图数量和像素质量分别报告，不混入主指标。
+- 输出：`outputs/left50/centered-v1-retry14/move_stapler_pad/`。
+- 日志：`logs/left50-move-stapler-retry14.log`。
+- 状态：实现已推送，验收待启动；无 retry14 实测结果。

@@ -8,4 +8,7 @@
 - 输出路径：`outputs/left50/centered-v1-retry13/move_stapler_pad/`。
 - 日志路径：`logs/left50-move-stapler-retry13.log`。
 - 启动：2026-12-20 00:50:53 CST，在 tmux `left50-stapler13` 运行。pilot 已输出 41 项配置及 100 seed 参数；启动时尚无实测结果。
-- 状态：诊断批运行中。
+- 完成：固定 seed 0–99 的规划 0/100，源判据 0/100，右臂静止 90/100，六视角图 6/6，像素质量 5/6。
+- 失败分布：`move_index=2` 的放置规划 88 次；`move_index=0`/`1` 各 1 次；预抓取空目标异常 10 次。放置失败行中 69/88 的末端放置 z 低于桌面高度 0.741 m。各 stapler model 0–6 都出现放置失败。
+- 定位：wrapper 的放置目标 frame `[0.5, 0.5, 0.5, 0.5]` 与源专家 frame `[0.707, 0, 0, 0.707]` 不同。已恢复源专家 frame，submodule commit `c1ec161` 已推送；原谓词、位置初始化和相机未改。
+- 下一步：retry14 固定 seed 0–99 重测上述目标 frame 修复。
