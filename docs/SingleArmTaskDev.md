@@ -268,3 +268,7 @@ RoboTwin 子仓库 `emix` 分支当前提交 `e08ea70`，与50项开发前基线
 ## 2026-12-20 23:14:25 CST 九项待测实现左臂调用静态审计
 
 静态核对 lift_pot、grab_roller、pick_diverse_bottles、pick_dual_bottles、dump_bin_bigbin、handover_block、handover_mic、put_bottles_dustbin、scan_object 的 left_cen_arm_top_cam 入口及其实现模块。九项操纵调用均显式指定 ArmTag("left")；扫描的 ArmTag、arm_tag、move、actions_by_arm2 和 right_arm 相关路径未发现右臂动作分支。此项为静态代码检查，不等于动态执行验证，也不计入 seed SR。
+
+## 2026-12-20 23:15:34 CST retry21 四项单左臂实现静态复核
+
+retry21 使用的四个实际实现模块中，place_shoe、rotate_qrcode、stack_bowls_three、put_object_cabinet 的操纵调用均固定 ArmTag("left")。针对 ArmTag、arm_tag、actions_by_arm2、right_arm 和 move 的静态扫描未发现右臂动作路径。此项不改变实现、不代表 seed SR 结果；四项当前实现保持不变以免影响本批验收。
