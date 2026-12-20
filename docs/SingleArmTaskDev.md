@@ -83,7 +83,7 @@ centered-v1-retry15 的固定 100 个 seed 中，规划成功 1 个（seed 52）
 | `place_object_scale` | 规划达标 | 12 / 100 | 原判据 12/100；右臂静止 87/100；六视角质量指标 5/6（独立于规划成功率）；批次 `outputs/left50/centered-v1/place_object_scale`。 |
 | `place_object_stand` | 规划达标 | 68 / 100 | 原判据 68/100；右臂静止 77/100；六视角质量指标 5/6（独立于规划成功率）；批次 `outputs/left50/centered-v1/place_object_stand`。 |
 | `place_phone_stand` | 规划达标 | 79 / 100 | 原判据 74/100；右臂静止 100/100；六视角质量指标 5/6（独立于规划成功率）；批次 `outputs/left50/centered-v1/place_phone_stand`。 |
-| `place_shoe` | 规划未达标 | 1 / 100 | 原判据 0/100；右臂静止 84/100；六视角质量指标 5/6（独立于规划成功率）；批次 `outputs/left50/centered-v1-retry15/place_shoe`。 |
+| `place_shoe` | 规划未达标 | 1 / 100 | 原判据 0/100，右臂静止 84/100；六视角质量指标 5/6（独立指标）；批次 `outputs/left50/centered-v1-retry20/place_shoe`。 |
 | `press_stapler` | 规划达标 | 29 / 100 | 原判据 29/100；右臂静止 30/100；六视角质量指标 5/6（独立于规划成功率）；批次 `outputs/left50/centered-v1-retry16/press_stapler`。 |
 | `put_bottles_dustbin` | 本批受限 | 未测 | 原场景使用地面桶，瓶子末态高度须为 0.2 至 0.7 m，低于桌面。 |
 | `put_object_cabinet` | 规划未达标 | 1 / 100 | 原判据 0/100；右臂静止 92/100；六视角质量指标 5/6（独立于规划成功率）；批次 `outputs/left50/centered-v1-retry17/put_object_cabinet`。 |
@@ -232,3 +232,4 @@ retry19 保持二维码位置范围、随机角度、目标位姿、规划动作
 交叉计数补充：再按 RoboTwin 的 `envs/*.py` 顶层模块核对，54 个模块中排除 3 个框架模块（`_GLOBAL_CONFIGS`、`_base_task`、`model_utils`）及额外的历史单左臂 `click_bell_left` 模块后，得到 50 个原始任务模块。41 个候选入口与这 50 项逐项匹配，差集仍是表中 9 个受限任务。此交叉计数不依赖指令 JSON 中的生成变体命名。
 
 成功判据静态复核：41 个候选实现的 `check_success` 都通过原任务类的继承链委托给原始 RoboTwin 任务方法，或显式调用原任务类的 `check_success(self)`。验收脚本另行计算 `plan_success`、原始 `check_success` 与右臂静止；主成功率只累计 `plan_success`。本次复核没有改动任何判据。
+| `place_shoe` | 1/100 | 0/100；右臂静止 84/100；视角质量 5/6 | `outputs/left50/centered-v1-retry20/place_shoe` |
