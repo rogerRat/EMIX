@@ -93,7 +93,7 @@ centered-v1-retry15 的固定 100 个 seed 中，规划成功 1 个（seed 52）
 | `shake_bottle_horizontally` | 规划达标 | 39 / 100 | 原判据 37/100；右臂静止 58/100；六视角质量指标 5/6（独立于规划成功率）；批次 `outputs/left50/centered-v1/shake_bottle_horizontally`。 |
 | `stack_blocks_three` | 规划达标 | 28 / 100 | 原判据 28/100；右臂静止 100/100；六视角质量指标 5/6（独立于规划成功率）；批次 `outputs/left50/centered-v1/stack_blocks_three`。 |
 | `stack_blocks_two` | 规划达标 | 62 / 100 | 原判据 65/100；右臂静止 100/100；六视角质量指标 5/6（独立于规划成功率）；批次 `outputs/left50/centered-v1/stack_blocks_two`。 |
-| `stack_bowls_three` | 规划未达标 | 0 / 100 | 原判据 0/100；右臂静止 99/100；六视角质量指标 5/6（独立于规划成功率）；批次 `outputs/left50/centered-v1-retry19/stack_bowls_three`。 |
+| `stack_bowls_three` | 规划未达标 | 0 / 100 | 原判据 0/100，右臂静止 100/100；六视角质量指标 5/6（独立指标）；批次 `outputs/left50/centered-v1-retry20/stack_bowls_three`。 |
 | `stack_bowls_two` | 规划达标 | 11 / 100 | 原判据 30/100；右臂静止 58/100；六视角质量指标 5/6（独立于规划成功率）；批次 `outputs/left50/centered-v1/stack_bowls_two`。 |
 | `stamp_seal` | 规划达标 | 49 / 100 | 原判据 48/100；右臂静止 100/100；六视角质量指标 5/6（独立于规划成功率）；批次 `outputs/left50/centered-v1/stamp_seal`。 |
 | `turn_switch` | 规划达标 | 88 / 100 | 原判据 77/100；右臂静止 98/100；六视角质量指标 5/6（独立于规划成功率）；批次 `outputs/left50/centered-v1/turn_switch`。 |
@@ -243,3 +243,4 @@ retry19 保持二维码位置范围、随机角度、目标位姿、规划动作
 对主表当前指向的 41 个完整输出目录核对相机版本时，28 个正面报告标记为 `preset-front-v1`，13 个仍标记为 `raised-front-v1`，因此“文件齐全”不能等同于“机位已验收”。13 项中 10 项保留有 `cen_arm_front_cam-original.png`，另外 3 项没有备份；全部计划用当前原始预设按已记录 seed 重新生成正面图及像素报告。其他五张视角图与规划 seed 结果不需重测。恢复脚本 `scripts/temp/restore_original_front_views.py` 已准备并通过语法检查，尚未运行；等待当前诊断 runner 结束后再执行，避免竞争仿真资源。历史相机调整记录保留在 `docs/logs/20261215-left50-front.md`，本段覆盖其“采用新机位”的当前状态。
 
 上述 28/13 是相机审计时主表对应输出的快照，不代表 runner 后续替换输出后的实时数量；下一次定时检查后，应按当时主表重新核验 `raised-front-v1` 项并只重渲染仍被主表引用的过期正面图。
+| `stack_bowls_three` | 0/100 | 0/100；右臂静止 100/100；视角质量 5/6 | `outputs/left50/centered-v1-retry20/stack_bowls_three` |
