@@ -7,4 +7,5 @@
 - retry16 不改任务动作、布局、源谓词或相机；固定 seed 0–99，规划成功阈值 10/100。
 - 输出：`outputs/left50/centered-v1-retry16/place_object_basket/`。
 - 日志：`logs/left50-place-object-basket-retry16.log`。
-- 状态：pilot 诊断和文档待推送，验收待启动；无 retry16 实测结果。
+- 启动：2026-12-20 13:21:08 CST 在 tmux `left50-basket16` 启动固定 seed 0–99；pilot 已输出 41 项配置及验收参数。
+- 状态：运行中，当前尚无 retry16 实测结果。

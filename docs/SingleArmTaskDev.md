@@ -184,7 +184,7 @@ retry15 固定型号 5 和 retry14 唯一成功 seed 的初始四元数，保持
 
 retry14 与 retry15 均为规划 0/100。retry15 源判据 0/100、右臂静止 93/100、六张视角图齐全、像素质量 5/6。retry15 加回源 `play_once` 的放置失败恢复动作，但仍未产生规划成功。pilot 记录的首次失败分布为 `move_index=2` 放置 62 次、`move_index=1` 抬升 31 次，另有 7 次预抓取空目标异常。
 
-retry16 将 pilot 诊断扩展为记录同一 seed 内所有规划失败事件，包括放置失败后进入的恢复动作；任务行为和布局与 retry15 相同。固定 seed 0–99，用后续失败事件确定恢复路径中断点。原 `check_success`、对象位置范围和六个预设相机不变；规划阈值仍为 10/100。输出 `outputs/left50/centered-v1-retry16/place_object_basket/`，日志 `logs/left50-place-object-basket-retry16.log`。
+retry16 将 pilot 诊断扩展为记录同一 seed 内所有规划失败事件，包括放置失败后进入的恢复动作；任务行为和布局与 retry15 相同。固定 seed 0–99，用后续失败事件确定恢复路径中断点。原 `check_success`、对象位置范围和六个预设相机不变；规划阈值仍为 10/100。retry16 于 2026-12-20 13:21:08 CST 在 tmux `left50-basket16` 启动，当前无新 seed 结果。输出 `outputs/left50/centered-v1-retry16/place_object_basket/`，日志 `logs/left50-place-object-basket-retry16.log`。
 
 | 批次 | 规划成功 | 源判据 | 右臂静止 | 六视角图 | 像素质量 | 输出目录 |
 |---|---:|---:|---:|---:|---:|---|
