@@ -182,12 +182,12 @@ retry15 固定型号 5 和 retry14 唯一成功 seed 的初始四元数，保持
 
 ## place_object_basket 恢复路径
 
-retry14 与 retry15 均为规划 0/100。retry15 源判据 0/100、右臂静止 93/100、六张视角图齐全、像素质量 5/6。retry15 加回源 `play_once` 的放置失败恢复动作，但仍未产生规划成功。pilot 记录的首次失败分布为 `move_index=2` 放置 62 次、`move_index=1` 抬升 31 次，另有 7 次预抓取空目标异常。
+retry14、retry15 和 retry16 均为规划 0/100、源判据 0/100、右臂静止 93/100；各批六张视角图 6/6，像素质量 5/6。retry15/16 保留源恢复动作。retry16 首次失败分布为放置 `move_index=2` 62 次、抬升 `move_index=1` 31 次，另有 7 次预抓取空目标异常；93 个恢复案例随后都在 `move_index=3` 再次失败。
 
-retry16 将 pilot 诊断扩展为记录同一 seed 内所有规划失败事件，包括放置失败后进入的恢复动作；任务行为和布局与 retry15 相同。固定 seed 0–99，用后续失败事件确定恢复路径中断点。原 `check_success`、对象位置范围和六个预设相机不变；规划阈值仍为 10/100。retry16 于 2026-12-20 13:21:08 CST 在 tmux `left50-basket16` 启动，当前无新 seed 结果。输出 `outputs/left50/centered-v1-retry16/place_object_basket/`，日志 `logs/left50-place-object-basket-retry16.log`。
+恢复动作将篮子位置 `place_pose` 直接当成末端位姿。多事件记录显示该恢复末端目标范围为 x [-0.1894, 0.00282]、y [-0.21548, -0.00552]、z [0.99199, 1.04357]。retry17 将恢复阶段两个物体目标都通过 `get_place_pose` 按当前 grasp 变换换算成末端位姿。左臂动作、初始分布、原 `check_success`、机位和阈值不变。实现已推送至 RoboTwin `emix` commit `23bcc54`；待固定 seed 0–99 实测，成功阈值为 10/100。输出 `outputs/left50/centered-v1-retry17/place_object_basket/`，日志 `logs/left50-place-object-basket-retry17.log`。
 
 | 批次 | 规划成功 | 源判据 | 右臂静止 | 六视角图 | 像素质量 | 输出目录 |
 |---|---:|---:|---:|---:|---:|---|
 | retry14 | 0/100 | 0/100 | 93/100 | 6/6 | 5/6 | `outputs/left50/centered-v1-retry14/place_object_basket` |
 | retry15 | 0/100 | 0/100 | 93/100 | 6/6 | 5/6 | `outputs/left50/centered-v1-retry15/place_object_basket` |
-| `place_object_basket` | 0/100 | 0/100；右臂静止 93/100；视角质量 5/6 | `outputs/left50/centered-v1-retry16/place_object_basket` |
+| retry16 | 0/100 | 0/100 | 93/100 | 6/6 | 5/6 | `outputs/left50/centered-v1-retry16/place_object_basket` |
