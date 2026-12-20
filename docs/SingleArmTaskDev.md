@@ -92,3 +92,4 @@ RoboTwin `emix` 分支提交 `3b2ebac` 保留已达标任务代码，移除九�
 | `stack_bowls_three` | 0/100 | 0/100；右臂静止 100/100；视角质量 5/6 | `outputs/left50/centered-v1-retry24/stack_bowls_three` |
 | `put_object_cabinet` | 0/100 | 0/100；右臂静止 0/100；视角质量 5/6 | `outputs/left50/centered-v1-retry24/put_object_cabinet` |
 | `lift_pot` | 20/100 | 0/100；右臂静止 39/100；视角质量 5/6 | `outputs/left50/centered-v1-retry24/lift_pot` |
+| `grab_roller` | 84/100 | 0/100；右臂静止 96/100；视角质量 5/6 | `outputs/left50/centered-v1-retry24/grab_roller` |
