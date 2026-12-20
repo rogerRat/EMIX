@@ -264,3 +264,7 @@ retry19 保持二维码位置范围、随机角度、目标位姿、规划动作
 ## 2026-12-20 23:06:38 CST 旧任务适配器基线复核
 
 RoboTwin 子仓库 `emix` 分支当前提交 `e08ea70`，与50项开发前基线 `4b53363` 对比，`envs/left/cen_arm_top_cam/` 下的42个基线文件没有任何修改或删除；子仓库工作区干净。该检查只证明此任务适配器目录内的基线文件保持原样，不外推到其他共享配置路径。
+
+## 2026-12-20 23:14:25 CST 九项待测实现左臂调用静态审计
+
+静态核对 lift_pot、grab_roller、pick_diverse_bottles、pick_dual_bottles、dump_bin_bigbin、handover_block、handover_mic、put_bottles_dustbin、scan_object 的 left_cen_arm_top_cam 入口及其实现模块。九项操纵调用均显式指定 ArmTag("left")；扫描的 ArmTag、arm_tag、move、actions_by_arm2 和 right_arm 相关路径未发现右臂动作分支。此项为静态代码检查，不等于动态执行验证，也不计入 seed SR。
