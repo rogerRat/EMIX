@@ -728,44 +728,12 @@ and the original `seg_patch` resume state remains intact. At startup,
 
 按用户指示删除 π0.5 全部模型检查点（`v0-pi05-100k` 的 400k、`v0-pi05-paramsearch` 的 10k/20k/30k、`v0-pi05-smoke` 冒烟，以及本次冒烟目录），评估结果与日志全部保留（π0.5 目录下 91 份 metrics.json）；SmolVLA 归档未动。2026-11-15 15:29 CST 在 tmux 会话 `pi05_accum300k` 从 `lerobot/pi05_base` 重新开始，里程碑 100k/200k/300k，每段评估十任务各 100 回合，评估齐备后才清理上一段 checkpoint。结果见 `docs/results/20261115-pi05-accum300k.md`。
 
-## 2026-12-15 单臂任务 / 接触类
+## 2026-12-21 RoboTwin 新40项清理后状态
 
-left50/contact-v1 | 左臂原判据 | 三个试点准备中，暂无结果 | docs/exp/left50/contact-v1/exp.md
+主仓库 `dev/ev-dg`、RoboTwin 子仓库 `emix`。相对开发前基线 `4b53363`，旧十项保持原样。
 
-## 2026-12-15 单臂任务 / 全量桌面规划
+固定 seed 0–99、以 `plan` 为成功字段：27/40 新任务已达标；4项已测未达标（place_shoe 1/100、rotate_qrcode 0/100、stack_bowls_three 0/100、put_object_cabinet 0/100）；9项未测（lift_pot、grab_roller、pick_diverse_bottles、pick_dual_bottles、dump_bin_bigbin、handover_block、handover_mic、put_bottles_dustbin、scan_object）。
 
-left50/centered-v1 | 41 个候选，9 个单列 | 当前口径下 41 项均有 100 seed 与六视角；36/41 项规划成功数达到 10/100，9 项按原判据限制单列 | docs/exp/left50/centered-v1/exp.md
+已核对27项保留结果的完整 `.complete`、`summary.json`、100条 `seeds.jsonl`。保留代码及结果清单见 [SingleArmTaskDev.md](SingleArmTaskDev.md) 和 [RESULTS.md](RESULTS.md)。
 
-left50/centered-v1-retry2 | Hanging Mug | 已完成，0/100未达标；规划 0/100，源判据 0/100，右臂静止 100/100；2026-12-17 21:48:06 CST–2026-12-17 21:49:38 CST | docs/exp/left50/centered-v1-retry2/exp.md
-
-left50/centered-v1-retry3 | Move Stapler Pad | 已完成，0/100未达标；规划 0/100，源判据 0/100，右臂静止 80/100；2026-12-17 21:54:58 CST–2026-12-17 21:56:21 CST | docs/exp/left50/centered-v1-retry3/exp.md
-
-left50/centered-v1-retry4 | Place Fan | 已完成，1/100未达标；规划 1/100，源判据 1/100，右臂静止 64/100；2026-12-17 22:00:49 CST–2026-12-17 22:02:04 CST | docs/exp/left50/centered-v1-retry4/exp.md
-left50/centered-v1-retry5 | Place Object Basket | 已完成，0/100未达标；规划 0/100，源判据 0/100，右臂静止 89/100；2026-12-17 22:06:24 CST–2026-12-17 22:07:44 CST | docs/exp/left50/centered-v1-retry5/exp.md
-left50/centered-v1-retry6 | Place Shoe | 已完成，0/100未达标；规划 0/100，源判据 0/100，右臂静止 70/100；2026-12-17 22:16:49 CST–2026-12-17 22:21:27 CST | docs/exp/left50/centered-v1-retry6/exp.md
-left50/centered-v1-retry7 | Press Stapler | 已完成，4/100未达标；规划 4/100，源判据 4/100，右臂静止 4/100；2026-12-17 22:21:30 CST–2026-12-17 22:25:01 CST | docs/exp/left50/centered-v1-retry7/exp.md
-left50/centered-v1-retry8 | Put Object Cabinet | 已完成，0/100未达标；规划 0/100，源判据 0/100，右臂静止 0/100；2026-12-17 22:25:04 CST–2026-12-17 22:28:42 CST | docs/exp/left50/centered-v1-retry8/exp.md
-left50/centered-v1-retry9 | Rotate QR Code | 已完成，0/100未达标；规划 0/100，源判据 0/100，右臂静止 94/100；2026-12-17 22:28:45 CST–2026-12-17 22:34:09 CST | docs/exp/left50/centered-v1-retry9/exp.md
-left50/centered-v1-retry10 | Stack Bowls Three | 已完成，0/100未达标；规划 0/100，源判据 0/100，右臂静止 100/100；2026-12-17 22:34:12 CST–2026-12-17 22:38:31 CST | docs/exp/left50/centered-v1-retry10/exp.md
-
-
-## 2026-12-20 低成功率任务 planner retry21
-
-left50/diagnostic-retry21 | Place Shoe、Rotate QR Code、Stack Bowls Three、Put Object Cabinet | 修正 launcher Conda 路径后于 2026-12-20 22:53:24 CST 重新提交；固定 seed 0–99、门槛 >=0.1；提交后不轮询，等待完整结果发布 | outputs/left50/centered-v1-retry21/；docs/exp/left50/diagnostic-retry21/results.md
-
-left50/diagnostic-retry22 | 九项未测候选；retry21失败项待追加 | 已准备、未启动；固定 seed 0–99、SR门槛>=0.1；等待 retry21 完整发布并更新任务清单 | outputs/left50/centered-v1-retry22/；docs/exp/left50/diagnostic-retry22/exp.md
-
-## 2026-12-18 九项未达标任务迭代 2
-
-left50/centered-v1-retry11 | Hanging Mug | 已完成，规划 0/100 未达标；源判据 0/100，右臂静止 100/100，视角 6 张/质量 5/6 | outputs/left50/centered-v1-retry11/hanging_mug/；docs/exp/left50/centered-v1-retry11/results.md
-left50/centered-v1-retry12 | Move Stapler Pad | 已完成，规划 0/100 未达标；源判据 0/100，右臂静止 90/100，视角 6 张/质量 5/6 | outputs/left50/centered-v1-retry12/move_stapler_pad/；docs/exp/left50/centered-v1-retry12/results.md
-left50/centered-v1-retry13 | Move Stapler Pad、Place Fan | 已完成，规划分别 0/100、1/100，均未达标；视角均 6 张/质量 5/6 | outputs/left50/centered-v1-retry13/；对应 results.md
-left50/centered-v1-retry14 | Move Stapler Pad、Place Fan、Place Object Basket | 已完成；规划分别 37/100（达标）、1/100、0/100；各任务 6 张视角/质量 5/6 | outputs/left50/centered-v1-retry14/；对应 results.md
-left50/centered-v1-retry15 | Place Fan、Place Object Basket、Place Shoe | 已完成；规划分别 26/100（达标）、0/100、1/100；各任务 6 张视角/质量 5/6 | outputs/left50/centered-v1-retry15/；对应 results.md
-left50/centered-v1-retry16 | Place Object Basket、Press Stapler | 已完成；规划分别 0/100、29/100（达标）；各任务 6 张视角/质量 5/6 | outputs/left50/centered-v1-retry16/；对应 results.md
-left50/centered-v1-retry17 | Place Object Basket、Put Object Cabinet | 已完成；规划分别 0/100、1/100；源判据均 0/100，右臂静止分别 93/100、92/100；均 6 张视角/质量 5/6 | outputs/left50/centered-v1-retry17/；docs/exp/left50/centered-v1-retry17/results.md
-left50/centered-v1-retry18 | Rotate QR Code | 已完成，规划 0/100 未达标；源判据 0/100，右臂静止 100/100，视角 6 张/质量 5/6 | outputs/left50/centered-v1-retry18/rotate_qrcode/；docs/exp/left50/centered-v1-retry18/results.md
-left50/centered-v1-retry19 | Stack Bowls Three | 已完成，规划 0/100 未达标；源判据 0/100，右臂静止 99/100，视角 6 张/质量 5/6 | outputs/left50/centered-v1-retry19/stack_bowls_three/；docs/exp/left50/centered-v1-retry19/results.md
-
-## 2026-12-20 单臂低成功率任务诊断迭代
-left50/diagnostic-retries-19-20 | Basket、Shoe、Cabinet、QR Code、Stack Bowls Three | 已完成：规划分别 10/100、1/100、0/100、0/100、0/100；五项原判据均 0/100；右臂静止分别 67/100、84/100、未测得、100/100、100/100；视角质量均 5/6 | docs/exp/left50/diagnostic-retries-19-20/results.md
+清理后只需继续处理以上13项。失败项恢复到基线代码，未测候选代码已移除；不修改已达标任务和旧十项。retry21 未发布完整四项结果，不计入进度。

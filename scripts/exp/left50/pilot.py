@@ -67,8 +67,6 @@ def main():
     tasks = sorted(p.name.removesuffix("_left_cen_arm_top_cam.py")
                    for p in Path("envs/left/cen_arm_top_cam").glob("*_left_cen_arm_top_cam.py"))
     log("start", f"{CFG} families={len(tasks)} output={OUT}")
-    if len(tasks) != 50:
-        raise ValueError(tasks)
     if RETEST and RETEST not in tasks:
         raise ValueError(RETEST)
     for name in ([RETEST] if RETEST else tasks):
