@@ -110,6 +110,16 @@ def main():
                 layout = getattr(task, "left50_layout", None)
                 if layout is not None:
                     row["layout"] = layout
+                original_grasp_actor = task.grasp_actor
+                def traced_grasp_actor(actor, *args, **kwargs):
+                    try:
+                        return original_grasp_actor(actor, *args, **kwargs)
+                    except AssertionError:
+                        row["planner_failure_actor"] = str(getattr(actor, "name", type(actor).__name__))
+                        arm_tag = kwargs.get("arm_tag", args[0] if args else None)
+                        row["planner_failure_arm"] = str(getattr(arm_tag, "arm", arm_tag))
+                        raise
+                task.grasp_actor = traced_grasp_actor
                 original_move = type(task).move.__get__(task, type(task))
                 move_index = 0
 
@@ -158,6 +168,7 @@ def main():
                 raise
             finally:
                 task.__dict__.pop("move", None)
+                task.__dict__.pop("grasp_actor", None)
                 if hasattr(task, "scene"):
                     task.close_env()
             with results.open("a") as stream:
