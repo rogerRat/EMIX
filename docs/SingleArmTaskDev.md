@@ -56,7 +56,7 @@
 
 | 任务 | 最近完整 plan 成功数 | 最近完整结果 |
 |---|---:|---|
-| `place_shoe` | 1/100 | `outputs/left50/centered-v1-retry20/place_shoe/` |
+| `place_shoe` | 规划未达标 | 0 / 100 | 原判据 0/100，右臂静止 100/100；六视角质量指标 5/6（独立指标）；批次 `outputs/left50/centered-v1-retry24/place_shoe`。 |
 | `rotate_qrcode` | 0/100 | `outputs/left50/centered-v1-retry19/rotate_qrcode/` |
 | `stack_bowls_three` | 0/100 | `outputs/left50/centered-v1-retry20/stack_bowls_three/` |
 | `put_object_cabinet` | 0/100 | `outputs/left50/centered-v1-retry20/put_object_cabinet/` |
@@ -72,3 +72,19 @@
 RoboTwin `emix` 分支提交 `3b2ebac` 保留已达标任务代码，移除九项未测候选代码并恢复四项失败任务实现。实验 runner 不再硬编码任务总数为50。输出目录只保留27项新任务的通过结果；旧十项输出未改。retry21/retry22临时脚本和输出目录已清理。
 
 此前 retry21 没有四项完整结果。远端常用路径中未找到 tmux 可执行文件，因此无法确认或终止原 tmux 会话；其运行状态未知。retry21 结果未计入进度，也未保留。
+
+## 2026-12-21 第一轮剩余13项实现与验收
+
+
+- 本轮批次：`left40-completion/centered-v1-retry24`；状态：tmux 已提交，尚无新 seed 结果。
+- 本轮开始前仍为27项达标、4项已测未达标、9项未测；只有完整批次结果可改变计数。
+- 四项已测失败：`place_shoe` 调整鞋采样到已观察成功邻域并恢复源放置预靠近距离；`rotate_qrcode` 收窄到中心布局并将目标移至 x=0；`stack_bowls_three` 保留单臂中心可达初始化并允许中心 x；`put_object_cabinet` 只采左侧近中心物体，保留左臂开抽屉后回位再取物的顺序。
+- 九项未测：恢复此前仅做过 prepare、没有完整 seed 结果的任务实现；分别为 lift_pot、grab_roller、pick_diverse_bottles、pick_dual_bottles、dump_bin_bigbin、handover_block、handover_mic、put_bottles_dustbin、scan_object。它们均纳入本轮从 seed 0–99 的新验收，旧尝试不作为结果。
+- 测试仅运行上面13项，入口 `scripts/exp/left50/run_remaining13.sh`，tmux 会话 `left40-retry24`，日志 `logs/left40-retry24.log`，结果 `outputs/left50/centered-v1-retry24/`。
+- 完整设计、参数和逐任务流程见 `docs/exp/left40-completion/centered-v1-retry24/exp.md`；本批结果见同目录 `results.md`。
+
+## 重测实测记录
+
+| 任务 | 规划成功 seed | 原判据 / 右臂静止 / 视角质量 | 输出目录 |
+|---|---:|---:|---|
+| `place_shoe` | 0/100 | 0/100；右臂静止 100/100；视角质量 5/6 | `outputs/left50/centered-v1-retry24/place_shoe` |
