@@ -3,7 +3,7 @@
 
 left50/contact-v1 | 单臂接触任务 | 准备中，无指标 | docs/exp/left50/contact-v1/results.md
 
-left50/centered-v1 | 桌面规划 | 按用户口径旧十项默认达标；其余 31 项中 22 项达到 10/100、9 项未达标；总计 32/41 达标；place_object_basket 0/100 | outputs/left50/centered-v1/；docs/exp/left50/centered-v1/results.md
+left50/centered-v1 | 桌面规划 | 当前主表口径：41 项各 100 seed 和六视角，36/41 项规划成功数达到 10/100；9 项原判据限制单列 | outputs/left50/centered-v1/；docs/exp/left50/centered-v1/results.md
 left50/centered-v1-retry2 | Hanging Mug | 已完成，0/100未达标；规划 0/100，源判据 0/100，右臂静止 100/100 | outputs/left50/centered-v1-retry2/hanging_mug/；docs/exp/left50/centered-v1-retry2/results.md
 
 left50/centered-v1-retry3 | Move Stapler Pad | 已完成，0/100未达标；规划 0/100，源判据 0/100，右臂静止 80/100 | outputs/left50/centered-v1-retry3/move_stapler_pad/；docs/exp/left50/centered-v1-retry3/results.md
@@ -18,12 +18,14 @@ left50/centered-v1-retry10 | Stack Bowls Three | 已完成，0/100未达标；�
 
 ## 2026-12-18 九项未达标任务迭代 2
 
-left50/centered-v1-retry11 | Hanging Mug | 已提交 detached 串行队列 2026-12-18 05:12:56 CST；尚无本轮指标 | outputs/left50/centered-v1-retry11/hanging_mug/；docs/exp/left50/centered-v1-retry11/results.md
-left50/centered-v1-retry12 | Move Stapler Pad | 已提交 detached 串行队列 2026-12-18 05:12:56 CST；尚无本轮指标 | outputs/left50/centered-v1-retry12/move_stapler_pad/；docs/exp/left50/centered-v1-retry12/results.md
-left50/centered-v1-retry13 | Place Fan | 已提交 detached 串行队列 2026-12-18 05:12:56 CST；尚无本轮指标 | outputs/left50/centered-v1-retry13/place_fan/；docs/exp/left50/centered-v1-retry13/results.md
-left50/centered-v1-retry14 | Place Object Basket | 已提交 detached 串行队列 2026-12-18 05:12:56 CST；尚无本轮指标 | outputs/left50/centered-v1-retry14/place_object_basket/；docs/exp/left50/centered-v1-retry14/results.md
-left50/centered-v1-retry15 | Place Shoe | 已提交 detached 串行队列 2026-12-18 05:12:56 CST；尚无本轮指标 | outputs/left50/centered-v1-retry15/place_shoe/；docs/exp/left50/centered-v1-retry15/results.md
-left50/centered-v1-retry16 | Press Stapler | 已提交 detached 串行队列 2026-12-18 05:12:56 CST；尚无本轮指标 | outputs/left50/centered-v1-retry16/press_stapler/；docs/exp/left50/centered-v1-retry16/results.md
-left50/centered-v1-retry17 | Put Object Cabinet | 已提交 detached 串行队列 2026-12-18 05:12:56 CST；尚无本轮指标 | outputs/left50/centered-v1-retry17/put_object_cabinet/；docs/exp/left50/centered-v1-retry17/results.md
-left50/centered-v1-retry18 | Rotate QR Code | 已提交 detached 串行队列 2026-12-18 05:12:56 CST；尚无本轮指标 | outputs/left50/centered-v1-retry18/rotate_qrcode/；docs/exp/left50/centered-v1-retry18/results.md
-left50/centered-v1-retry19 | Stack Bowls Three | 已提交 detached 串行队列 2026-12-18 05:12:56 CST；尚无本轮指标 | outputs/left50/centered-v1-retry19/stack_bowls_three/；docs/exp/left50/centered-v1-retry19/results.md
+left50/centered-v1-retry11 | Hanging Mug | 已完成；规划 0/100、源判据 0/100、右臂静止 100/100、视角质量 5/6 | outputs/left50/centered-v1-retry11/hanging_mug/；docs/exp/left50/centered-v1-retry11/results.md
+left50/centered-v1-retry12 | Move Stapler Pad | 已完成；规划 0/100、源判据 0/100、右臂静止 90/100、视角质量 5/6 | outputs/left50/centered-v1-retry12/move_stapler_pad/；docs/exp/left50/centered-v1-retry12/results.md
+left50/centered-v1-retry13 | Move Stapler Pad、Place Fan | 已完成；规划 0/100、1/100，源判据 0/100、1/100，右臂静止 90/100、52/100；视角质量各 5/6 | outputs/left50/centered-v1-retry13/；对应 results.md
+left50/centered-v1-retry14 | Move Stapler Pad、Place Fan、Place Object Basket | 已完成；规划 37/100、1/100、0/100，源判据 37/100、1/100、0/100，右臂静止 90/100、52/100、93/100；视角质量各 5/6 | outputs/left50/centered-v1-retry14/；对应 results.md
+left50/centered-v1-retry15 | Place Fan、Place Object Basket、Place Shoe | 已完成；规划 26/100、0/100、1/100，源判据 19/100、0/100、0/100，右臂静止 86/100、93/100、84/100；视角质量各 5/6 | outputs/left50/centered-v1-retry15/；对应 results.md
+left50/centered-v1-retry16 | Place Object Basket、Press Stapler | 已完成；规划 0/100、29/100，源判据 0/100、29/100，右臂静止 93/100、30/100；视角质量各 5/6 | outputs/left50/centered-v1-retry16/；对应 results.md
+left50/centered-v1-retry17 | Place Object Basket、Put Object Cabinet | 已完成；规划 0/100、1/100，源判据均 0/100，右臂静止 93/100、92/100；视角质量各 5/6 | outputs/left50/centered-v1-retry17/；docs/exp/left50/centered-v1-retry17/results.md
+left50/centered-v1-retry18 | Rotate QR Code | 已完成；规划 0/100、源判据 0/100、右臂静止 100/100、视角质量 5/6 | outputs/left50/centered-v1-retry18/rotate_qrcode/；docs/exp/left50/centered-v1-retry18/results.md
+left50/centered-v1-retry19 | Stack Bowls Three | 已完成；规划 0/100、源判据 0/100、右臂静止 99/100、视角质量 5/6 | outputs/left50/centered-v1-retry19/stack_bowls_three/；docs/exp/left50/centered-v1-retry19/results.md
+
+left50/diagnostic-retries-19-20 | Basket、Shoe、Cabinet、QR Code、Stack Bowls Three | 待启动，无本批结果 | outputs/left50/centered-v1-retry20/ 与 outputs/left50/centered-v1-retry19/rotate_qrcode/；docs/exp/left50/diagnostic-retries-19-20/results.md

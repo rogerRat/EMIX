@@ -24,6 +24,7 @@ export VK_ICD_FILENAMES=/etc/vulkan/icd.d/nvidia_icd.json
 export PYTHONPATH="$ROOT/third_party/RoboTwin:$PYTHONPATH"
 
 log start "serial diagnostic batch; no camera poses or source predicates changed"
+run_task place_object_basket 20
 run_task place_shoe 20
 run_task put_object_cabinet 20
 run_task rotate_qrcode 19
