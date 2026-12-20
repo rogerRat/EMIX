@@ -260,3 +260,7 @@ retry19 保持二维码位置范围、随机角度、目标位姿、规划动作
 ## 2026-12-20 两项流程改动的用户确认
 
 用户已阅读并批准 place_object_basket 与 put_object_cabinet 的单臂改造，要求所有涉及右臂回退或按物体位置选择左右臂的路径统一使用左臂。静态核对当前实际 left-oppo-cam 入口：两项入口分别继承 PlaceObjectBasketCenteredLeft 与 PutObjectCabinetCenteredLeft。篮子任务的 arm_tag 在初始化中固定为 left，主放置与回退路径均复用该值；柜子任务在完整 play_once 中固定 ArmTag('left')，开抽屉和放物体均用左臂。物体位于左/右侧的采样只决定物体初始化位置，不切换机械臂。未发现右臂回退或按位置选择左右臂的执行分支，因此无需新增代码修改。RoboTwin 原始双臂任务定义保持原样，单臂运行入口使用上述 left-only 覆盖实现。
+
+## 2026-12-20 23:06:38 CST 旧任务适配器基线复核
+
+RoboTwin 子仓库 `emix` 分支当前提交 `e08ea70`，与50项开发前基线 `4b53363` 对比，`envs/left/cen_arm_top_cam/` 下的42个基线文件没有任何修改或删除；子仓库工作区干净。该检查只证明此任务适配器目录内的基线文件保持原样，不外推到其他共享配置路径。
