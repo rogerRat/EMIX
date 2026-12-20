@@ -5,8 +5,8 @@
 - 批次代号：left50/diagnostic-retry21。
 - 问题：三个根据 retry19/20 首败动作调整的左臂专家是否达到 10/100 规划成功门槛；柜子任务的失败抓取对象是什么。
 - 测试内容：Place Shoe、Rotate QR Code、Stack Bowls Three、Put Object Cabinet；固定 seed 0–99。
-- 状态：2026-12-20 已在 BAAI-desktop detached tmux session emix-left50-retry21 启动，四项依序运行。
-- 创建时间：2026-12-20；实际启动时间以 logs/left50-diagnostic-retry21.log 首行记录为准。
+- 状态：2026-12-20 21:55 CST 在 BAAI-desktop detached tmux session emix-left50-retry21 重新启动，四项依序运行。此前登记的启动未产生对应会话、日志或四项输出，按未实际启动处理；详见 docs/logs/20261220-left50-retry21-relaunch.md。
+- 创建时间：2026-12-20；本次实际启动时间 2026-12-20 21:55 CST；日志由 scripts/temp/run_left50_retry21.sh 写入 logs/left50-diagnostic-retry21.log。
 - 固定目标：每项规划成功至少 10/100。每项原始 check_success、右臂静止和六视角像素质量独立记录。规划成功率只由全知仿真规划结果计算，与相机遮挡无关。六个预设相机位姿保持原样。
 
 ## 环境与方法
