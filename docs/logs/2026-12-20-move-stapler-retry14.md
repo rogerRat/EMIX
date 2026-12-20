@@ -7,4 +7,5 @@
 - 验收：规划成功阈值 10/100；源谓词、右臂静止、视角图数量和像素质量分别报告，不混入主指标。
 - 输出：`outputs/left50/centered-v1-retry14/move_stapler_pad/`。
 - 日志：`logs/left50-move-stapler-retry14.log`。
-- 状态：实现已推送，验收待启动；无 retry14 实测结果。
+- 启动：2026-12-20 09:25:43 CST，在 tmux `left50-stapler14` 启动固定 seed 0–99。pilot 输出 41 项任务配置及验收参数；启动时无 seed 实测结果。
+- 状态：运行中。
