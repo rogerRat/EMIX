@@ -192,3 +192,10 @@ retry14、retry15 和 retry16 均为规划 0/100、源判据 0/100、右臂静�
 | retry15 | 0/100 | 0/100 | 93/100 | 6/6 | 5/6 | `outputs/left50/centered-v1-retry15/place_object_basket` |
 | retry16 | 0/100 | 0/100 | 93/100 | 6/6 | 5/6 | `outputs/left50/centered-v1-retry16/place_object_basket` |
 | `place_object_basket` | 0/100 | 0/100；右臂静止 93/100；视角质量 5/6 | `outputs/left50/centered-v1-retry17/place_object_basket` |
+
+
+## rotate_qrcode 失败布局诊断
+
+`centered-v1-retry18/rotate_qrcode` 的规划和源判据均为 0/100，右臂静止 100/100；六个视角图已生成，像素质量 5/6。该历史批次没有首败动作和物体模型/姿态元数据，不能从其 0/100 结果区分抓取、搬运和放置失败。
+
+retry19 保持二维码位置范围、随机角度、目标位姿、规划动作、原 `check_success` 与六个相机不变，只将 model id、二维码初始位置/四元数和 target pose 写入 seed JSONL，由 pilot 同时记录首败动作。固定 seed 0–99，规划成功阈值仍为 10/100；输出 `outputs/left50/centered-v1-retry19/rotate_qrcode/`，日志 `logs/left50-rotate-qrcode-retry19.log`。诊断实现已推送，retry19 尚未启动且无新测量结果。
