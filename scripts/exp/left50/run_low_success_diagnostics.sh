@@ -1,8 +1,15 @@
 #!/usr/bin/env bash
-set -euo pipefail
+set -eo pipefail
 
 ROOT=/home/user/Projects/EMIX
 cd "$ROOT"
+
+TMUX_LIB="$ROOT/scripts/temp/runtime/usr/lib/x86_64-linux-gnu"
+if [ -n "$LD_LIBRARY_PATH" ]; then
+    export LD_LIBRARY_PATH="$TMUX_LIB:$LD_LIBRARY_PATH"
+else
+    export LD_LIBRARY_PATH="$TMUX_LIB"
+fi
 
 log() {
     printf '%s-[run_low_success_diagnostics]-[%s]-[%s]\n' "$(date '+%Y-%m-%d %H:%M:%S')" "$1" "$2"
