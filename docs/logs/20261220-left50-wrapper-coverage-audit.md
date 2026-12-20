@@ -9,3 +9,4 @@
 - 受限清单：`dump_bin_bigbin`、`grab_roller`、`handover_block`、`handover_mic`、`lift_pot`、`pick_diverse_bottles`、`pick_dual_bottles`、`put_bottles_dustbin`、`scan_object`；与 `docs/SingleArmTaskDev.md` 表格一致。
 - 本次只做只读静态核验并补充文档，没有启动或查询 seed 进程，未改任务实现、成功谓词或相机位姿。静态覆盖不能替代每项 100-seed 与画面验收。
 - 远端命令：Python 3 统计各相机目录任务包装器集合与配置文件；读取 `description/task_instruction` 名称集合并与候选实现对照；检查分支与工作树状态。
+- 独立任务数交叉核验：RoboTwin 顶层 `envs/*.py` 共 54 个模块；剔除 `_GLOBAL_CONFIGS`、`_base_task`、`model_utils` 三个框架模块及另存的 `click_bell_left` 单左臂实验模块后，得到 50 个原始任务模块。41 个候选名与其完全匹配，差集为同一组 9 项。

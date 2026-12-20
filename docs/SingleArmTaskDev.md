@@ -228,3 +228,5 @@ retry19 保持二维码位置范围、随机角度、目标位姿、规划动作
 41 个原始任务名与左臂 `cen_arm_top_cam` 任务入口逐项一致；与其余五个视角目录的任务名集合也一致。六个目录各有 41 个任务入口，缺失入口数为 0。`task_config/left/<camera>/` 中与这些任务及视角对应的配置缺失数为 0。与原始 50 项相比，未列入候选实现的 9 项是 `dump_bin_bigbin`、`grab_roller`、`handover_block`、`handover_mic`、`lift_pot`、`pick_diverse_bottles`、`pick_dual_bottles`、`put_bottles_dustbin`、`scan_object`，与本表受限任务一致。
 
 本次是入口、任务名和配置的静态覆盖核对，不代表 seed 成功率或像素质量验收；既有及进行中的实测结果仍按各自 100-seed 输出记录。
+
+交叉计数补充：再按 RoboTwin 的 `envs/*.py` 顶层模块核对，54 个模块中排除 3 个框架模块（`_GLOBAL_CONFIGS`、`_base_task`、`model_utils`）及额外的历史单左臂 `click_bell_left` 模块后，得到 50 个原始任务模块。41 个候选入口与这 50 项逐项匹配，差集仍是表中 9 个受限任务。此交叉计数不依赖指令 JSON 中的生成变体命名。
