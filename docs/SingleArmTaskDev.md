@@ -62,7 +62,7 @@
 | `place_shoe` | 规划未达标 | 1 / 100 | 原判据 1/100，右臂静止 100/100；六视角质量指标 5/6（独立指标）；批次 `outputs/left50/centered-v1-retry27/place_shoe`。 |
 | `rotate_qrcode` | 规划未达标 | 0 / 100 | 原判据 0/100，右臂静止 100/100；六视角质量指标 5/6（独立指标）；批次 `outputs/left50/centered-v1-retry27/rotate_qrcode`。 |
 | `stack_bowls_three` | 规划未达标 | 0 / 100 | 原判据 0/100，右臂静止 100/100；六视角质量指标 5/6（独立指标）；批次 `outputs/left50/centered-v1-retry27/stack_bowls_three`。 |
-| `put_object_cabinet` | 规划未达标 | 0 / 100 | 原判据 0/100，右臂静止 0/100；六视角质量指标 5/6（独立指标）；批次 `outputs/left50/centered-v1-retry26/put_object_cabinet`。 |
+| `put_object_cabinet` | 规划未达标 | 0 / 100 | 原判据 0/100，右臂静止 0/100；六视角质量指标 5/6（独立指标）；批次 `outputs/left50/centered-v1-retry27/put_object_cabinet`。 |
 | `pick_diverse_bottles` | 规划未达标 | 0 / 100 | 原判据 0/100，右臂静止 40/100；六视角质量指标 5/6（独立指标）；批次 `outputs/left50/centered-v1-retry26/pick_diverse_bottles`。 |
 | `pick_dual_bottles` | 规划未达标 | 0 / 100 | 原判据 0/100，右臂静止 100/100；六视角质量指标 5/6（独立指标）；批次 `outputs/left50/centered-v1-retry26/pick_dual_bottles`。 |
 | `dump_bin_bigbin` | 0/100 | `outputs/left50/centered-v1-retry24/dump_bin_bigbin/` |
@@ -131,3 +131,4 @@ RoboTwin `emix` 分支提交 `3b2ebac` 保留已达标任务代码，移除九�
 | `place_shoe` | 1/100 | 1/100；右臂静止 100/100；视角质量 5/6 | `outputs/left50/centered-v1-retry27/place_shoe` |
 | `rotate_qrcode` | 0/100 | 0/100；右臂静止 100/100；视角质量 5/6 | `outputs/left50/centered-v1-retry27/rotate_qrcode` |
 | `stack_bowls_three` | 0/100 | 0/100；右臂静止 100/100；视角质量 5/6 | `outputs/left50/centered-v1-retry27/stack_bowls_three` |
+| `put_object_cabinet` | 0/100 | 0/100；右臂静止 0/100；视角质量 5/6 | `outputs/left50/centered-v1-retry27/put_object_cabinet` |
