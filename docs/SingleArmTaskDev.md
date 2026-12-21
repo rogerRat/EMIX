@@ -60,7 +60,7 @@
 | 任务 | plan成功 | 最近有效完整结果 |
 |---|---:|---|
 | `place_shoe` | 规划未达标 | 0 / 100 | 原判据 0/100，右臂静止 100/100；六视角质量指标 5/6（独立指标）；批次 `outputs/left50/centered-v1-retry26/place_shoe`。 |
-| `rotate_qrcode` | 0/100 | `outputs/left50/centered-v1-retry24/rotate_qrcode/` |
+| `rotate_qrcode` | 规划未达标 | 0 / 100 | 原判据 0/100，右臂静止 100/100；六视角质量指标 5/6（独立指标）；批次 `outputs/left50/centered-v1-retry26/rotate_qrcode`。 |
 | `stack_bowls_three` | 0/100 | `outputs/left50/centered-v1-retry24/stack_bowls_three/` |
 | `put_object_cabinet` | 0/100 | `outputs/left50/centered-v1-retry24/put_object_cabinet/` |
 | `pick_diverse_bottles` | 1/100 | `outputs/left50/centered-v1-retry24/pick_diverse_bottles/` |
@@ -111,3 +111,4 @@ RoboTwin `emix` 分支提交 `3b2ebac` 保留已达标任务代码，移除九�
 | `scan_object` | 0/100 | 0/100；右臂静止 97/100；视角质量 5/6 | `outputs/left50/centered-v1-retry24/scan_object` |
 | `put_bottles_dustbin` | 54/100 | 45/100；右臂静止 83/100；视角质量 5/6 | `outputs/left50/centered-v1-retry25/put_bottles_dustbin` |
 | `place_shoe` | 0/100 | 0/100；右臂静止 100/100；视角质量 5/6 | `outputs/left50/centered-v1-retry26/place_shoe` |
+| `rotate_qrcode` | 0/100 | 0/100；右臂静止 100/100；视角质量 5/6 | `outputs/left50/centered-v1-retry26/rotate_qrcode` |
