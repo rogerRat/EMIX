@@ -61,7 +61,7 @@
 |---|---:|---|
 | `place_shoe` | 规划未达标 | 0 / 100 | 原判据 0/100，右臂静止 100/100；六视角质量指标 5/6（独立指标）；批次 `outputs/left50/centered-v1-retry28/place_shoe`。 |
 | `rotate_qrcode` | 规划未达标 | 0 / 100 | 原判据 0/100，右臂静止 100/100；六视角质量指标 5/6（独立指标）；批次 `outputs/left50/centered-v1-retry28/rotate_qrcode`。 |
-| `stack_bowls_three` | 0/100 | `outputs/left50/centered-v1-retry27/stack_bowls_three/` |
+| `stack_bowls_three` | 规划未达标 | 0 / 100 | 原判据 0/100，右臂静止 100/100；六视角质量指标 5/6（独立指标）；批次 `outputs/left50/centered-v1-retry28/stack_bowls_three`。 |
 | `put_object_cabinet` | 0/100 | `outputs/left50/centered-v1-retry27/put_object_cabinet/` |
 | `pick_diverse_bottles` | 0/100 | `outputs/left50/centered-v1-retry27/pick_diverse_bottles/` |
 | `pick_dual_bottles` | 0/100 | `outputs/left50/centered-v1-retry27/pick_dual_bottles/` |
@@ -145,3 +145,4 @@ RoboTwin `emix` 分支提交 `3b2ebac` 保留已达标任务代码，移除九�
 - dump_bin_bigbin 22/100已达标，不在retry28重测或改动。
 | `place_shoe` | 0/100 | 0/100；右臂静止 100/100；视角质量 5/6 | `outputs/left50/centered-v1-retry28/place_shoe` |
 | `rotate_qrcode` | 0/100 | 0/100；右臂静止 100/100；视角质量 5/6 | `outputs/left50/centered-v1-retry28/rotate_qrcode` |
+| `stack_bowls_three` | 0/100 | 0/100；右臂静止 100/100；视角质量 5/6 | `outputs/left50/centered-v1-retry28/stack_bowls_three` |
