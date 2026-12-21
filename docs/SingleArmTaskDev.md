@@ -83,3 +83,4 @@ RoboTwin `emix` 分支提交 `3b2ebac` 保留已达标任务代码，移除九�
 | `handover_block` | 80/100 | 80/100；右臂静止 100/100；视角质量 5/6 | `outputs/left50/centered-v1-retry24/handover_block` |
 | `handover_mic` | 0/100 | 0/100；右臂静止 100/100；视角质量 5/6 | `outputs/left50/centered-v1-retry24/handover_mic` |
 | `put_bottles_dustbin` | 0/100 | 0/100；右臂静止 0/100；视角质量 5/6 | `outputs/left50/centered-v1-retry24/put_bottles_dustbin` |
+| `scan_object` | 0/100 | 0/100；右臂静止 97/100；视角质量 5/6 | `outputs/left50/centered-v1-retry24/scan_object` |
