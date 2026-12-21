@@ -1,6 +1,6 @@
 # RoboTwin 新40项清理后状态
 
-更新时间：2026-12-21 13:06:07 CST
+更新时间：2026-12-21 15:38:41 CST
 
 ## 保留口径
 
@@ -14,9 +14,9 @@
 
 ## 新40项进度
 
-- 已达标并保留代码与完整结果：30/40。
+- 已达标并保留代码与完整结果：31/40。
 - 已测未达标：9/40。
-- 待有效重测：1/40。
+- 待测：0/40。
 
 ## 已达标任务
 
@@ -55,25 +55,44 @@
 
 以上每项均核对了 `.complete`、`summary.json` 和完整的 100 条 seed 0–99；成功数来自 `plan` 字段。
 
+## 未达标任务（9项）
+
+| 任务 | plan成功 | 最近有效完整结果 |
+|---|---:|---|
+| `place_shoe` | 规划未达标 | 0 / 100 | 原判据 0/100，右臂静止 100/100；六视角质量指标 5/6（独立指标）；批次 `outputs/left50/centered-v1-retry26/place_shoe`。 |
+| `rotate_qrcode` | 0/100 | `outputs/left50/centered-v1-retry24/rotate_qrcode/` |
+| `stack_bowls_three` | 0/100 | `outputs/left50/centered-v1-retry24/stack_bowls_three/` |
+| `put_object_cabinet` | 0/100 | `outputs/left50/centered-v1-retry24/put_object_cabinet/` |
+| `pick_diverse_bottles` | 1/100 | `outputs/left50/centered-v1-retry24/pick_diverse_bottles/` |
+| `pick_dual_bottles` | 0/100 | `outputs/left50/centered-v1-retry24/pick_dual_bottles/` |
+| `dump_bin_bigbin` | 0/100 | `outputs/left50/centered-v1-retry24/dump_bin_bigbin/` |
+| `handover_mic` | 0/100 | `outputs/left50/centered-v1-retry24/handover_mic/` |
+| `scan_object` | 0/100 | `outputs/left50/centered-v1-retry24/scan_object/` |
+
+## 待测（0项）
+
+无。
+
 ## 2026-12-21 第一轮剩余13项实现与验收
 
 - 完整代号：`left40-completion/centered-v1-retry24`；远端 tmux session `left40-retry24`；结果目录 `outputs/left50/centered-v1-retry24/`。
 - 起始状态为27项达标、4项已测失败、9项未测。已完成并验证100条seed 0–99及 `.complete` 的8项中，`lift_pot` 20/100、`grab_roller` 84/100达标；`place_shoe` 0/100、`rotate_qrcode` 0/100、`stack_bowls_three` 0/100、`put_object_cabinet` 0/100、`pick_diverse_bottles` 1/100、`pick_dual_bottles` 0/100未达标。
-- 当前计数：30/40达标，9/40有效已测未达标，1/40待有效重测。只读完整标记下的结果；dump_bin_bigbin失败批次无任务级 `.complete`，不计入未达标或达标。
+- 当前计数：31/40达标，9/40有效已测未达标，0/40待测。只读完整标记下的结果；dump_bin_bigbin失败批次无任务级 `.complete`，不计入未达标或达标。
 - 失败阶段诊断：place_shoe、rotate_qrcode、stack_bowls_three及pick_diverse_bottles/pick_dual_bottles主要在放置动作规划失败；put_object_cabinet的100条均在柜体 articulation grasp 规划阶段失败。
 - 首轮 dump_bin_bigbin 的100条初始化拒绝记录保留于 `outputs/left50/centered-v1-retry24-invalidlayout/dump_bin_bigbin/`，不计入结果。修复 `011_dustbin` 桌外目标检查及同 seed 视角重放后，dump_bin_bigbin 获得完整100条结果但 plan 为0/100，计为未达标。
-- retry24中12项有效完整结果为3项达标、9项未达标。`lift_pot` 20/100、`grab_roller` 84/100、`handover_block` 80/100达标；其他7项均未达标。
+- retry24中12项有效完整结果为3项达标、9项未达标；retry25中 `put_bottles_dustbin` 为54/100并达标。当前总计31项达标、9项未达标、0项待测。`lift_pot` 20/100、`grab_roller` 84/100、`handover_block` 80/100达标；其他7项均未达标。
 - `handover_mic` 现已完成100条，`plan` 为0/100，计为未达标。
-- `put_bottles_dustbin` 完成seed循环后，在视角发布重建中因固定地面 `011_dustbin` 被桌面边界校验拒绝，缺少任务 `.complete`，暂不计入完整结果。已将该固定目标加入该任务的显式桌面边界豁免。
-- 本轮在 tmux `left40-retry24-resume3` 按原输出目录续跑，已完成11项跳过；先从已记录的 put_bottles_dustbin seed 完成发布，再运行 `scan_object`。
-- 本批尚待有效重测：`put_bottles_dustbin`。
+- retry24中 `put_bottles_dustbin` 100条均为 `Outside table: 011_dustbin` 初始化拒绝，未进入规划器；该旧记录不计为有效失败。
+- retry25对固定地面 `011_dustbin` 增加桌外边界豁免并从seed0完整重测，得到54/100。
+- retry26针对8项失败任务调整布局和动作参数：鞋目标块向中心移动、二维码与三碗目标前移、柜门指定把手contact point、双瓶目标前移、麦克风交接点前移、scanner/茶盒改窄区固定布局。
 - 逐任务代码流程和参数见 `docs/exp/left40-completion/centered-v1-retry24/exp.md`；本批实际结果见同目录 `results.md`。
 ## 当前运行批次
 
 | 批次代号 | 任务 | 状态 | 实际结果 | 结果路径 |
 |---|---|---|---|---|
-| `left40-completion/centered-v1-retry24` | 原剩余13项 | 结束；1项初始化记录无效 | 12项有效完整：3项达标、9项未达标 | `outputs/left50/centered-v1-retry24/` |
-| `left40-completion/centered-v1-retry25` | `put_bottles_dustbin`复测 | tmux运行中 | seed 0–99从头重跑 | `outputs/left50/centered-v1-retry25/` |
+| `left40-completion/centered-v1-retry24` | 原剩余13项 | 结束；1项旧初始化记录无效 | 12项有效完整：3项达标、9项未达标 | `outputs/left50/centered-v1-retry24/` |
+| `left40-completion/centered-v1-retry25` | `put_bottles_dustbin`复测 | 已完成 | 54/100，达标 | `outputs/left50/centered-v1-retry25/` |
+| `left40-completion/centered-v1-retry26` | 8项失败任务重测 | tmux运行中 | 等待完整结果 | `outputs/left50/centered-v1-retry26/` |
 
 ## 清理记录
 
@@ -89,6 +108,6 @@ RoboTwin `emix` 分支提交 `3b2ebac` 保留已达标任务代码，移除九�
 | `dump_bin_bigbin` | 0/100 | 0/100；右臂静止 29/100；视角质量 5/6 | `outputs/left50/centered-v1-retry24/dump_bin_bigbin` |
 | `handover_block` | 80/100 | 80/100；右臂静止 100/100；视角质量 5/6 | `outputs/left50/centered-v1-retry24/handover_block` |
 | `handover_mic` | 0/100 | 0/100；右臂静止 100/100；视角质量 5/6 | `outputs/left50/centered-v1-retry24/handover_mic` |
-| `put_bottles_dustbin` | 规划达标 | 54 / 100 | 原判据 45/100，右臂静止 83/100；六视角质量指标 5/6（独立指标）；批次 `outputs/left50/centered-v1-retry25/put_bottles_dustbin`。 |
 | `scan_object` | 0/100 | 0/100；右臂静止 97/100；视角质量 5/6 | `outputs/left50/centered-v1-retry24/scan_object` |
 | `put_bottles_dustbin` | 54/100 | 45/100；右臂静止 83/100；视角质量 5/6 | `outputs/left50/centered-v1-retry25/put_bottles_dustbin` |
+| `place_shoe` | 0/100 | 0/100；右臂静止 100/100；视角质量 5/6 | `outputs/left50/centered-v1-retry26/place_shoe` |
