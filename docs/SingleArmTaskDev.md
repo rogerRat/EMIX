@@ -60,7 +60,7 @@
 | 任务 | plan成功 | 最近有效完整结果 |
 |---|---:|---|
 | `place_shoe` | 规划未达标 | 1 / 100 | 原判据 1/100，右臂静止 100/100；六视角质量指标 5/6（独立指标）；批次 `outputs/left50/centered-v1-retry27/place_shoe`。 |
-| `rotate_qrcode` | 规划未达标 | 0 / 100 | 原判据 0/100，右臂静止 100/100；六视角质量指标 5/6（独立指标）；批次 `outputs/left50/centered-v1-retry26/rotate_qrcode`。 |
+| `rotate_qrcode` | 规划未达标 | 0 / 100 | 原判据 0/100，右臂静止 100/100；六视角质量指标 5/6（独立指标）；批次 `outputs/left50/centered-v1-retry27/rotate_qrcode`。 |
 | `stack_bowls_three` | 规划未达标 | 0 / 100 | 原判据 0/100，右臂静止 100/100；六视角质量指标 5/6（独立指标）；批次 `outputs/left50/centered-v1-retry26/stack_bowls_three`。 |
 | `put_object_cabinet` | 规划未达标 | 0 / 100 | 原判据 0/100，右臂静止 0/100；六视角质量指标 5/6（独立指标）；批次 `outputs/left50/centered-v1-retry26/put_object_cabinet`。 |
 | `pick_diverse_bottles` | 规划未达标 | 0 / 100 | 原判据 0/100，右臂静止 40/100；六视角质量指标 5/6（独立指标）；批次 `outputs/left50/centered-v1-retry26/pick_diverse_bottles`。 |
@@ -129,3 +129,4 @@ RoboTwin `emix` 分支提交 `3b2ebac` 保留已达标任务代码，移除九�
 - 同轮将鞋、二维码、碗、柜门、双瓶、麦克风和scan_object布局移入左臂近中心区域。diverse瓶固定采用两种已稳定瓶型13/16。dump_bin_bigbin将五个垃圾球分散放入桶内，改为围绕当前末端位姿小幅摇桶，替换原固定x=-0.45m路径。
 - retry27计划在tmux运行九项固定seed 0–99；输出路径 `outputs/left50/centered-v1-retry27/`。结果尚未产生。
 | `place_shoe` | 1/100 | 1/100；右臂静止 100/100；视角质量 5/6 | `outputs/left50/centered-v1-retry27/place_shoe` |
+| `rotate_qrcode` | 0/100 | 0/100；右臂静止 100/100；视角质量 5/6 | `outputs/left50/centered-v1-retry27/rotate_qrcode` |
