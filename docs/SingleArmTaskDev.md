@@ -1,6 +1,6 @@
 # RoboTwin 新40项清理后状态
 
-更新时间：2026-12-21 10:56:32 CST
+更新时间：2026-12-21 11:17:02 CST
 
 ## 保留口径
 
@@ -15,8 +15,8 @@
 ## 新40项进度
 
 - 已达标并保留代码与完整结果：30/40。
-- 已测未达标：7/40。
-- 未测：3/40。
+- 已测未达标：8/40。
+- 待完整验收：2/40。
 
 ## 已达标任务
 
@@ -49,7 +49,6 @@
 | `stack_blocks_three` | 28/100 | `outputs/left50/centered-v1/stack_blocks_three/` |
 | `stamp_seal` | 49/100 | `outputs/left50/centered-v1/stamp_seal/` |
 | `turn_switch` | 88/100 | `outputs/left50/centered-v1/turn_switch/` |
-
 | `lift_pot` | 20/100 | `outputs/left50/centered-v1-retry24/lift_pot/` |
 | `grab_roller` | 84/100 | `outputs/left50/centered-v1-retry24/grab_roller/` |
 | `handover_block` | 80/100 | `outputs/left50/centered-v1-retry24/handover_block/` |
@@ -60,12 +59,14 @@
 
 - 完整代号：`left40-completion/centered-v1-retry24`；远端 tmux session `left40-retry24`；结果目录 `outputs/left50/centered-v1-retry24/`。
 - 起始状态为27项达标、4项已测失败、9项未测。已完成并验证100条seed 0–99及 `.complete` 的8项中，`lift_pot` 20/100、`grab_roller` 84/100达标；`place_shoe` 0/100、`rotate_qrcode` 0/100、`stack_bowls_three` 0/100、`put_object_cabinet` 0/100、`pick_diverse_bottles` 1/100、`pick_dual_bottles` 0/100未达标。
-- 当前计数：29/40达标，6/40已测未达标，5/40未测。只读完整标记下的结果；dump_bin_bigbin失败批次无任务级 `.complete`，不计入未达标或达标。
+- 当前计数：30/40达标，8/40已测未达标，2/40待完整验收。只读完整标记下的结果；dump_bin_bigbin失败批次无任务级 `.complete`，不计入未达标或达标。
 - 失败阶段诊断：place_shoe、rotate_qrcode、stack_bowls_three及pick_diverse_bottles/pick_dual_bottles主要在放置动作规划失败；put_object_cabinet的100条均在柜体 articulation grasp 规划阶段失败。
 - 首轮 dump_bin_bigbin 的100条初始化拒绝记录保留于 `outputs/left50/centered-v1-retry24-invalidlayout/dump_bin_bigbin/`，不计入结果。修复 `011_dustbin` 桌外目标检查及同 seed 视角重放后，dump_bin_bigbin 获得完整100条结果但 plan 为0/100，计为未达标。
-- 当前10项完整结果中3项达标、7项未达标：`lift_pot` 20/100、`grab_roller` 84/100、`handover_block` 80/100达标；其他7项均未达标。
-- runner 在 handover_mic 的源任务辅助判据处因缺少手臂标签中断；单臂实现已补充左抓取臂/右交接臂诊断标签，已在 tmux `left40-retry24-resume2` 原输出目录续跑，已完成10项跳过。
-- 本批尚待完整验收：`handover_mic`、`put_bottles_dustbin`、`scan_object`。
+- 当前11项完整结果中3项达标、8项未达标：`lift_pot` 20/100、`grab_roller` 84/100、`handover_block` 80/100达标；其他7项均未达标。
+- `handover_mic` 现已完成100条，`plan` 为0/100，计为未达标。
+- `put_bottles_dustbin` 完成seed循环后，在视角发布重建中因固定地面 `011_dustbin` 被桌面边界校验拒绝，缺少任务 `.complete`，暂不计入完整结果。已将该固定目标加入该任务的显式桌面边界豁免。
+- 本轮在 tmux `left40-retry24-resume3` 按原输出目录续跑，已完成11项跳过；先从已记录的 put_bottles_dustbin seed 完成发布，再运行 `scan_object`。
+- 本批尚待完整验收：`put_bottles_dustbin`、`scan_object`。
 - 逐任务代码流程和参数见 `docs/exp/left40-completion/centered-v1-retry24/exp.md`；本批实际结果见同目录 `results.md`。
 ## 清理记录
 
@@ -81,3 +82,4 @@ RoboTwin `emix` 分支提交 `3b2ebac` 保留已达标任务代码，移除九�
 | `dump_bin_bigbin` | 0/100 | 0/100；右臂静止 29/100；视角质量 5/6 | `outputs/left50/centered-v1-retry24/dump_bin_bigbin` |
 | `handover_block` | 80/100 | 80/100；右臂静止 100/100；视角质量 5/6 | `outputs/left50/centered-v1-retry24/handover_block` |
 | `handover_mic` | 0/100 | 0/100；右臂静止 100/100；视角质量 5/6 | `outputs/left50/centered-v1-retry24/handover_mic` |
+| `put_bottles_dustbin` | 0/100 | 0/100；右臂静止 0/100；视角质量 5/6 | `outputs/left50/centered-v1-retry24/put_bottles_dustbin` |
