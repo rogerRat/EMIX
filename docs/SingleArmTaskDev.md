@@ -66,7 +66,7 @@
 | `pick_diverse_bottles` | 规划未达标 | 0 / 100 | 原判据 0/100，右臂静止 100/100；六视角质量指标 5/6（独立指标）；批次 `outputs/left50/centered-v1-retry28/pick_diverse_bottles`。 |
 | `pick_dual_bottles` | 规划未达标 | 0 / 100 | 原判据 0/100，右臂静止 100/100；六视角质量指标 5/6（独立指标）；批次 `outputs/left50/centered-v1-retry28/pick_dual_bottles`。 |
 | `handover_mic` | 规划未达标 | 1 / 100 | 原判据 0/100，右臂静止 95/100；六视角质量指标 5/6（独立指标）；批次 `outputs/left50/centered-v1-retry28/handover_mic`。 |
-| `scan_object` | 0/100 | `outputs/left50/centered-v1-retry27/scan_object/` |
+| `scan_object` | 规划未达标 | 0 / 100 | 原判据 0/100，右臂静止 100/100；六视角质量指标 5/6（独立指标）；批次 `outputs/left50/centered-v1-retry28/scan_object`。 |
 
 ## 待测（0项）
 
@@ -150,3 +150,4 @@ RoboTwin `emix` 分支提交 `3b2ebac` 保留已达标任务代码，移除九�
 | `pick_diverse_bottles` | 0/100 | 0/100；右臂静止 100/100；视角质量 5/6 | `outputs/left50/centered-v1-retry28/pick_diverse_bottles` |
 | `pick_dual_bottles` | 0/100 | 0/100；右臂静止 100/100；视角质量 5/6 | `outputs/left50/centered-v1-retry28/pick_dual_bottles` |
 | `handover_mic` | 1/100 | 0/100；右臂静止 95/100；视角质量 5/6 | `outputs/left50/centered-v1-retry28/handover_mic` |
+| `scan_object` | 0/100 | 0/100；右臂静止 100/100；视角质量 5/6 | `outputs/left50/centered-v1-retry28/scan_object` |
