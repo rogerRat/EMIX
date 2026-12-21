@@ -59,15 +59,14 @@
 
 | 任务 | plan成功 | 最近有效完整结果 |
 |---|---:|---|
-| `place_shoe` | 规划未达标 | 0 / 100 | 原判据 0/100，右臂静止 100/100；六视角质量指标 5/6（独立指标）；批次 `outputs/left50/centered-v1-retry28/place_shoe`。 |
-| `rotate_qrcode` | 规划未达标 | 0 / 100 | 原判据 0/100，右臂静止 100/100；六视角质量指标 5/6（独立指标）；批次 `outputs/left50/centered-v1-retry28/rotate_qrcode`。 |
-| `stack_bowls_three` | 规划未达标 | 0 / 100 | 原判据 0/100，右臂静止 100/100；六视角质量指标 5/6（独立指标）；批次 `outputs/left50/centered-v1-retry28/stack_bowls_three`。 |
-| `put_object_cabinet` | 规划未达标 | 0 / 100 | 原判据 1/100，右臂静止 51/100；六视角质量指标 5/6（独立指标）；批次 `outputs/left50/centered-v1-retry28/put_object_cabinet`。 |
-| `pick_diverse_bottles` | 规划未达标 | 0 / 100 | 原判据 0/100，右臂静止 100/100；六视角质量指标 5/6（独立指标）；批次 `outputs/left50/centered-v1-retry28/pick_diverse_bottles`。 |
-| `pick_dual_bottles` | 规划未达标 | 0 / 100 | 原判据 0/100，右臂静止 100/100；六视角质量指标 5/6（独立指标）；批次 `outputs/left50/centered-v1-retry28/pick_dual_bottles`。 |
-| `handover_mic` | 规划未达标 | 1 / 100 | 原判据 0/100，右臂静止 95/100；六视角质量指标 5/6（独立指标）；批次 `outputs/left50/centered-v1-retry28/handover_mic`。 |
-| `scan_object` | 规划未达标 | 0 / 100 | 原判据 0/100，右臂静止 100/100；六视角质量指标 5/6（独立指标）；批次 `outputs/left50/centered-v1-retry28/scan_object`。 |
-
+| `place_shoe` | 规划达标 | 100 / 100 | 原判据 0/100，右臂静止 100/100；六视角质量指标 5/6（独立指标）；批次 `outputs/left50/centered-v1-retry29/place_shoe`。 |
+| `rotate_qrcode` | 0/100 | `outputs/left50/centered-v1-retry28/rotate_qrcode/` |
+| `stack_bowls_three` | 0/100 | `outputs/left50/centered-v1-retry28/stack_bowls_three/` |
+| `put_object_cabinet` | 0/100 | `outputs/left50/centered-v1-retry28/put_object_cabinet/` |
+| `pick_diverse_bottles` | 0/100 | `outputs/left50/centered-v1-retry28/pick_diverse_bottles/` |
+| `pick_dual_bottles` | 0/100 | `outputs/left50/centered-v1-retry28/pick_dual_bottles/` |
+| `handover_mic` | 1/100 | `outputs/left50/centered-v1-retry28/handover_mic/` |
+| `scan_object` | 0/100 | `outputs/left50/centered-v1-retry28/scan_object/` |
 ## 待测（0项）
 
 无。
@@ -151,3 +150,11 @@ RoboTwin `emix` 分支提交 `3b2ebac` 保留已达标任务代码，移除九�
 | `pick_dual_bottles` | 0/100 | 0/100；右臂静止 100/100；视角质量 5/6 | `outputs/left50/centered-v1-retry28/pick_dual_bottles` |
 | `handover_mic` | 1/100 | 0/100；右臂静止 95/100；视角质量 5/6 | `outputs/left50/centered-v1-retry28/handover_mic` |
 | `scan_object` | 0/100 | 0/100；右臂静止 100/100；视角质量 5/6 | `outputs/left50/centered-v1-retry28/scan_object` |
+
+
+## 2026-12-21 — RoboTwin retry28结果与retry29修改
+
+- retry28八项各100条有效、按序seed；place_shoe、rotate_qrcode、stack_bowls_three、put_object_cabinet、pick_diverse_bottles、pick_dual_bottles、scan_object均0/100，handover_mic 1/100。总体32/40达标、8/40未达标、0项待测。
+- retry29把鞋、二维码、三碗和双瓶放置改为保持抓取姿态的free约束；柜门任务固定toycar模型057_toycar ID3并保留预开抽屉；麦克风中间位移到抓取位附近；scanner使用茶盒附近的末端目标姿态。
+- retry29不触碰dump_bin_bigbin或其他已达标任务。
+| `place_shoe` | 100/100 | 0/100；右臂静止 100/100；视角质量 5/6 | `outputs/left50/centered-v1-retry29/place_shoe` |
