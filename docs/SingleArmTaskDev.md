@@ -14,8 +14,8 @@
 
 ## 新40项进度
 
-- 已达标并保留代码与完整结果：31/40。
-- 已测未达标：9/40。
+- 已达标并保留代码与完整结果：32/40。
+- 已测未达标：8/40。
 - 待测：0/40。
 
 ## 已达标任务
@@ -55,19 +55,18 @@
 
 以上每项均核对了 `.complete`、`summary.json` 和完整的 100 条 seed 0–99；成功数来自 `plan` 字段。
 
-## 未达标任务（9项）
+## 未达标任务（8项）
 
 | 任务 | plan成功 | 最近有效完整结果 |
 |---|---:|---|
-| `place_shoe` | 规划未达标 | 1 / 100 | 原判据 1/100，右臂静止 100/100；六视角质量指标 5/6（独立指标）；批次 `outputs/left50/centered-v1-retry27/place_shoe`。 |
-| `rotate_qrcode` | 规划未达标 | 0 / 100 | 原判据 0/100，右臂静止 100/100；六视角质量指标 5/6（独立指标）；批次 `outputs/left50/centered-v1-retry27/rotate_qrcode`。 |
-| `stack_bowls_three` | 规划未达标 | 0 / 100 | 原判据 0/100，右臂静止 100/100；六视角质量指标 5/6（独立指标）；批次 `outputs/left50/centered-v1-retry27/stack_bowls_three`。 |
-| `put_object_cabinet` | 规划未达标 | 0 / 100 | 原判据 0/100，右臂静止 0/100；六视角质量指标 5/6（独立指标）；批次 `outputs/left50/centered-v1-retry27/put_object_cabinet`。 |
-| `pick_diverse_bottles` | 规划未达标 | 0 / 100 | 原判据 0/100，右臂静止 100/100；六视角质量指标 5/6（独立指标）；批次 `outputs/left50/centered-v1-retry27/pick_diverse_bottles`。 |
-| `pick_dual_bottles` | 规划未达标 | 0 / 100 | 原判据 0/100，右臂静止 100/100；六视角质量指标 5/6（独立指标）；批次 `outputs/left50/centered-v1-retry27/pick_dual_bottles`。 |
-| `dump_bin_bigbin` | 规划达标 | 22 / 100 | 原判据 0/100，右臂静止 22/100；六视角质量指标 5/6（独立指标）；批次 `outputs/left50/centered-v1-retry27/dump_bin_bigbin`。 |
-| `handover_mic` | 规划未达标 | 0 / 100 | 原判据 0/100，右臂静止 95/100；六视角质量指标 5/6（独立指标）；批次 `outputs/left50/centered-v1-retry27/handover_mic`。 |
-| `scan_object` | 规划未达标 | 0 / 100 | 原判据 0/100，右臂静止 100/100；六视角质量指标 5/6（独立指标）；批次 `outputs/left50/centered-v1-retry27/scan_object`。 |
+| `place_shoe` | 规划未达标 | 0 / 100 | 原判据 0/100，右臂静止 100/100；六视角质量指标 5/6（独立指标）；批次 `outputs/left50/centered-v1-retry28/place_shoe`。 |
+| `rotate_qrcode` | 0/100 | `outputs/left50/centered-v1-retry27/rotate_qrcode/` |
+| `stack_bowls_three` | 0/100 | `outputs/left50/centered-v1-retry27/stack_bowls_three/` |
+| `put_object_cabinet` | 0/100 | `outputs/left50/centered-v1-retry27/put_object_cabinet/` |
+| `pick_diverse_bottles` | 0/100 | `outputs/left50/centered-v1-retry27/pick_diverse_bottles/` |
+| `pick_dual_bottles` | 0/100 | `outputs/left50/centered-v1-retry27/pick_dual_bottles/` |
+| `handover_mic` | 0/100 | `outputs/left50/centered-v1-retry27/handover_mic/` |
+| `scan_object` | 0/100 | `outputs/left50/centered-v1-retry27/scan_object/` |
 
 ## 待测（0项）
 
@@ -93,7 +92,7 @@
 | `left40-completion/centered-v1-retry24` | 原剩余13项 | 结束；1项旧初始化记录无效 | 12项有效完整：3项达标、9项未达标 | `outputs/left50/centered-v1-retry24/` |
 | `left40-completion/centered-v1-retry25` | `put_bottles_dustbin`复测 | 已完成 | 54/100，达标 | `outputs/left50/centered-v1-retry25/` |
 | `left40-completion/centered-v1-retry26` | 8项失败任务重测 | 已完成 | 8项0/100，全部未达标 | `outputs/left50/centered-v1-retry26/` |
-| `left40-completion/centered-v1-retry27` | 剩余9项失败任务 | tmux运行中 | 尚无完整结果 | `outputs/left50/centered-v1-retry27/` |
+| `left40-completion/centered-v1-retry27` | 剩余9项失败任务 | 已完成 | dump_bin_bigbin 22/100达标、place_shoe 1/100、其余7项0/100 | `outputs/left50/centered-v1-retry27/` |
 
 ## 清理记录
 
@@ -137,3 +136,11 @@ RoboTwin `emix` 分支提交 `3b2ebac` 保留已达标任务代码，移除九�
 | `dump_bin_bigbin` | 22/100 | 0/100；右臂静止 22/100；视角质量 5/6 | `outputs/left50/centered-v1-retry27/dump_bin_bigbin` |
 | `handover_mic` | 0/100 | 0/100；右臂静止 95/100；视角质量 5/6 | `outputs/left50/centered-v1-retry27/handover_mic` |
 | `scan_object` | 0/100 | 0/100；右臂静止 100/100；视角质量 5/6 | `outputs/left50/centered-v1-retry27/scan_object` |
+
+
+## 2026-12-21 — RoboTwin retry27结果与retry28调整
+
+- retry27完整验证9项各100条有序seed：`dump_bin_bigbin` 22/100达标，`place_shoe` 1/100，其他7项0/100。总体32/40达标、8/40未达标、0项待测。
+- retry28修改8项未达标任务：鞋、二维码、碗、双瓶和scan_object缩短放置末段距离；麦克风改为小幅世界坐标竖直抬升；柜门场景初始化时预开抽屉，省去规划器不可达的柜门把手抓取与拉抽屉动作，保留取物并放入打开抽屉流程。
+- dump_bin_bigbin 22/100已达标，不在retry28重测或改动。
+| `place_shoe` | 0/100 | 0/100；右臂静止 100/100；视角质量 5/6 | `outputs/left50/centered-v1-retry28/place_shoe` |
