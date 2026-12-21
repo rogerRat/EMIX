@@ -59,7 +59,7 @@
 
 | 任务 | plan成功 | 最近有效完整结果 |
 |---|---:|---|
-| `place_shoe` | 规划未达标 | 0 / 100 | 原判据 0/100，右臂静止 100/100；六视角质量指标 5/6（独立指标）；批次 `outputs/left50/centered-v1-retry26/place_shoe`。 |
+| `place_shoe` | 规划未达标 | 1 / 100 | 原判据 1/100，右臂静止 100/100；六视角质量指标 5/6（独立指标）；批次 `outputs/left50/centered-v1-retry27/place_shoe`。 |
 | `rotate_qrcode` | 规划未达标 | 0 / 100 | 原判据 0/100，右臂静止 100/100；六视角质量指标 5/6（独立指标）；批次 `outputs/left50/centered-v1-retry26/rotate_qrcode`。 |
 | `stack_bowls_three` | 规划未达标 | 0 / 100 | 原判据 0/100，右臂静止 100/100；六视角质量指标 5/6（独立指标）；批次 `outputs/left50/centered-v1-retry26/stack_bowls_three`。 |
 | `put_object_cabinet` | 规划未达标 | 0 / 100 | 原判据 0/100，右臂静止 0/100；六视角质量指标 5/6（独立指标）；批次 `outputs/left50/centered-v1-retry26/put_object_cabinet`。 |
@@ -92,7 +92,8 @@
 |---|---|---|---|---|
 | `left40-completion/centered-v1-retry24` | 原剩余13项 | 结束；1项旧初始化记录无效 | 12项有效完整：3项达标、9项未达标 | `outputs/left50/centered-v1-retry24/` |
 | `left40-completion/centered-v1-retry25` | `put_bottles_dustbin`复测 | 已完成 | 54/100，达标 | `outputs/left50/centered-v1-retry25/` |
-| `left40-completion/centered-v1-retry26` | 8项失败任务重测 | tmux运行中 | 等待完整结果 | `outputs/left50/centered-v1-retry26/` |
+| `left40-completion/centered-v1-retry26` | 8项失败任务重测 | 已完成 | 8项0/100，全部未达标 | `outputs/left50/centered-v1-retry26/` |
+| `left40-completion/centered-v1-retry27` | 剩余9项失败任务 | tmux运行中 | 尚无完整结果 | `outputs/left50/centered-v1-retry27/` |
 
 ## 清理记录
 
@@ -118,3 +119,13 @@ RoboTwin `emix` 分支提交 `3b2ebac` 保留已达标任务代码，移除九�
 | `pick_dual_bottles` | 0/100 | 0/100；右臂静止 100/100；视角质量 5/6 | `outputs/left50/centered-v1-retry26/pick_dual_bottles` |
 | `handover_mic` | 0/100 | 0/100；右臂静止 100/100；视角质量 5/6 | `outputs/left50/centered-v1-retry26/handover_mic` |
 | `scan_object` | 0/100 | 0/100；右臂静止 100/100；视角质量 5/6 | `outputs/left50/centered-v1-retry26/scan_object` |
+
+
+## 2026-12-21 — RoboTwin retry26 完整结果与 retry27 修复
+
+- retry26的8项均有任务 `.complete`、100条按序seed 0–99及一致summary；place_shoe、rotate_qrcode、stack_bowls_three、put_object_cabinet、pick_diverse_bottles、pick_dual_bottles、handover_mic、scan_object均为 `plan` 0/100。
+- 当前仍为31/40达标、9/40未达标、0项未测；retry26未增加达标任务。
+- retry27新增任务级 `FeasibleGraspMixin`，对姿态候选评分后检查预抓和接触规划，并以预抓路径终态作为接触规划起点；只供上述未达标适配器使用。
+- 同轮将鞋、二维码、碗、柜门、双瓶、麦克风和scan_object布局移入左臂近中心区域。diverse瓶固定采用两种已稳定瓶型13/16。dump_bin_bigbin将五个垃圾球分散放入桶内，改为围绕当前末端位姿小幅摇桶，替换原固定x=-0.45m路径。
+- retry27计划在tmux运行九项固定seed 0–99；输出路径 `outputs/left50/centered-v1-retry27/`。结果尚未产生。
+| `place_shoe` | 1/100 | 1/100；右臂静止 100/100；视角质量 5/6 | `outputs/left50/centered-v1-retry27/place_shoe` |
