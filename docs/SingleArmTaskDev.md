@@ -60,7 +60,7 @@
 | 任务 | plan成功 | 最近有效完整结果 |
 |---|---:|---|
 | `place_shoe` | 规划达标 | 100 / 100 | 原判据 0/100，右臂静止 100/100；六视角质量指标 5/6（独立指标）；批次 `outputs/left50/centered-v1-retry29/place_shoe`。 |
-| `rotate_qrcode` | 0/100 | `outputs/left50/centered-v1-retry28/rotate_qrcode/` |
+| `rotate_qrcode` | 规划达标 | 33 / 100 | 原判据 0/100，右臂静止 100/100；六视角质量指标 5/6（独立指标）；批次 `outputs/left50/centered-v1-retry29/rotate_qrcode`。 |
 | `stack_bowls_three` | 0/100 | `outputs/left50/centered-v1-retry28/stack_bowls_three/` |
 | `put_object_cabinet` | 0/100 | `outputs/left50/centered-v1-retry28/put_object_cabinet/` |
 | `pick_diverse_bottles` | 0/100 | `outputs/left50/centered-v1-retry28/pick_diverse_bottles/` |
@@ -158,3 +158,4 @@ RoboTwin `emix` 分支提交 `3b2ebac` 保留已达标任务代码，移除九�
 - retry29把鞋、二维码、三碗和双瓶放置改为保持抓取姿态的free约束；柜门任务固定toycar模型057_toycar ID3并保留预开抽屉；麦克风中间位移到抓取位附近；scanner使用茶盒附近的末端目标姿态。
 - retry29不触碰dump_bin_bigbin或其他已达标任务。
 | `place_shoe` | 100/100 | 0/100；右臂静止 100/100；视角质量 5/6 | `outputs/left50/centered-v1-retry29/place_shoe` |
+| `rotate_qrcode` | 33/100 | 0/100；右臂静止 100/100；视角质量 5/6 | `outputs/left50/centered-v1-retry29/rotate_qrcode` |
