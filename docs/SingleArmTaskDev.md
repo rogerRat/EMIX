@@ -68,7 +68,7 @@
 |---|---|---:|---|
 | `stack_bowls_three` | 规划未达标 | 0 / 100 | 原判据 0/100，右臂静止 92/100；六视角质量指标 5/6（独立指标）；批次 `outputs/left50/centered-v1-retry30/stack_bowls_three`。 |
 | `put_object_cabinet` | 规划未达标 | 3 / 100 | 原判据 2/100，右臂静止 96/100；六视角质量指标 5/6（独立指标）；批次 `outputs/left50/centered-v1-retry30/put_object_cabinet`。 |
-| `handover_mic` | 规划未达标 | 1 / 100 | `outputs/left50/centered-v1-retry29/handover_mic/` |
+| `handover_mic` | 规划未达标 | 2 / 100 | 原判据 0/100，右臂静止 95/100；六视角质量指标 5/6（独立指标）；批次 `outputs/left50/centered-v1-retry30/handover_mic`。 |
 | `scan_object` | 规划未达标 | 0 / 100 | `outputs/left50/centered-v1-retry29/scan_object/` |
 
 ## 待测（0项）
@@ -182,3 +182,4 @@ RoboTwin `emix` 分支提交 `3b2ebac` 保留已达标任务代码，移除九�
 - retry30脚本 `scripts/exp/left50/run_remaining4_retry30.sh`，tmux `left40-retry30-layout`，启动时间2026-12-22 14:53:20 CST；输出 `outputs/left50/centered-v1-retry30/`，日志 `logs/left40-retry30.log`。启动后不查看运行进度。
 | `stack_bowls_three` | 0/100 | 0/100；右臂静止 92/100；视角质量 5/6 | `outputs/left50/centered-v1-retry30/stack_bowls_three` |
 | `put_object_cabinet` | 3/100 | 2/100；右臂静止 96/100；视角质量 5/6 | `outputs/left50/centered-v1-retry30/put_object_cabinet` |
+| `handover_mic` | 2/100 | 0/100；右臂静止 95/100；视角质量 5/6 | `outputs/left50/centered-v1-retry30/handover_mic` |
