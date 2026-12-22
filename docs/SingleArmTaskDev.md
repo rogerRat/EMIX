@@ -66,7 +66,7 @@
 
 | 任务 | 状态 | plan成功数 | 最近有效完整结果 |
 |---|---|---:|---|
-| `stack_bowls_three` | 规划未达标 | 0 / 100 | 原判据 0/100，右臂静止 100/100；六视角质量指标 5/6（独立指标）；批次 `outputs/left50/centered-v1-retry33/stack_bowls_three`。 |
+| `stack_bowls_three` | 规划未达标 | 0 / 100 | 原判据 0/100，右臂静止 100/100；六视角质量指标 5/6（独立指标）；批次 `outputs/left50/centered-v1-retry34/stack_bowls_three`。 |
 | `put_object_cabinet` | 规划达标 | 22 / 100 | 原判据 5/100，右臂静止 81/100；六视角质量指标 5/6（独立指标）；批次 `outputs/left50/centered-v1-retry33/put_object_cabinet`。 |
 | `handover_mic` | 规划未达标 | 1 / 100 | 原判据 0/100，右臂静止 100/100；六视角质量指标 5/6（独立指标）；批次 `outputs/left50/centered-v1-retry33/handover_mic`。 |
 | `scan_object` | 规划达标 | 88 / 100 | 原判据 0/100，右臂静止 100/100；六视角质量指标 5/6（独立指标）；批次 `outputs/left50/centered-v1-retry33/scan_object`。 |
@@ -226,3 +226,4 @@ retry33只调整这四项末段动作：三碗目标高度到0.90m；柜门按�
 | `put_object_cabinet` | 22/100 | 5/100；右臂静止 81/100；视角质量 5/6 | `outputs/left50/centered-v1-retry33/put_object_cabinet` |
 | `handover_mic` | 1/100 | 0/100；右臂静止 100/100；视角质量 5/6 | `outputs/left50/centered-v1-retry33/handover_mic` |
 | `scan_object` | 88/100 | 0/100；右臂静止 100/100；视角质量 5/6 | `outputs/left50/centered-v1-retry33/scan_object` |
+| `stack_bowls_three` | 0/100 | 0/100；右臂静止 100/100；视角质量 5/6 | `outputs/left50/centered-v1-retry34/stack_bowls_three` |
