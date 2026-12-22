@@ -69,7 +69,7 @@
 
 | 任务 | 状态 | plan成功数 | 最近有效完整结果 |
 |---|---|---:|---|
-| `stack_bowls_three` | 规划未达标 | 0 / 100 | 原判据 0/100，右臂静止 100/100；六视角质量指标 5/6（独立指标）；批次 `outputs/left50/centered-v1-retry35/stack_bowls_three`。 |
+| `stack_bowls_three` | 规划达标 | 63 / 100 | 原判据 3/100，右臂静止 98/100；六视角质量指标 5/6（独立指标）；批次 `outputs/left50/centered-v1-retry36/stack_bowls_three`。 |
 
 ## 待测（0项）
 
@@ -110,7 +110,8 @@ retry30首轮在scan_object视角发布时因scanner初始姿态超出桌面边�
 
 | `left40-completion/centered-v1-retry33` | 4项任务 | 已完成 | 2项达标、2项未达标；cabinet 22/100、scan_object 88/100 | `outputs/left50/centered-v1-retry33/` |
 | `left40-completion/centered-v1-retry34` | 两项剩余任务 | 已完成 | handover_mic 100/100达标；stack_bowls_three 0/100 | `outputs/left50/centered-v1-retry34/` |
-| `left40-completion/centered-v1-retry35` | `stack_bowls_three` | tmux运行中 | 尚无完整结果 | `outputs/left50/centered-v1-retry35/` |
+| `left40-completion/centered-v1-retry35` | `stack_bowls_three` | 已完成 | 0/100，未达标 | `outputs/left50/centered-v1-retry35/` |
+| `left40-completion/centered-v1-retry36` | `stack_bowls_three` | tmux运行中 | 尚无完整结果 | `outputs/left50/centered-v1-retry36/` |
 
 ## 清理记录
 
@@ -219,9 +220,9 @@ retry32只改这四项：三碗目标四元数改为初始方向；cabinet/toyca
 | `scan_object` | 0/100 | 0/100；右臂静止 100/100；视角质量 5/6 | `outputs/left50/centered-v1-retry32/scan_object` |
 
 
-## 2026-12-22 — RoboTwin retry34结果与retry35启动
+## 2026-12-22 — RoboTwin retry35结果与retry36启动
 
-retry34完整核验两项各100条seed 0–99且plan计数与summary一致：stack_bowls_three 0/100、handover_mic 100/100。handover_mic达标并冻结；新40项为39/40达标、1项失败、0项未测。
+retry35完整核验stack_bowls_three的100条seed 0–99，plan 0/100。总计39/40项达标、1项失败、0项未测。所有失败位于move_index=9、末端z约1.061m；按三碗动作顺序对应第二只碗释放后的上撤。
 
-retry35仅重测stack_bowls_three。retry34所有失败都发生在move_index=2，末端目标z约1.077m；将底碗目标z从0.90m恢复到0.76m，保留近场布局及xyz差值位移放置。入口`scripts/exp/left50/run_remaining1_retry35.sh`，2026-12-22 19:17:55 CST在tmux `left40-retry35-bowl-target`启动，固定seed0–99，输出`outputs/left50/centered-v1-retry35/`。启动后不轮询。
-| `stack_bowls_three` | 0/100 | 0/100；右臂静止 100/100；视角质量 5/6 | `outputs/left50/centered-v1-retry35/stack_bowls_three` |
+retry36仅调整stack_bowls_three：底碗目标保持0.76m，将释放后world z上撤从0.09m降至0.02m。入口`scripts/exp/left50/run_remaining1_retry36.sh`，2026-12-22 19:48:17 CST在tmux `left40-retry36-shortretreat`启动，固定seed0–99，输出`outputs/left50/centered-v1-retry36/`。启动后不轮询。
+| `stack_bowls_three` | 63/100 | 3/100；右臂静止 98/100；视角质量 5/6 | `outputs/left50/centered-v1-retry36/stack_bowls_three` |
