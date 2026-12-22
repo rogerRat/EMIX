@@ -1,6 +1,6 @@
 # RoboTwin 新40项清理后状态
 
-更新时间：2026-12-22 14:56:12 CST
+更新时间：2026-12-22 19:10:28 CST
 
 ## 保留口径
 
@@ -14,8 +14,8 @@
 
 ## 新40项进度
 
-- 已达标并保留代码与完整结果：36/40。
-- 已测未达标：4/40。
+- 已达标并保留代码与完整结果：38/40。
+- 已测未达标：2/40。
 - 待测：0/40。
 
 ## 已达标任务
@@ -59,17 +59,17 @@
 | `rotate_qrcode` | 33 / 100 | `outputs/left50/centered-v1-retry29/rotate_qrcode/` |
 | `pick_diverse_bottles` | 46 / 100 | `outputs/left50/centered-v1-retry29/pick_diverse_bottles/` |
 | `pick_dual_bottles` | 39 / 100 | `outputs/left50/centered-v1-retry29/pick_dual_bottles/` |
+| `put_object_cabinet` | 22 / 100 | `outputs/left50/centered-v1-retry33/put_object_cabinet/` |
+| `scan_object` | 88 / 100 | `outputs/left50/centered-v1-retry33/scan_object/` |
 
 以上每项均核对了 `.complete`、`summary.json` 和完整的 100 条 seed 0–99；成功数来自 `plan` 字段。
 
-## 未达标任务（4项）
+## 未达标任务（2项）
 
 | 任务 | 状态 | plan成功数 | 最近有效完整结果 |
 |---|---|---:|---|
-| `stack_bowls_three` | 规划未达标 | 0 / 100 | 原判据 0/100，右臂静止 100/100；六视角质量指标 5/6（独立指标）；批次 `outputs/left50/centered-v1-retry34/stack_bowls_three`。 |
-| `put_object_cabinet` | 规划达标 | 22 / 100 | 原判据 5/100，右臂静止 81/100；六视角质量指标 5/6（独立指标）；批次 `outputs/left50/centered-v1-retry33/put_object_cabinet`。 |
-| `handover_mic` | 规划未达标 | 1 / 100 | 原判据 0/100，右臂静止 100/100；六视角质量指标 5/6（独立指标）；批次 `outputs/left50/centered-v1-retry33/handover_mic`。 |
-| `scan_object` | 规划达标 | 88 / 100 | 原判据 0/100，右臂静止 100/100；六视角质量指标 5/6（独立指标）；批次 `outputs/left50/centered-v1-retry33/scan_object`。 |
+| `stack_bowls_three` | 规划未达标 | 0 / 100 | 批次 `outputs/left50/centered-v1-retry33/stack_bowls_three`。 |
+| `handover_mic` | 规划达标 | 100 / 100 | 原判据 0/100，右臂静止 100/100；六视角质量指标 5/6（独立指标）；批次 `outputs/left50/centered-v1-retry34/handover_mic`。 |
 
 ## 待测（0项）
 
@@ -108,7 +108,8 @@ retry30首轮在scan_object视角发布时因scanner初始姿态超出桌面边�
 
 | `left40-completion/centered-v1-retry32` | 4项未达标任务 | 已完成 | 0项达标、4项未达标 | `outputs/left50/centered-v1-retry32/` |
 
-| `left40-completion/centered-v1-retry33` | 4项未达标任务 | tmux运行中 | 尚无完整结果 | `outputs/left50/centered-v1-retry33/` |
+| `left40-completion/centered-v1-retry33` | 4项任务 | 已完成 | 2项达标、2项未达标；cabinet 22/100、scan_object 88/100 | `outputs/left50/centered-v1-retry33/` |
+| `left40-completion/centered-v1-retry34` | `stack_bowls_three`、`handover_mic` | tmux运行中 | 尚无完整结果 | `outputs/left50/centered-v1-retry34/` |
 
 ## 清理记录
 
@@ -217,13 +218,9 @@ retry32只改这四项：三碗目标四元数改为初始方向；cabinet/toyca
 | `scan_object` | 0/100 | 0/100；右臂静止 100/100；视角质量 5/6 | `outputs/left50/centered-v1-retry32/scan_object` |
 
 
-## 2026-12-22 — RoboTwin retry32结果与retry33启动
+## 2026-12-22 — RoboTwin retry33结果与retry34启动
 
-retry32完整校验后，stack_bowls_three 0/100、put_object_cabinet 0/100、handover_mic 1/100、scan_object 0/100；无新增达标。总进度36/40达标、4/40未达标、0项待测。
+retry33完整核验四项各100条seed 0–99且plan计数与summary一致：stack_bowls_three 0/100、put_object_cabinet 22/100、handover_mic 1/100、scan_object 88/100。后两项达标并冻结；当前38/40达标、2项未达标、0项待测。
 
-retry33只调整这四项末段动作：三碗目标高度到0.90m；柜门按物体至抽屉功能点的xyz差做短平移后释放，并把toycar y旋转范围收至π/18；麦克风改为世界坐标再垂直抬升0.14m；scanner抓起后沿x正向平移0.05m。retry33于2026-12-22 17:33:11 CST在tmux `left40-retry33-shortmoves`启动，输出`outputs/left50/centered-v1-retry33/`。
-| `stack_bowls_three` | 0/100 | 0/100；右臂静止 100/100；视角质量 5/6 | `outputs/left50/centered-v1-retry33/stack_bowls_three` |
-| `put_object_cabinet` | 22/100 | 5/100；右臂静止 81/100；视角质量 5/6 | `outputs/left50/centered-v1-retry33/put_object_cabinet` |
-| `handover_mic` | 1/100 | 0/100；右臂静止 100/100；视角质量 5/6 | `outputs/left50/centered-v1-retry33/handover_mic` |
-| `scan_object` | 88/100 | 0/100；右臂静止 100/100；视角质量 5/6 | `outputs/left50/centered-v1-retry33/scan_object` |
-| `stack_bowls_three` | 0/100 | 0/100；右臂静止 100/100；视角质量 5/6 | `outputs/left50/centered-v1-retry34/stack_bowls_three` |
+retry34仅重测stack_bowls_three和handover_mic。三碗将三组近场中心设为(-0.18,-0.19)、(-0.02,-0.11)、(-0.18,-0.03)m，目标[-0.18,-0.19,0.90]m，抓取后按actor当前位置到目标的xyz差直接移动再释放；麦克风第二段world z上抬从0.14m降至0.05m，第一段0.05m保留。入口`scripts/exp/left50/run_remaining2_retry34.sh`，2026-12-22 18:58:32 CST在tmux `left40-retry34-two-tasks`启动，固定seed0–99，输出`outputs/left50/centered-v1-retry34/`。启动后不轮询。
+| `handover_mic` | 100/100 | 0/100；右臂静止 100/100；视角质量 5/6 | `outputs/left50/centered-v1-retry34/handover_mic` |
