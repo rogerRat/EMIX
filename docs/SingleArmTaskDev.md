@@ -67,7 +67,7 @@
 | 任务 | 状态 | plan成功数 | 最近有效完整结果 |
 |---|---|---:|---|
 | `stack_bowls_three` | 规划未达标 | 0 / 100 | 原判据 0/100，右臂静止 100/100；六视角质量指标 5/6（独立指标）；批次 `outputs/left50/centered-v1-retry32/stack_bowls_three`。 |
-| `put_object_cabinet` | 规划未达标 | 2 / 100 | 原判据 1/100，右臂静止 100/100；六视角质量指标 5/6（独立指标）；批次 `outputs/left50/centered-v1-retry31/put_object_cabinet`。 |
+| `put_object_cabinet` | 规划未达标 | 0 / 100 | 原判据 0/100，右臂静止 73/100；六视角质量指标 5/6（独立指标）；批次 `outputs/left50/centered-v1-retry32/put_object_cabinet`。 |
 | `handover_mic` | 规划未达标 | 4 / 100 | 原判据 0/100，右臂静止 98/100；六视角质量指标 5/6（独立指标）；批次 `outputs/left50/centered-v1-retry31/handover_mic`。 |
 | `scan_object` | 规划未达标 | 0 / 100 | 原判据 0/100，右臂静止 100/100；六视角质量指标 5/6（独立指标）；批次 `outputs/left50/centered-v1-retry31/scan_object`。 |
 
@@ -210,3 +210,4 @@ retry31四项各完成100条seed且summary一致；stack_bowls_three 0/100、put
 
 retry32只改这四项：三碗目标四元数改为初始方向；cabinet/toycar保持retry31近场位置但恢复小范围y轴随机旋转、目标姿态跟随物体；麦克风初始y改为[0.04,0.06]m且目标z降至0.93m；scan_object目标相对茶盒改为x-0.14m、y-0.17m、z+0.12m。retry32于2026-12-22 17:01:01 CST在tmux `left40-retry32-targeted`启动，输出`outputs/left50/centered-v1-retry32/`。
 | `stack_bowls_three` | 0/100 | 0/100；右臂静止 100/100；视角质量 5/6 | `outputs/left50/centered-v1-retry32/stack_bowls_three` |
+| `put_object_cabinet` | 0/100 | 0/100；右臂静止 73/100；视角质量 5/6 | `outputs/left50/centered-v1-retry32/put_object_cabinet` |
