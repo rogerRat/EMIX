@@ -69,7 +69,7 @@
 | `stack_bowls_three` | 规划未达标 | 0 / 100 | 原判据 0/100，右臂静止 92/100；六视角质量指标 5/6（独立指标）；批次 `outputs/left50/centered-v1-retry30/stack_bowls_three`。 |
 | `put_object_cabinet` | 规划未达标 | 3 / 100 | 原判据 2/100，右臂静止 96/100；六视角质量指标 5/6（独立指标）；批次 `outputs/left50/centered-v1-retry30/put_object_cabinet`。 |
 | `handover_mic` | 规划未达标 | 2 / 100 | 原判据 0/100，右臂静止 95/100；六视角质量指标 5/6（独立指标）；批次 `outputs/left50/centered-v1-retry30/handover_mic`。 |
-| `scan_object` | 规划未达标 | 0 / 100 | `outputs/left50/centered-v1-retry29/scan_object/` |
+| `scan_object` | 规划未达标 | 0 / 100 | 原判据 0/100，右臂静止 100/100；六视角质量指标 5/6（独立指标）；批次 `outputs/left50/centered-v1-retry30/scan_object`。 |
 
 ## 待测（0项）
 
@@ -99,7 +99,10 @@
 
 | `left40-completion/centered-v1-retry28` | 8项未达标任务 | 已完成 | 0项达标、8项未达标 | `outputs/left50/centered-v1-retry28/` |
 | `left40-completion/centered-v1-retry29` | 8项未达标任务 | 已完成 | 4项达标、4项未达标 | `outputs/left50/centered-v1-retry29/` |
-| `left40-completion/centered-v1-retry30` | 4项未达标任务 | tmux运行中 | 尚无完整结果 | `outputs/left50/centered-v1-retry30/` |
+| `left40-completion/centered-v1-retry30` | 4项未达标任务 | 修复scene-init越界后tmux续跑 | 尚无完整结果 | `outputs/left50/centered-v1-retry30/` |
+
+
+retry30首轮在scan_object视角发布时因scanner初始姿态超出桌面边界中断。已将无效scan目录保留在`outputs/left50/centered-v1-retry30-invalidlayout/scan_object/`，修复初始y采样到[-0.12,-0.10]m，并于2026-12-22 15:32:28 CST用tmux `left40-retry30-resume-layout`按seed0–99续跑；当前不读取部分结果。
 
 ## 清理记录
 
@@ -183,3 +186,4 @@ RoboTwin `emix` 分支提交 `3b2ebac` 保留已达标任务代码，移除九�
 | `stack_bowls_three` | 0/100 | 0/100；右臂静止 92/100；视角质量 5/6 | `outputs/left50/centered-v1-retry30/stack_bowls_three` |
 | `put_object_cabinet` | 3/100 | 2/100；右臂静止 96/100；视角质量 5/6 | `outputs/left50/centered-v1-retry30/put_object_cabinet` |
 | `handover_mic` | 2/100 | 0/100；右臂静止 95/100；视角质量 5/6 | `outputs/left50/centered-v1-retry30/handover_mic` |
+| `scan_object` | 0/100 | 0/100；右臂静止 100/100；视角质量 5/6 | `outputs/left50/centered-v1-retry30/scan_object` |
