@@ -66,7 +66,7 @@
 
 | 任务 | 状态 | plan成功数 | 最近有效完整结果 |
 |---|---|---:|---|
-| `stack_bowls_three` | 规划未达标 | 0 / 100 | 原判据 0/100，右臂静止 100/100；六视角质量指标 5/6（独立指标）；批次 `outputs/left50/centered-v1-retry32/stack_bowls_three`。 |
+| `stack_bowls_three` | 规划未达标 | 0 / 100 | 原判据 0/100，右臂静止 100/100；六视角质量指标 5/6（独立指标）；批次 `outputs/left50/centered-v1-retry33/stack_bowls_three`。 |
 | `put_object_cabinet` | 规划未达标 | 0 / 100 | 原判据 0/100，右臂静止 73/100；六视角质量指标 5/6（独立指标）；批次 `outputs/left50/centered-v1-retry32/put_object_cabinet`。 |
 | `handover_mic` | 规划未达标 | 1 / 100 | 原判据 0/100，右臂静止 100/100；六视角质量指标 5/6（独立指标）；批次 `outputs/left50/centered-v1-retry32/handover_mic`。 |
 | `scan_object` | 规划未达标 | 0 / 100 | 原判据 0/100，右臂静止 100/100；六视角质量指标 5/6（独立指标）；批次 `outputs/left50/centered-v1-retry32/scan_object`。 |
@@ -106,7 +106,9 @@ retry30首轮在scan_object视角发布时因scanner初始姿态超出桌面边�
 
 | `left40-completion/centered-v1-retry31` | 4项未达标任务 | 已完成 | 0项达标、4项未达标 | `outputs/left50/centered-v1-retry31/` |
 
-| `left40-completion/centered-v1-retry32` | 4项未达标任务 | tmux运行中 | 尚无完整结果 | `outputs/left50/centered-v1-retry32/` |
+| `left40-completion/centered-v1-retry32` | 4项未达标任务 | 已完成 | 0项达标、4项未达标 | `outputs/left50/centered-v1-retry32/` |
+
+| `left40-completion/centered-v1-retry33` | 4项未达标任务 | tmux运行中 | 尚无完整结果 | `outputs/left50/centered-v1-retry33/` |
 
 ## 清理记录
 
@@ -213,3 +215,11 @@ retry32只改这四项：三碗目标四元数改为初始方向；cabinet/toyca
 | `put_object_cabinet` | 0/100 | 0/100；右臂静止 73/100；视角质量 5/6 | `outputs/left50/centered-v1-retry32/put_object_cabinet` |
 | `handover_mic` | 1/100 | 0/100；右臂静止 100/100；视角质量 5/6 | `outputs/left50/centered-v1-retry32/handover_mic` |
 | `scan_object` | 0/100 | 0/100；右臂静止 100/100；视角质量 5/6 | `outputs/left50/centered-v1-retry32/scan_object` |
+
+
+## 2026-12-22 — RoboTwin retry32结果与retry33启动
+
+retry32完整校验后，stack_bowls_three 0/100、put_object_cabinet 0/100、handover_mic 1/100、scan_object 0/100；无新增达标。总进度36/40达标、4/40未达标、0项待测。
+
+retry33只调整这四项末段动作：三碗目标高度到0.90m；柜门按物体至抽屉功能点的xyz差做短平移后释放，并把toycar y旋转范围收至π/18；麦克风改为世界坐标再垂直抬升0.14m；scanner抓起后沿x正向平移0.05m。retry33于2026-12-22 17:33:11 CST在tmux `left40-retry33-shortmoves`启动，输出`outputs/left50/centered-v1-retry33/`。
+| `stack_bowls_three` | 0/100 | 0/100；右臂静止 100/100；视角质量 5/6 | `outputs/left50/centered-v1-retry33/stack_bowls_three` |
