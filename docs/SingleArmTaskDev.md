@@ -69,7 +69,7 @@
 | `stack_bowls_three` | 规划未达标 | 0 / 100 | 原判据 0/100，右臂静止 100/100；六视角质量指标 5/6（独立指标）；批次 `outputs/left50/centered-v1-retry32/stack_bowls_three`。 |
 | `put_object_cabinet` | 规划未达标 | 0 / 100 | 原判据 0/100，右臂静止 73/100；六视角质量指标 5/6（独立指标）；批次 `outputs/left50/centered-v1-retry32/put_object_cabinet`。 |
 | `handover_mic` | 规划未达标 | 1 / 100 | 原判据 0/100，右臂静止 100/100；六视角质量指标 5/6（独立指标）；批次 `outputs/left50/centered-v1-retry32/handover_mic`。 |
-| `scan_object` | 规划未达标 | 0 / 100 | 原判据 0/100，右臂静止 100/100；六视角质量指标 5/6（独立指标）；批次 `outputs/left50/centered-v1-retry31/scan_object`。 |
+| `scan_object` | 规划未达标 | 0 / 100 | 原判据 0/100，右臂静止 100/100；六视角质量指标 5/6（独立指标）；批次 `outputs/left50/centered-v1-retry32/scan_object`。 |
 
 ## 待测（0项）
 
@@ -212,3 +212,4 @@ retry32只改这四项：三碗目标四元数改为初始方向；cabinet/toyca
 | `stack_bowls_three` | 0/100 | 0/100；右臂静止 100/100；视角质量 5/6 | `outputs/left50/centered-v1-retry32/stack_bowls_three` |
 | `put_object_cabinet` | 0/100 | 0/100；右臂静止 73/100；视角质量 5/6 | `outputs/left50/centered-v1-retry32/put_object_cabinet` |
 | `handover_mic` | 1/100 | 0/100；右臂静止 100/100；视角质量 5/6 | `outputs/left50/centered-v1-retry32/handover_mic` |
+| `scan_object` | 0/100 | 0/100；右臂静止 100/100；视角质量 5/6 | `outputs/left50/centered-v1-retry32/scan_object` |
