@@ -69,7 +69,7 @@
 | `stack_bowls_three` | 规划未达标 | 0 / 100 | 原判据 0/100，右臂静止 100/100；六视角质量指标 5/6（独立指标）；批次 `outputs/left50/centered-v1-retry31/stack_bowls_three`。 |
 | `put_object_cabinet` | 规划未达标 | 2 / 100 | 原判据 1/100，右臂静止 100/100；六视角质量指标 5/6（独立指标）；批次 `outputs/left50/centered-v1-retry31/put_object_cabinet`。 |
 | `handover_mic` | 规划未达标 | 4 / 100 | 原判据 0/100，右臂静止 98/100；六视角质量指标 5/6（独立指标）；批次 `outputs/left50/centered-v1-retry31/handover_mic`。 |
-| `scan_object` | 规划未达标 | 0 / 100 | 原判据 0/100，右臂静止 100/100；六视角质量指标 5/6（独立指标）；批次 `outputs/left50/centered-v1-retry30/scan_object`。 |
+| `scan_object` | 规划未达标 | 0 / 100 | 原判据 0/100，右臂静止 100/100；六视角质量指标 5/6（独立指标）；批次 `outputs/left50/centered-v1-retry31/scan_object`。 |
 
 ## 待测（0项）
 
@@ -199,3 +199,4 @@ retry31仅重测这四项：三碗组回移到左臂近场；柜门物体与柜�
 | `stack_bowls_three` | 0/100 | 0/100；右臂静止 100/100；视角质量 5/6 | `outputs/left50/centered-v1-retry31/stack_bowls_three` |
 | `put_object_cabinet` | 2/100 | 1/100；右臂静止 100/100；视角质量 5/6 | `outputs/left50/centered-v1-retry31/put_object_cabinet` |
 | `handover_mic` | 4/100 | 0/100；右臂静止 98/100；视角质量 5/6 | `outputs/left50/centered-v1-retry31/handover_mic` |
+| `scan_object` | 0/100 | 0/100；右臂静止 100/100；视角质量 5/6 | `outputs/left50/centered-v1-retry31/scan_object` |
