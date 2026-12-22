@@ -67,7 +67,7 @@
 | 任务 | 状态 | plan成功数 | 最近有效完整结果 |
 |---|---|---:|---|
 | `stack_bowls_three` | 规划未达标 | 0 / 100 | 原判据 0/100，右臂静止 92/100；六视角质量指标 5/6（独立指标）；批次 `outputs/left50/centered-v1-retry30/stack_bowls_three`。 |
-| `put_object_cabinet` | 规划未达标 | 1 / 100 | `outputs/left50/centered-v1-retry29/put_object_cabinet/` |
+| `put_object_cabinet` | 规划未达标 | 3 / 100 | 原判据 2/100，右臂静止 96/100；六视角质量指标 5/6（独立指标）；批次 `outputs/left50/centered-v1-retry30/put_object_cabinet`。 |
 | `handover_mic` | 规划未达标 | 1 / 100 | `outputs/left50/centered-v1-retry29/handover_mic/` |
 | `scan_object` | 规划未达标 | 0 / 100 | `outputs/left50/centered-v1-retry29/scan_object/` |
 
@@ -181,3 +181,4 @@ RoboTwin `emix` 分支提交 `3b2ebac` 保留已达标任务代码，移除九�
 - retry30只改动并复测四项未达标任务：三碗堆叠目标移到左侧远离中心禁区并把初始碗放在附近；柜门放置设为free约束；麦克风交接目标使用当前物体x/y与姿态并升至z=0.95m，取消功能点补偿；scanner和茶盒改到左臂同侧前方，维持两物至少0.16m间距。
 - retry30脚本 `scripts/exp/left50/run_remaining4_retry30.sh`，tmux `left40-retry30-layout`，启动时间2026-12-22 14:53:20 CST；输出 `outputs/left50/centered-v1-retry30/`，日志 `logs/left40-retry30.log`。启动后不查看运行进度。
 | `stack_bowls_three` | 0/100 | 0/100；右臂静止 92/100；视角质量 5/6 | `outputs/left50/centered-v1-retry30/stack_bowls_three` |
+| `put_object_cabinet` | 3/100 | 2/100；右臂静止 96/100；视角质量 5/6 | `outputs/left50/centered-v1-retry30/put_object_cabinet` |
